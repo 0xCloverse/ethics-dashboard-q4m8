@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공학윤리 정리 모음</title>
+<style>
+:root{
+  --bg:#f7f5f1; --panel:#ffffff; --ink:#1d2127; --muted:#666d77; --line:#e3ded5;
+  --accent:#2c67b0; --accent-soft:#e7eef8; --hot:#b9772a; --hot-soft:#f7ecdc;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171b; --panel:#1e2126; --ink:#e8eaed; --muted:#a2a8b1; --line:#32363d;
+    --accent:#82b1ea; --accent-soft:#1f2e42; --hot:#e3ad66; --hot-soft:#3a2d1c;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171b; --panel:#1e2126; --ink:#e8eaed; --muted:#a2a8b1; --line:#32363d;
+  --accent:#82b1ea; --accent-soft:#1f2e42; --hot:#e3ad66; --hot-soft:#3a2d1c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:17px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.col{max-width:760px;margin:0 auto;padding:0 22px}
+header{padding:48px 0 8px;display:flex;align-items:flex-start;gap:12px}
+header div{flex:1}
+.kicker{color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:.04em}
+h1{font-size:2rem;line-height:1.3;margin:.2em 0 .3em}
+.sub{color:var(--muted);margin:0}
+.theme{flex:none;font:inherit;font-size:.85rem;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:3px 10px;cursor:pointer;margin-top:6px}
+h2{font-size:1.15rem;margin:2.2em 0 .7em;padding-left:10px;border-left:4px solid var(--accent)}
+.list{display:grid;gap:12px}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.card:hover{border-color:var(--accent)}
+.card.main{border:2px solid var(--hot)}
+.meta{font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:.03em}
+.card.main .meta{color:var(--hot)}
+.card .h{display:block;font-size:1.15rem;font-weight:700;margin:2px 0 4px}
+.card .d{display:block;color:var(--muted);font-size:.93rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:.78rem;background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:1px 9px}
+.card.main .tags span{background:var(--hot-soft);color:var(--hot)}
+footer{color:var(--muted);font-size:.8rem;margin:48px 0 40px;padding-top:16px;border-top:1px solid var(--line)}
+@media (max-width:640px){ body{font-size:16px} h1{font-size:1.6rem} .col{padding:0 16px} header{padding-top:28px} }
+@media print{ .theme{display:none} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+<main class="col">
+
+<header>
+  <div>
+    <div class="kicker">ENGINEERING ETHICS · 손화철 · Fall 2026</div>
+    <h1>공학윤리 정리 모음</h1>
+    <p class="sub">Claude와 만든 HTML 정리 문서를 한곳에 모았습니다. 최신이 위.</p>
+  </div>
+  <button class="theme" id="themeBtn" type="button" aria-label="테마 전환">🌓</button>
+</header>
+
+<!-- 새 문서를 만들면: 맞는 섹션 목록 맨 위에 카드 하나 추가 (meta = 회차·과제·날짜). 각 문서 맨 위에는 "← 공학윤리" 링크 -->
+
+<h2>기말 구술시험 대비 (12/14 월 · 12/15 화)</h2>
+<div class="list">
+
+  <a class="card main" href="final.html">
+    <span class="meta">기말 · 구술 · 11문항 · 2026-12-04</span>
+    <span class="h">11문항 구술 연습: 여기서 시작</span>
+    <span class="d">문항마다 핵심 한 줄, 영어로 1분 말할 답, 한국어 요점, 예상 꼬리질문, 근거. 연습 모드(답 가리기), 랜덤 문항, 말로 해 봤음 체크</span>
+    <span class="tags"><span>구술</span><span>휴대폰용</span><span>꼬리질문</span></span>
+  </a>
+
+</div>
+
+<h2>조별 발표</h2>
+<div class="list">
+
+  <a class="card main" href="environment-slides.html">
+    <span class="meta">조별 발표 2회차 · 7E 발표자 · 2026-10-26</span>
+    <span class="h">Engineers and the Environment: 발표 슬라이드</span>
+    <span class="d">팀원 공유용 영어 슬라이드 10장. 질문 5개(지속가능한 개발, 3가지 태도, 인간중심 vs 비인간중심, 교토의정서, AI 에너지), 3M vs Shady Chemical, NSPE Case 21-2, 토론 질문 3개</span>
+    <span class="tags"><span>슬라이드</span><span>영어</span><span>NSPE 21-2</span></span>
+  </a>
+
+</div>
+
+<h2>중간고사 대비 (10/19 월, 수업 시간)</h2>
+<div class="list">
+
+  <a class="card main" href="midterm.html">
+    <span class="meta">중간고사 · 20문항 · 2026-10-17</span>
+    <span class="h">20문항 공부: 여기서 시작</span>
+    <span class="d">문항마다 관련 수업 내용(교수 원문 인용), 답안 구조(무엇을·필수 키워드·왜 여기), 시험지 답안(80~100단어). 종합 문제 대비(13회) 포함</span>
+    <span class="tags"><span>20문항</span><span>시험지 답안</span><span>외웠음 체크</span></span>
+  </a>
+
+  <a class="card" href="midterm-guide.html">
+    <span class="meta">중간고사 · 시험 규칙 · 2026-10-17</span>
+    <span class="h">시험 안내: 형식·분량·채점 기준</span>
+    <span class="d">필기, 4문제(리스트 3 + 종합 1), 문제당 앞면 1/4, 점수 등급(방향 4 · 구성 5 · wow 6), 교수 원문과 열린 질문</span>
+    <span class="tags"><span>채점 기준</span><span>교수 원문</span></span>
+  </a>
+
+</div>
+
+<h2>회차별 개념 정리</h2>
+<div class="list">
+
+  <a class="card" href="risk-safety.html">
+    <span class="meta">09회 · 2026-10-01</span>
+    <span class="h">Risk와 Safety</span>
+    <span class="d">Pinto(permissible risk의 반례), 입장마다 다른 risk 인식, 위험마다 다른 해법, 9/11과 사고 뒤의 비난</span>
+    <span class="tags"><span>Pinto</span><span>9/11</span></span>
+  </a>
+
+</div>
+
+<h2>성찰 페이퍼</h2>
+<div class="list">
+
+  <a class="card" href="paper2.html">
+    <span class="meta">성찰 페이퍼 2 · 10/8 마감 · 2026-10-09</span>
+    <span class="h">Risk and Safety: 답안 최종본</span>
+    <span class="d">5문항 답안 텍스트판(제출본은 과제제출/ 폴더의 .docx)</span>
+    <span class="tags"><span>제출 완료본</span></span>
+  </a>
+
+  <a class="card" href="paper1.html">
+    <span class="meta">성찰 페이퍼 1 · 9/28 마감 · 2026-09-28</span>
+    <span class="h">Dishonesty: 개념 정리</span>
+    <span class="d">철학·윤리, NSPE 강령, 부정직의 5가지 형태, 문항별 재료</span>
+    <span class="tags"><span>01~07회</span></span>
+  </a>
+
+</div>
+
+<footer>위치: <code>ethics/정리/</code> · 이 페이지: <code>공학윤리.html</code></footer>
+</main>
+<script>
+(function(){
+  var root=document.documentElement, TK='ethhub-theme';
+  try{var t=localStorage.getItem(TK); if(t)root.setAttribute('data-theme',t);}catch(e){}
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    var n=dark?'light':'dark'; root.setAttribute('data-theme',n); try{localStorage.setItem(TK,n)}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
