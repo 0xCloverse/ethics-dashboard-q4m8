@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공학윤리 중간고사: 시험 안내 통합본</title><style>
+:root{--bg:#f7f5f1;--panel:#fff;--ink:#1d2127;--muted:#666d77;--line:#e3ded5;--accent:#2c67b0;--accent-soft:#e7eef8;--code:#efece6;--codeink:#3b3f46;--badge-ink:#fff;--ans:#eef7f1;--sol:#f1f6fc;--solb:#c7d6ea;--strong:#14181d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15171b;--panel:#1e2126;--ink:#e8eaed;--muted:#a2a8b1;--line:#363b43;--accent:#82b1ea;--accent-soft:#1f2e42;--code:#2e343d;--codeink:#e6edf3;--badge-ink:#0f1b2d;--ans:#1b2a22;--sol:#18212d;--solb:#2e3d52;--strong:#fff}}
+:root[data-theme="dark"]{--bg:#15171b;--panel:#1e2126;--ink:#e8eaed;--muted:#a2a8b1;--line:#363b43;--accent:#82b1ea;--accent-soft:#1f2e42;--code:#2e343d;--codeink:#e6edf3;--badge-ink:#0f1b2d;--ans:#1b2a22;--sol:#18212d;--solb:#2e3d52;--strong:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;font-size:17px;line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.col{max-width:840px;margin:0 auto;padding:0 22px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0 0}
+.home{color:var(--accent);text-decoration:none;font-weight:700;font-size:.9rem}
+.theme{font:inherit;font-size:.85rem;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:3px 10px;cursor:pointer}
+h1{font-size:1.9rem;line-height:1.3;margin:.8em 0 .5em}
+h2{font-size:1.3rem;margin:2.2em 0 .7em;padding-left:10px;border-left:4px solid var(--accent);scroll-margin-top:14px}
+h3{font-size:1.12rem;margin:1.6em 0 .5em;color:var(--accent);scroll-margin-top:14px}
+h4{font-size:1rem;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{font-weight:650;color:var(--strong)}
+ul,ol{padding-left:1.4em}li{margin:.3em 0}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"D2Coding",monospace;font-size:.87em;background:var(--code);color:var(--codeink);padding:1px 5px;border-radius:5px;word-break:normal}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 16px;overflow-x:auto;line-height:1.55;margin:.9em 0}
+pre code{background:none;padding:0;font-size:.9rem;white-space:pre}
+blockquote{margin:1em 0;padding:.4em 16px;background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;color:var(--ink)}
+blockquote p{margin:.4em 0}
+.tw{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:break-word}
+th{white-space:nowrap;background:var(--accent-soft)}
+td.nw{white-space:nowrap}
+a{color:var(--accent)}
+/* 정보 카드 · 목차 */
+.meta{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:8px 18px;margin:.6em 0 1em}
+.meta .row{display:flex;gap:14px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.meta .row:last-child{border-bottom:0}
+.meta .k{flex:none;width:6.2em;font-size:.82rem;font-weight:800;color:var(--accent);padding-top:3px}
+.meta .v{flex:1;min-width:0}
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin:0 0 1.6em}
+.toc summary{font-size:.9rem}
+.toc details{border:0;padding:0;margin:0;background:none}
+.toc ul{margin:.4em 0 .6em;padding-left:0;list-style:none}
+.toc>details>ul>li{margin:.35em 0;font-weight:700}
+.toc ul ul{padding-left:1.1em;font-weight:400;font-size:.92rem;border-left:2px solid var(--line);margin:.2em 0 .5em .3em}
+.toc ul ul li{margin:.12em 0}
+.toc a{text-decoration:none;color:var(--ink)}
+.toc a:hover{color:var(--accent);text-decoration:underline}
+/* 구역 카드 */
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:2px 22px 12px;margin:1.1em 0}
+.sec>h3:first-child{margin-top:.9em}
+.sec pre,.sec blockquote{background:var(--code)}
+.sec blockquote{background:var(--accent-soft)}
+/* 줄별 카드 */
+.step{border:1px solid var(--line);border-radius:12px;margin:.9em 0;background:var(--panel);overflow:hidden}
+.step .sh{display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--accent-soft);border-bottom:1px solid var(--line)}
+.step .ln{flex:none;min-width:2.2em;text-align:center;font-weight:800;font-size:.85rem;background:var(--accent);color:var(--badge-ink);border-radius:99px;padding:1px 10px}
+.step code.sc{background:none;font-size:1rem;font-weight:700;padding:0}
+.step .sb{padding:6px 16px 2px}
+.step .sb p{margin:.45em 0}
+.step .sb ul,.step .sb ol{margin:.4em 0}
+.step .so{display:flex;align-items:center;gap:10px;margin:.5em 14px;padding:6px 12px;background:var(--ans);border-left:4px solid #2f855a;border-radius:6px}
+.step .so span{font-size:.78rem;font-weight:800;color:#2f855a}
+.step .so code{background:none;font-weight:700;padding:0}
+.step .ss{margin:.4em 14px .7em;padding:5px 12px;border:1px dashed var(--line);border-radius:6px;font-size:.9rem;color:var(--muted)}
+/* 문제 · 답안 · 풀이 */
+.box{border:1px solid var(--line);border-radius:12px;padding:10px 18px 6px;margin:1em 0;background:var(--panel)}
+.box .boxlabel{font-size:.8rem;font-weight:800;letter-spacing:.04em;margin-bottom:4px}
+.box pre{background:var(--code)}
+.box.problem{border-left:5px solid #b7791f}
+.box.problem .boxlabel{color:#b7791f}
+.box.answer{border-left:5px solid #2f855a;background:var(--ans)}
+.box.answer .boxlabel{color:#2f855a}
+.box.answer pre{background:var(--panel)}
+.box.sol{border:1px solid var(--solb);border-left:5px solid var(--accent);background:var(--sol);padding:10px 18px 12px;margin:1.2em 0}
+.box.sol .boxlabel{color:var(--accent);font-size:.95rem}
+.box.sol pre,.box.sol blockquote{background:var(--panel)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 14px;margin:.6em 0 1.4em}
+details[open]{border-color:var(--accent)}
+summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:.92rem}
+.toc details,.toc{margin-bottom:1.6em}
+/* 이전/다음 · 맨 위로 */
+.pager{display:flex;gap:12px;margin:2.4em 0 0}
+.pager a{flex:1;display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.pager a:hover{border-color:var(--accent)}
+.pager .d{display:block;font-size:.78rem;font-weight:800;color:var(--accent)}
+.pager .next{text-align:right}
+.totop{position:fixed;right:18px;bottom:18px;width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--badge-ink);display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+@media (max-width:640px){
+ body{font-size:16px}h1{font-size:1.55rem}.col{padding:0 14px 70px}
+ pre code{white-space:pre-wrap;overflow-wrap:anywhere}
+ .sec{padding:2px 14px 10px}.box{padding:10px 12px 6px}.box.sol{padding:10px 10px 10px}
+ .meta .row{flex-direction:column;gap:0}.meta .k{width:auto}
+ .pager{flex-direction:column}
+}
+@media print{.top .theme,.top .home,.totop,.toc,.pager{display:none}details{display:none}body{background:#fff;color:#000}pre,table,blockquote,.step{break-inside:avoid}}
+</style></head><body><main class="col" id="top">
+<div class="top"><a class="home" href="index.html">← 공학윤리</a><button class="theme" id="themeBtn" type="button">🌓</button></div>
+<h1>공학윤리 중간고사: 시험 안내 통합본</h1>
+<div class="meta"><div class="row"><div class="v"><strong>시험 관련 정보는 이 파일 하나가 기준이다.</strong> 2026-10-17에 <code>_시험-강조.md</code>(0·1번), <code>수업/13회-요약.md</code>, 01·02·13회 녹취록을 대조해 한곳에 모았다.</div></div><div class="row"><div class="v">20문항 공부·답안은 <strong>별도 파일</strong>: <code>정리/공윤-중간고사-대비.html</code> (이 파일에 합치지 않음. 기록용 .md는 <code>guides/중간고사-20문항-답안-기록-2026-10-17.md</code>)</div></div><div class="row"><div class="v">각 항목에 <strong>출처와 확신도</strong>를 붙였다. 녹음 근거가 없는 것은 "제 제안"으로 따로 표시했다.</div></div></div>
+<nav class="toc"><details open><summary>목차</summary><ul><li><a href="#s1">0. 한눈에</a></li><li><a href="#s2">1. 공식 공지 (사용자 전달, 2026-10-16)</a></li><li><a href="#s3">2. 교수가 녹음에서 직접 말한 것</a><ul><li><a href="#s4">2-1. 13회(10/16 금): 시험 안내 ★★ &lt;sub&gt;녹취 13회 00:52:00~00:58:10&lt;/sub&gt;</a></li><li><a href="#s5">2-2. 01회(8/31): 시험 방식 설명 &lt;sub&gt;녹취 01회 00:27:44~00:29:46 · 기말 기준&lt;/sub&gt;</a></li><li><a href="#s6">2-3. 02회(9/3): 시험의 비중 &lt;sub&gt;녹취 02회 00:05:31~00:05:43&lt;/sub&gt;</a></li></ul></li><li><a href="#s7">3. 열린 질문: 확인이 필요한 것</a></li><li><a href="#s8">4. 시험 준비에 쓰기 (제 제안, 교수 말이 아님)</a></li><li><a href="#s9">5. 교수가 특별히 강조한 개념 (시험 대비용)</a><ul><li><a href="#s10">교수가 직접 강조 표현을 쓴 것 ★</a></li><li><a href="#s11">같은 주제를 여러 회차에서 되풀이한 것</a></li><li><a href="#s12">주의: 교수와 자료가 다른 곳</a></li></ul></li><li><a href="#s13">6. 이 정보가 있던 다른 파일 (정리 후 상태)</a></li></ul></details></nav>
+<hr>
+<h2 id="s1">0. 한눈에</h2>
+<div class="sec">
+<div class="tw"><table><thead><tr><th>항목</th><th>내용</th><th>확신</th></tr></thead><tbody><tr><td class="nw"><strong>일시</strong></td><td><strong>2026-10-19(월), 수업 시간</strong></td><td class="nw">높음</td></tr><tr><td class="nw"><strong>장소</strong></td><td>"수업하는 같은 곳." 단, 뒤따른 "교실이 좀 작다…" 말이 <strong>판독 불가</strong> → <strong>바뀔 가능성 있음, 공지 확인</strong></td><td class="nw">중간</td></tr><tr><td class="nw"><strong>형식</strong></td><td><strong>필기시험.</strong> 교수: <em>"This time, it will be a written exam"</em></td><td class="nw">높음</td></tr><tr><td class="nw"><strong>문제 수</strong></td><td><strong>4문제 = 20문항 리스트에서 3문제 + 종합(comprehensive) 1문제</strong></td><td class="nw">높음</td></tr><tr><td class="nw"><strong>종합 문제</strong></td><td><strong>미리 알려주지 않은 문제.</strong> 교수: 리스트를 다 준비하면 이것도 답할 수 있다</td><td class="nw">높음</td></tr><tr><td class="nw"><strong>준비물</strong></td><td><strong>펜.</strong> 컨닝페이퍼 <strong>불가</strong></td><td class="nw">높음</td></tr><tr><td class="nw"><strong>답안 분량</strong></td><td><strong>답안지 앞면에만</strong>, 문제당 <strong>앞면의 1/4</strong></td><td class="nw">높음</td></tr><tr><td class="nw"><strong>채점(문제당)</strong></td><td>방향 맞음 <strong>4</strong> · 잘 구성됨 <strong>5</strong> · "wow" <strong>6</strong> · (드물게 7) / 방향 틀림 <strong>3</strong> · nonsense <strong>2</strong> · 백지 <strong>0</strong>. <strong>24점이 사실상 최고</strong></td><td class="nw">중간~높음</td></tr><tr><td class="nw"><strong>감점</strong></td><td><strong>글씨가 나쁘면 감점(minus)</strong>, 필요 없이 길게 쓰면 불리</td><td class="nw">중간</td></tr></tbody></table></div>
+</div>
+<hr>
+<h2 id="s2">1. 공식 공지 (사용자 전달, 2026-10-16)</h2>
+<div class="sec">
+<blockquote><p>"The exam will be on Monday, Oct. 19th. 3 questions will be chosen from this list, 1 will be a comprehensive one."</p></blockquote>
+<ul><li>사용자가 붙여 넣은 공지문이다. 녹음에는 없는 내용이고, 이 문구가 시험 구성(3 + 1)의 <strong>가장 직접적인 근거</strong>다.</li><li><strong>20문항 리스트</strong>가 이 공지와 함께 공개되었다(리스트는 별도 파일).</li></ul>
+</div>
+<h2 id="s3">2. 교수가 녹음에서 직접 말한 것</h2>
+<div class="sec">
+<h3 id="s4">2-1. 13회(10/16 금): 시험 안내 ★★ &lt;sub&gt;녹취 13회 00:52:00~00:58:10&lt;/sub&gt;</h3>
+<p>교수가 "시험 질문이 있으면 지금 하라"며 학생 질문을 받아 답했다. 소리가 뭉개진 곳이 많다.</p>
+<div class="tw"><table><thead><tr><th>주제</th><th>교수 말 / 학생 질문</th><th>근거</th></tr></thead><tbody><tr><td class="nw">일시</td><td><em>"So we will have the exam on Monday at the time that we have our class."</em></td><td class="nw">00:52:04</td></tr><tr><td class="nw">형식</td><td><em>"This time, it will be a written exam"</em>. <strong>"이번에는"</strong> 이라고 했으므로 <strong>기말은 다를 수 있다</strong></td><td class="nw">00:52:11</td></tr><tr><td class="nw">장소</td><td><em>"Oh, it's the same place as we take class."</em> 이어서 <em>"you're kind of small, right? … Probably, we will have to do it better."</em>(<strong>판독 불가</strong>)</td><td>00:52:22~00:52:43</td></tr><tr><td class="nw">종합 문제</td><td>학생: "종합 문제요?" → 교수: <em>"if you prepare all the questions, then you can answer the other one. It just means that it's not known to you before."</em> 한국어: <em>"미리 안 가르쳐 주는 문제가 있습니다."</em></td><td>00:52:57~00:53:17</td></tr><tr><td class="nw">컨닝페이퍼</td><td>학생: cheat paper? → 교수: <em>"No, no, no. … you have to come with a pen."</em> 한국어: <em>"준비한 다음에 순간적으로 … 암기를 하세요, 머릿속에 잠깐 들어갔다가 나와야지"</em> (앞뒤 뭉개짐, <strong>외워서 쓰라</strong>는 취지)</td><td>00:53:20~00:54:06</td></tr><tr><td class="nw">분량</td><td><em>"You will write only [on] your front page. … your answer should be one fourth of the front page."</em> 한국어: <em>"앞면에만 써야 돼 … 그것의 4분의 1만"</em> (4문제라 1/4)</td><td>00:54:19~00:54:42</td></tr><tr><td class="nw">점수</td><td class="nw">아래 표</td><td>00:55:18~00:57:03</td></tr><tr><td class="nw">쓰는 방식</td><td><em>"To the point. My question is short. Your answer does not need to go [long]. … Extremely boring, annoying, painful. So don't make it full unnecessary."</em></td><td>00:57:29~00:58:03</td></tr><tr><td class="nw">글씨</td><td><em>"And in a bad handwriting. I just … take off my glasses and try to decode everything. … I will give you minus."</em></td><td>00:57:14~00:57:24</td></tr></tbody></table></div>
+<h4>점수 (문제당)</h4>
+<div class="tw"><table><thead><tr><th>답안 상태</th><th>점수</th><th>교수 표현</th></tr></thead><tbody><tr><td>방향이 맞고 대체로 괜찮다</td><td class="nw"><strong>4</strong></td><td><em>"you are going to right direction. generally okay."</em></td></tr><tr><td>방향이 맞고 <strong>잘 구성되고 매끄럽다</strong></td><td class="nw"><strong>5</strong></td><td><em>"well organized, … very smooth, then five."</em></td></tr><tr><td class="nw">놀랄 정도</td><td class="nw"><strong>6</strong></td><td><em>"Six. Wow."</em></td></tr><tr><td>(2~3년에 한 번 학생이 놀라게 함)</td><td class="nw"><strong>7</strong></td><td><em>"6, 6, 6, 7, then you got 25. But that happens like every 2, 3 years."</em></td></tr><tr><td class="nw"><strong>방향이 틀림</strong></td><td class="nw"><strong>3</strong></td><td><em>"if you are wrong direction, then you get [three]"</em></td></tr><tr><td><strong>말도 안 되는 소리</strong></td><td class="nw"><strong>2</strong></td><td><em>"complete nonsense, then you have two"</em></td></tr><tr><td class="nw"><strong>백지</strong></td><td class="nw"><strong>0</strong></td><td><em>"You write nothing, then you get zero."</em></td></tr></tbody></table></div>
+<ul><li><em>"24 is almost maximum."</em> → <strong>6점 × 4문제 = 24점이 사실상 최고.</strong></li><li><em>"hello, good morning"</em> 식의 엉뚱한 답은 <strong>"The worst answer is nonsense."</strong></li><li>⚠️ <strong>점수 숫자는 복원한 것이다.</strong> 녹음에서 숫자가 뭉개져서 <strong>4·5·6·7·3·2·0의 서열과 "6,6,6,7이면 25", "24가 거의 최대"라는 계산이 서로 맞는 것</strong>을 근거로 했다. 교수가 <strong>"총점 25"</strong>라고 한 말 자체는 판독 불가(<code>so the finer, the equal points is 25</code>)라 위 계산에서 역산했다. <strong>정확한 숫자는 교수 공지로 확인하는 게 가장 안전하다.</strong></li></ul>
+</div>
+<div class="sec">
+<h3 id="s5">2-2. 01회(8/31): 시험 방식 설명 &lt;sub&gt;녹취 01회 00:27:44~00:29:46 · 기말 기준&lt;/sub&gt;</h3>
+<ul><li><em>"The exams… exams, I haven't decided yet. Last year I did an oral exam."</em> 작년에는 <strong>구술</strong>이었다(학생당 10분). 이 분반 57~58명 + 다른 분반 48명이라 <strong>100명이 넘어 2.5일</strong>이 걸린다. <em>"if I feel strong, then I will do it."</em></li><li>기본 방침: <em>"before entering the exam, final exam, I will give you a list of questions, 20 questions. And out of the question list, you will be asked 3 questions. I will choose them. … And there will be one extra question that's not on the list."</em> 한국어: <em>"20개 정도의 시험 문제를 주고 그중에 세 개를 골라서 시험을 치릅니다. 그리고 한 개는 거기 없는 문제를."</em> (00:29:00~00:29:32)</li><li><em>"whether it will be a written exam or an oral exam, or both, I will think."</em> (00:29:46)</li><li><strong>답안 언어는 학생 자유</strong>: <em>"your assignment, your exam, that's up to you."</em> (00:31:11)</li><li>01회에는 <strong>"final exam"</strong>이라고 말했다. 이번 시험은 <strong>중간고사</strong>이지만 구성(리스트 20 → 3문제 + 리스트 밖 1문제)이 <strong>같다.</strong> 13회에서 이 구성이 중간고사에도 적용되는 것이 확인됐다.</li></ul>
+</div>
+<div class="sec">
+<h3 id="s6">2-3. 02회(9/3): 시험의 비중 &lt;sub&gt;녹취 02회 00:05:31~00:05:43&lt;/sub&gt;</h3>
+<blockquote><p><em>"So, just consider that your exam will be a very important factor of your grade, right? … Because other things, there will be slight differences, but not too much."</em></p></blockquote>
+<ul><li><strong>시험이 성적의 핵심 요소</strong>이고, 발표 등 다른 평가는 큰 차이를 만들지 않는다고 했다.</li><li>성적 분포(참고): <strong>A 약 30% / B 약 40% / C 이하 약 30%</strong>, 절대·상대 반반 (01회 00:34:00~00:34:15).</li></ul>
+</div>
+<h2 id="s7">3. 열린 질문: 확인이 필요한 것</h2>
+<div class="sec">
+<div class="tw"><table><thead><tr><th>#</th><th>내용</th><th>상태</th></tr></thead><tbody><tr><td class="nw">1</td><td class="nw"><strong>시험 장소</strong></td><td>"같은 곳"이라고 했으나 "교실이 작다"는 말이 판독 불가 → <strong>LMS·공지 확인</strong></td></tr><tr><td class="nw">2</td><td class="nw"><strong>점수 숫자와 총점</strong></td><td>위 ⚠️. 교수 공지 확인</td></tr><tr><td class="nw">3</td><td><strong>중간고사가 성적에서 차지하는 비중</strong></td><td>언급 없음. 02회에 "very important factor"까지만</td></tr><tr><td class="nw">4</td><td class="nw"><strong>종합 문제의 범위</strong></td><td>"미리 안 알려준 문제, 리스트를 다 준비하면 답할 수 있다"까지. <strong>13회 내용(피고용인 두 정체성·불복종 3유형·공학자 협회)이 리스트에는 없다.</strong> 안 나올 가능성이 높아도 <strong>단정할 근거는 없음</strong></td></tr><tr><td class="nw">5</td><td class="nw"><strong>기말시험 형식</strong></td><td><strong>필기/구술/둘 다 아직 미정</strong> (01회). 중간고사는 필기로 확정</td></tr><tr><td class="nw">6</td><td><strong>Q12 "김한동 사례, 조 결론은?"</strong></td><td>녹음이 없어 <strong>본인 조의 결론이 필요</strong> (20문항 파일 참고)</td></tr><tr><td class="nw">7</td><td><strong>"Today? No. Nope. Yes."</strong></td><td>13회 00:52:50 학생 질문과 답이 뭉개져 <strong>판독 불가</strong>. 무엇을 물은 건지 모름</td></tr></tbody></table></div>
+</div>
+<h2 id="s8">4. 시험 준비에 쓰기 (제 제안, 교수 말이 아님)</h2>
+<div class="sec">
+<ul><li><strong>20문항을 전부 답할 수 있어야 한다.</strong> 3문제를 교수가 고르기 때문에 찍을 수 없다.</li><li><strong>답은 짧고 정확하게.</strong> 앞면의 1/4이면 대략 <strong>한 문제에 짧은 문단 두 개 정도</strong>다. 교수가 "필요 없이 길면 괴롭다"고 했다.</li><li><strong>방향이 맞는 것이 먼저</strong>(4점 vs 3점). 개념 이름과 핵심 구분을 먼저 쓰고, 예를 붙인다.</li><li><strong>모르면 백지로 내지 말고</strong> 문제와 관련된 방향으로라도 쓴다(0점 vs 2~3점). 단, <strong>엉뚱한 말은 최악</strong>이라고 했다.</li><li><strong>글씨를 알아볼 수 있게.</strong></li><li><strong>종합 문제</strong>는 20문항 전체를 관통하는 이해(철학 → 윤리 이론 → NSPE → 정직 → 위험·안전 → 학문윤리 → AI 특강 → 챌린저호)를 묻는 문제일 가능성이 있다. 이건 <strong>01회의 "리스트 밖 1문제"와 13회의 "미리 안 알려준 문제"를 합친 추정</strong>이다.</li></ul>
+</div>
+<h2 id="s9">5. 교수가 특별히 강조한 개념 (시험 대비용)</h2>
+<blockquote><p>⚠️ <strong>교수가 "시험에 나온다"고 직접 말한 것은 아니다.</strong> 아래는 <strong>강조 표현</strong>이나 <strong>배분·반복</strong>을 근거로 한 것이다. 인용은 녹취록 원문과 대조했다.</p></blockquote>
+<div class="sec">
+<h3 id="s10">교수가 직접 강조 표현을 쓴 것 ★</h3>
+<div class="tw"><table><thead><tr><th>개념</th><th>교수 표현</th><th>근거</th></tr></thead><tbody><tr><td><strong>공리주의의 여러 갈래</strong>(양적/질적, 행위/규칙)</td><td><em>"this is the most important"</em></td><td>04회 00:20:52</td></tr><tr><td><strong>NSPE 기본 강령: 안전 &gt; 건강 &gt; 복지</strong>(순서가 우선순위)</td><td><em>"This is [a] very important sentence."</em> / <em>"If you read any engineering ethics textbook, they always refer to this."</em></td><td>05회 00:06:28~00:06:30</td></tr><tr><td><strong>"진실을 찾지 않음" = 엔지니어의 직업적 의무</strong></td><td><em>"this is [an] important question"</em> / <em>"that's something that I want to emphasize"</em></td><td>07회 00:05:12~00:05:26</td></tr><tr><td><strong>학문의 규칙</strong>(새 아이디어·인용·공정 경쟁)</td><td><em>"this is the most important part of today's lecture"</em></td><td>10회 00:12:13</td></tr><tr><td><strong>"Take off your engineering hat…" 챌린저호</strong></td><td><em>"This case and this [comment] is on every textbook of engineering ethics."</em></td><td>12회 00:41:25</td></tr><tr><td><strong>공학의 경제 vs 생태</strong></td><td><em>"We don't need to know his name… But just know the concept."</em> (<strong>학자 이름은 필요 없고 개념만</strong>)</td><td>12회 00:07:55~00:07:57</td></tr><tr><td><strong>Pinto = not a permissible risk, very immoral</strong></td><td><em>"apparently this was not a permissible risk."</em> / <em>"very immoral because they calculated human life with money."</em></td><td>09회 00:02:28~00:02:36</td></tr><tr><td><strong>입장마다 다른 risk 인식</strong></td><td><em>"What is important here is that engineers need to understand …"</em></td><td>09회 00:05:02</td></tr></tbody></table></div>
+</div>
+<div class="sec">
+<h3 id="s11">같은 주제를 여러 회차에서 되풀이한 것</h3>
+<div class="tw"><table><thead><tr><th>개념</th><th>반복</th></tr></thead><tbody><tr><td><strong>"We don't know the future": 결과를 알면 결정한 사람을 비난하기 쉽다</strong></td><td>09회 마무리 → 12회에서 두 번(9/11·챌린저호) → 13회(예방의 딜레마)</td></tr><tr><td><strong>윤리 이론은 하나의 답을 주지 않는다</strong></td><td>04회 도입부 6분, 이후 딜레마 "많이 다룰 것" 예고</td></tr><tr><td class="nw"><strong>회사의 압력·갈등</strong></td><td>07회 "자주 다시 다룬다" → 12회 챌린저호 → 13회 두 정체성·협회</td></tr><tr><td><strong>permissible risk: "safe enough, not completely safe"</strong></td><td>08회 중심 설명 → 09회 Pinto → 12회</td></tr><tr><td><strong>엔지니어는 회사에 소속 → 협상</strong></td><td class="nw">12회 → 13회</td></tr></tbody></table></div>
+</div>
+<div class="sec">
+<h3 id="s12">주의: 교수와 자료가 다른 곳</h3>
+<ul><li><strong>danger vs risk 정의가 다르다.</strong> 교수(08회): risk = <em>얻을 게 있을 때</em>(절벽+1,000달러, 도박). 교재 7장·조원 발표: risk = <strong>확률 × 피해 크기</strong>. <strong>시험에서 어느 쪽을 묻는지 모름</strong>. 두 정의를 다 알아 두는 게 안전.</li><li><strong>엘리베이터 안전율.</strong> 슬라이드(자료 06 p.14)는 정원의 1.25~1.5배 시험, 케이블 5~10, 승강칸 1.5~3. 교수(08회)는 <strong>"1.5 to 2"</strong>. 어느 쪽이 시험에 나오는지 모름.</li><li><strong>엔지니어·정부 기준 한 글자 차이.</strong> 엔지니어는 <em>"no evidence <strong>for</strong> a safety problem이면 OK"</em>, 정부는 <em>"evidence <strong>for no</strong> safety problem이어야 OK"</em>.</li></ul>
+</div>
+<h2 id="s13">6. 이 정보가 있던 다른 파일 (정리 후 상태)</h2>
+<div class="sec">
+<div class="tw"><table><thead><tr><th>파일</th><th>어떻게 됐나</th></tr></thead><tbody><tr><td><code>_시험-강조.md</code> 0번(중간고사) · 1번(기말 시험)</td><td>이 파일로 <strong>대체하고 포인터만 남김</strong>. 원본은 <code>guides/_시험-강조-원본-2026-10-17.md</code>에 그대로</td></tr><tr><td><code>수업/13회-요약.md</code> 맨 앞 "중간고사 정리"</td><td>이 파일로 <strong>대체하고 포인터만 남김</strong>. 원본은 <code>guides/13회-요약-원본-2026-10-17.md</code>에 그대로</td></tr><tr><td><code>_시험-강조.md</code> 3번(성적 분포)·강조 개념 표·미정 표</td><td>그대로 둠(이 파일 5번이 시험 대비용으로 추린 것)</td></tr><tr><td><code>수업/01-02회-녹취록.md</code>, <code>수업/13회-녹취록.md</code></td><td>원문. 근거 확인용</td></tr><tr><td><code>정리/공윤-중간고사-대비.html</code></td><td><strong>합치지 않음.</strong> 20문항 공부·답안은 여기 (기록용 .md는 <code>guides/중간고사-20문항-답안-기록-2026-10-17.md</code>)</td></tr></tbody></table></div>
+</div>
+<hr>
+<p>📌 수업 밖에서 보충한 부분</p>
+<ul><li><strong>4번 "시험 준비에 쓰기"</strong>는 전부 제 제안입니다. 교수가 말한 것은 2번까지입니다.</li><li><strong>점수 서열(4·5·6·7·3·2·0)과 "총점 25"</strong>는 녹음이 뭉개져 계산으로 복원했습니다(2-1 ⚠️).</li><li><strong>종합 문제 추정(4번 마지막 항목)</strong>은 01회와 13회 표현을 합친 제 추정입니다.</li></ul>
+
+</main><a class="totop" href="#top" aria-label="맨 위로">↑</a><script>
+(function(){var r=document.documentElement,K='p1-theme';try{var t=localStorage.getItem(K);if(t)r.setAttribute('data-theme',t)}catch(e){}
+document.getElementById('themeBtn').addEventListener('click',function(){var d=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);var n=d?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem(K,n)}catch(e){}});})();
+</script></body></html>
