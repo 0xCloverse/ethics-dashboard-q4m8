@@ -1,0 +1,1410 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공학윤리 중간고사 대비</title>
+<style>
+:root{
+  --bg:#f6f5f1; --surface:#ffffff; --surface2:#f1efe9; --text:#22211f; --muted:#6b6862; --line:#e2dfd7;
+  --accent:#2f5d8a; --accent-soft:#e6eef6; --flag:#fff4dc; --flag-line:#e8c77a; --ok:#2e7d4f; --no:#b0413e;
+  --c0:#2f6fb3; --c1:#2e8a5f; --c2:#b9772a; --c3:#8a4fb0; --c4:#b2445d;
+  --c0s:#e5eef8; --c1s:#e3f2ea; --c2s:#f7ecdc; --c3s:#efe6f6; --c4s:#f7e4e8;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 2px 10px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16171a; --surface:#1e2024; --surface2:#25282d; --text:#e6e4df; --muted:#a19e97; --line:#33363c;
+    --accent:#86b3e0; --accent-soft:#223244; --flag:#3a3020; --flag-line:#8a6d2f; --ok:#6fcf97; --no:#ef8a86;
+    --c0:#7fb0e6; --c1:#6fcf9f; --c2:#e3ad66; --c3:#c39be0; --c4:#ec8fa3;
+    --c0s:#1f2e3f; --c1s:#1d3329; --c2s:#3a2d1c; --c3s:#2f2539; --c4s:#3a2228;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+    --bg:#16171a; --surface:#1e2024; --surface2:#25282d; --text:#e6e4df; --muted:#a19e97; --line:#33363c;
+    --accent:#86b3e0; --accent-soft:#223244; --flag:#3a3020; --flag-line:#8a6d2f; --ok:#6fcf97; --no:#ef8a86;
+    --c0:#7fb0e6; --c1:#6fcf9f; --c2:#e3ad66; --c3:#c39be0; --c4:#ec8fa3;
+    --c0s:#1f2e3f; --c1s:#1d3329; --c2s:#3a2d1c; --c3s:#2f2539; --c4s:#3a2228;
+    --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 80px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px}
+.hero{grid-column:1/-1}
+.home{display:inline-block;color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;margin-bottom:8px}
+.hero h1{font-size:28px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+.hero .sub{color:var(--muted);margin:0 0 18px}
+.info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.info div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.info dt{font-size:12px;color:var(--muted);margin:0}
+.info dd{margin:2px 0 0;font-weight:600;font-size:15px;line-height:1.45}
+.howto{background:var(--accent-soft);border-radius:12px;padding:12px 16px;font-size:15px}
+.howto ol{margin:6px 0 0;padding-left:20px}
+nav.side{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}
+.toolbar{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.btn{font:inherit;font-size:14px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;text-align:center}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.progress{font-size:13px;color:var(--muted)}
+.bar{height:6px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.navpart{margin-bottom:12px}
+.navlabel{font-size:12px;color:var(--muted);margin-bottom:4px}
+.chips-row{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:32px;padding:0 8px;border-radius:8px;background:var(--surface);border:1px solid var(--line);color:var(--text);text-decoration:none;font-size:14px;font-weight:600}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.done{background:var(--c1s);border-color:var(--ok);color:var(--ok)}
+.chip.wide{min-width:52px}
+main{min-width:0}
+.parthead{display:flex;align-items:baseline;gap:10px;font-size:20px;margin:36px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.parthead:first-child{margin-top:0}
+.parthead small{font-size:13px;color:var(--muted);font-weight:400}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:18px;box-shadow:var(--shadow)}
+.qhead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;margin-bottom:14px}
+.qnum{background:var(--accent);color:var(--surface);font-weight:700;border-radius:10px;padding:4px 10px;font-size:15px;line-height:1.5}
+.qtitle h3{margin:0;font-size:19px;line-height:1.4;letter-spacing:-.005em}
+.qtitle .ko{margin:2px 0 0;color:var(--muted);font-size:15px}
+.qtitle .src{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+.done{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap;padding-top:4px}
+.done input{width:17px;height:17px;accent-color:var(--ok)}
+.sectag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 8px;margin:4px 0 6px}
+.related h4{font-size:15.5px;margin:18px 0 6px}
+.related p,.related ul,.related ol{margin:6px 0}
+.related ul,.related ol{padding-left:22px}
+.related li{margin:3px 0}
+.en{font-family:Georgia,"Times New Roman",serif;font-style:italic}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14.5px;line-height:1.55}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+thead th{background:var(--surface2);font-size:13.5px}
+tr.hl td{background:var(--c2s)}
+td.ok{color:var(--ok);font-weight:600} td.no{color:var(--no);font-weight:600}
+blockquote{margin:10px 0;padding:8px 14px;border-left:3px solid var(--accent);background:var(--surface2);border-radius:0 8px 8px 0;font-family:Georgia,"Times New Roman",serif;font-style:italic}
+blockquote cite{display:block;font-style:normal;font-family:inherit;font-size:12.5px;color:var(--muted);margin-top:2px}
+.flag{background:var(--flag);border:1px solid var(--flag-line);border-radius:10px;padding:8px 12px;font-size:14.5px;margin:4px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--surface2);border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:13.5px}
+.tree{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface2);text-align:center;font-size:14px}
+.tree-top{display:inline-block;background:var(--c4s);border:1px solid var(--c4);border-radius:8px;padding:4px 12px;font-weight:600;margin-bottom:10px}
+.tree-row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0}
+.tree-row span{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.tree-row.sub span{color:var(--muted);font-size:13px}
+.think{margin:16px 0 4px;background:var(--surface2);border-radius:12px;padding:10px 16px;font-size:14.5px}
+.think ul{margin:4px 0 0;padding-left:20px}
+details.answer{margin-top:14px;border:1px dashed var(--line);border-radius:12px;background:var(--surface)}
+details.answer[open]{border-style:solid;border-color:var(--accent)}
+summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+.sum-close{display:none} details[open] .sum-open{display:none} details[open] .sum-close{display:inline}
+.ans-body{padding:0 16px 16px}
+.steps{list-style:none;padding:0;margin:4px 0 12px;display:flex;flex-wrap:wrap;gap:6px}
+.steps li{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:99px;font-size:13.5px;font-weight:600}
+.dot{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-size:11.5px;font-weight:700;color:#fff;flex:none}
+sup.dot{width:17px;height:17px;font-size:10.5px;margin-right:4px;vertical-align:2px}
+.c0{--c:var(--c0);--cs:var(--c0s)} .c1{--c:var(--c1);--cs:var(--c1s)} .c2{--c:var(--c2);--cs:var(--c2s)} .c3{--c:var(--c3);--cs:var(--c3s)} .c4{--c:var(--c4);--cs:var(--c4s)}
+.steps li{background:var(--cs);color:var(--c)} .steps .dot, .seg .dot{background:var(--c)}
+:root[data-theme="dark"] .dot{color:#16171a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dot{color:#16171a}}
+.exam{font-family:Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.85;margin:4px 0 0;padding:14px 16px;border-radius:10px;background:var(--surface2)}
+.seg{box-shadow:inset 0 -2px 0 var(--cs);padding-bottom:1px}
+.wc{font-weight:400;color:var(--muted);margin-left:6px}
+.note{margin-top:12px;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.note b{color:var(--text);margin-right:4px}
+.comp,.notes{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:18px;box-shadow:var(--shadow)}
+.comp h3{margin:18px 0 6px;font-size:16.5px}
+.small{font-size:13.5px;color:var(--muted)}
+footer{grid-column:1/-1;color:var(--muted);font-size:13px;text-align:center}
+
+.supp{display:inline-block;font-size:11.5px;font-weight:700;color:var(--c2);background:var(--c2s);border:1px solid var(--c2);border-radius:5px;padding:0 5px;margin-right:4px;line-height:1.5;vertical-align:1px;font-style:normal}
+.k{display:inline-block;font-size:12px;font-weight:700;color:var(--muted);margin-right:8px;white-space:nowrap}
+.strategy{background:var(--accent-soft);border-radius:10px;padding:10px 14px;margin:4px 0 12px;font-size:14.5px}
+.strategy .k{color:var(--accent)}
+.stepcards{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-direction:column;gap:8px}
+.step{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.step .dot{background:var(--c)}
+.step-h{display:flex;align-items:center;gap:8px;color:var(--c);font-size:15px;margin-bottom:4px}
+.step-b p{margin:3px 0;font-size:14.5px;line-height:1.6;display:flex;gap:4px;align-items:baseline}
+.step-b .k{min-width:76px}
+.step-b .why{color:var(--muted)}
+.kws{display:flex;flex-wrap:wrap;gap:5px}
+.kws span{font-family:Georgia,"Times New Roman",serif;font-size:13.5px;background:var(--cs);color:var(--text);border-radius:6px;padding:0 7px}
+.wow{margin-top:12px;background:var(--c1s);border-radius:10px;padding:10px 14px;font-size:14.5px}
+.wow .k{color:var(--ok)}
+.pitfalls{margin-top:10px;background:var(--c4s);border-radius:10px;padding:10px 14px;font-size:14.5px}
+.pitfalls .k{color:var(--no)}
+.pitfalls ul{margin:4px 0 0;padding-left:20px}
+@media (max-width:860px){.step-b p{flex-direction:column;gap:0}.step-b .k{min-width:0}}
+@media (max-width:860px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:20px}
+  nav.side{position:static;max-height:none;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .toolbar{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .toolbar .progress{flex:1 1 100%}
+  nav.side{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+  nav.side .toolbar{grid-column:1/-1}
+  .navpart{margin-bottom:8px}
+  .info{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero h1{font-size:23px}
+  .q,.comp,.notes{padding:16px 14px;border-radius:14px}
+  .qhead{grid-template-columns:auto minmax(0,1fr);gap:10px}
+  .done{grid-column:1/-1;padding-top:0}
+  .qtitle h3{font-size:17px}
+  table{font-size:13.5px}
+  th,td{padding:6px 7px}
+  .exam{font-size:15.5px;padding:12px}
+}
+@media print{
+  body{background:#fff;font-size:12pt}
+  .wrap{display:block;padding:0}
+  nav.side,.toolbar,.done,summary{display:none!important}
+  .q,.comp,.notes{box-shadow:none;break-inside:auto;border-color:#ccc}
+  .ans-body{padding:0}
+  details.answer{border:none}
+  .parthead{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <a class="home" href="index.html">← 공학윤리</a>
+  <h1>공학윤리 중간고사 대비: 20문항</h1>
+  <p class="sub">문항마다 관련 수업 내용을 먼저 읽고 직접 답을 구상한 뒤, 답안 구조와 시험지 답안을 펼쳐 맞춰 보세요.</p>
+  <dl class="info">
+    <div><dt>일시</dt><dd>10/19(월) 수업 시간 · 장소 공지 확인</dd></div>
+    <div><dt>형식</dt><dd>필기 · 펜만 · 컨닝페이퍼 불가</dd></div>
+    <div><dt>문제</dt><dd>리스트에서 3 + 미리 안 알려준 종합 1</dd></div>
+    <div><dt>분량 · 채점</dt><dd>문제당 앞면 1/4 · 3~6점(24점이 사실상 최고)</dd></div>
+  </dl>
+  <div class="howto"><b>쓰는 법</b>
+    <ol>
+      <li><b>관련 수업 내용</b>을 읽는다(교수가 말한 것 기준, 수업 밖 보충은 따로 표시)</li>
+      <li><b>생각해 보기</b>의 질문으로 내 답의 뼈대를 먼저 잡아 본다</li>
+      <li><b>답안 보기</b>를 펼쳐 구조(번호 색)와 실제 답안을 비교한다. 다 외웠으면 <b>외웠음</b>에 체크</li>
+    </ol>
+  </div>
+</header>
+
+<nav class="side" aria-label="문항 목록">
+  <div class="toolbar">
+    <button class="btn" id="toggleAll" type="button">답안 모두 펼치기</button>
+    <div class="progress">외운 문항 <b id="pcount">0</b> / 20<div class="bar"><i id="pbar"></i></div></div>
+  </div>
+  <div class="navpart"><div class="navlabel">철학과 윤리</div><div class="chips-row"><a class="chip" href="#q1" data-q="1">1</a><a class="chip" href="#q2" data-q="2">2</a><a class="chip" href="#q3" data-q="3">3</a><a class="chip" href="#q4" data-q="4">4</a></div></div><div class="navpart"><div class="navlabel">윤리 이론</div><div class="chips-row"><a class="chip" href="#q5" data-q="5">5</a><a class="chip" href="#q6" data-q="6">6</a><a class="chip" href="#q7" data-q="7">7</a></div></div><div class="navpart"><div class="navlabel">전문직 윤리 · NSPE</div><div class="chips-row"><a class="chip" href="#q8" data-q="8">8</a><a class="chip" href="#q9" data-q="9">9</a></div></div><div class="navpart"><div class="navlabel">정직과 부정직</div><div class="chips-row"><a class="chip" href="#q10" data-q="10">10</a><a class="chip" href="#q11" data-q="11">11</a><a class="chip" href="#q12" data-q="12">12</a></div></div><div class="navpart"><div class="navlabel">위험과 안전</div><div class="chips-row"><a class="chip" href="#q13" data-q="13">13</a><a class="chip" href="#q14" data-q="14">14</a><a class="chip" href="#q15" data-q="15">15</a></div></div><div class="navpart"><div class="navlabel">학문윤리</div><div class="chips-row"><a class="chip" href="#q16" data-q="16">16</a><a class="chip" href="#q17" data-q="17">17</a></div></div><div class="navpart"><div class="navlabel">이원형 교수 특강</div><div class="chips-row"><a class="chip" href="#q18" data-q="18">18</a><a class="chip" href="#q19" data-q="19">19</a></div></div><div class="navpart"><div class="navlabel">엔지니어와 경영자</div><div class="chips-row"><a class="chip" href="#q20" data-q="20">20</a></div></div><div class="navpart"><div class="navlabel">마무리</div><div class="chips-row"><a class="chip wide" href="#comp">종합</a><a class="chip wide" href="#notes">보충</a></div></div>
+</nav>
+
+<main>
+<h2 class="parthead" id="p1"><span>철학과 윤리</span><small>01~03회</small></h2>
+<article class="q" id="q1">
+  <header class="qhead">
+    <div class="qnum">Q1</div>
+    <div class="qtitle">
+      <h3>What is critical thinking?</h3>
+      <p class="ko">비판적 사고란 무엇인가?</p>
+      <p class="src">02회 · 자료 02a</p>
+    </div>
+    <label class="done"><input type="checkbox" data-done="1"><span>외웠음</span></label>
+  </header>
+  <section class="related">
+    <div class="sectag">관련 수업 내용</div>
+    
+<h4>철학의 두 특징 중 하나</h4>
+<table><thead><tr><th>특징</th><th>반대 개념</th><th>교수 설명</th></tr></thead><tbody>
+<tr><td>반성적 사고<br><span class="en">reflective thinking</span></td><td>반응<br><span class="en">reaction</span></td><td>배고프면 먹는 건 반응. 생각에 대해 생각하는 것이 반성. 동물에겐 없다</td></tr>
+<tr class="hl"><td><b>비판적 사고</b><br><span class="en">critical thinking</span></td><td><b>신화적 사고</b><br><span class="en">mythical thinking</span></td><td>남들이 <b>당연하게 여기는 것을 의심</b>하는 것. 신화적 사고 = 좋은 이유 없이 믿고 따르는 것</td></tr>
+</tbody></table>
+<blockquote>Philosophy begins when you doubt about things that other people take for granted. <cite>02회</cite></blockquote>
+<blockquote>Mythical thinking is that you trust something without any good reason. <cite>02회</cite></blockquote>
+
+<h4>교수의 예시</h4>
+<ul>
+<li><b>매주 일요일 11시 교회</b>: 평생 그래 왔으니까 가서 졸다 온다. 안 가면 기분이 나쁘다. Why? → 이유 없이 습관을 따르는 <b>신화적 사고</b>의 예</li>
+<li>"어릴 땐 공부해야 한다. But why? 대학에 꼭 가야 하나?" → 당연한 상식을 의심하는 비판적 사고의 모습</li>
+</ul>
+<div class="flag">교회 예 직후 녹취에 "That's critical thinking."이 나오지만 문맥상 반어적 축약이다. 답안에는 교회 예를 <b>신화적 사고의 예</b>로 쓴다.</div>
+
+<h4>효용과 한계</h4>
+<ul>
+<li><b>효용: 신화 극복</b>. 인류 진보는 신화를 거듭 극복해 온 역사. 옛 신화는 안 믿지만 <b>우리도 계속 새 신화를 만든다</b></li>
+<li><b>한계</b>: 의심만으로는 철학이 아니다. 세 번째 조건인 <b>철학사에서 승인된 용어와 방법</b>(일반적·논리적·합리적 사고)이 붙어야 한다</li>
+</ul>
+<blockquote>The history of human progress is overcoming myth again and again. … we are creating myths as well, constantly. <cite>02회</cite></blockquote>
+<blockquote>Philosophy is critical thinking, but critical thinking is not philosophy. <cite>02회</cite></blockquote>
+
+<h4>실용성 (03·04회)</h4>
+<ul>
+<li><b>always, absolute, perfect</b>는 "감당할 수 없는 단어"라 쓰지 말라. 어느 정도의 확신이면 충분하다</li>
+<li>의심은 목적이 있는 행위: 질문하면 더 알게 되어 확신이 강해진다</li>
+<li>비판적·반성적이면 <b>더 나은 결정</b>을 내릴 가능성이 크다. 04회: 좋은 철학자의 가장 중요한 자질 = <b>관찰력</b>(현실을 자세히 보는 것)</li>
+</ul>
+<blockquote>Philosophical doubt is a purposeful act to know more. <cite>03회</cite></blockquote>
+
+  </section>
+  <aside class="think"><b>답을 쓰기 전에 생각해 보기</b><ul><li>비판적 사고를 &#x27;신화적 사고&#x27;와 대비하지 않고 설명할 수 있나?</li><li>왜 비판적 사고만으로는 철학이 아닌가?</li><li>내 삶에서 &#x27;당연하게 여기는 것&#x27;의 예를 하나 들 수 있나?</li></ul></aside>
+  <details class="answer" data-ans="1">
+    <summary><span class="sum-open">답안 구조와 시험지 답안 보기</span><span class="sum-close">답안 접기</span></summary>
+    <div class="ans-body">
+      <div class="sectag">답안 구조</div>
+      <div class="strategy"><span class="k">전략</span>정의(수업 문장) → 신화적 사고와 대비 + 교회 예 → 효용 → 한계 → 실용성 순서로, &#x27;의심&#x27;이라는 한 단어를 축으로 끌고 간다. 정의와 반대 개념까지가 방향 점수, 한계(critical thinking alone is not philosophy)까지 가면 구성 점수, 03·04회의 실용성·purposeful doubt 연결이 wow에서 갈린다.</div>
+      <ol class="stepcards"><li class="step c0"><div class="step-h"><span class="dot">1</span><b>정의</b></div><div class="step-b"><p><span class="k">무엇을</span><span>비판적 사고가 철학의 두 특징 중 하나라는 위치(반성적 사고와 짝)와, &#x27;남들이 당연하게 여기는 것을 의심하는 것&#x27;이라는 핵심 정의를 쓴다. 채점자는 수업의 정의 문장이 들어갔는지를 본다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>one of the two features of philosophy</span><span>reflective thinking</span><span>doubt what other people take for granted</span><span>Philosophy begins when</span></span></p><p class="why"><span class="k">왜 여기</span><span>첫 문장에서 수업식 정의를 박아야 &#x27;방향(4점)&#x27;이 확보되고, 빠지면 일반 상식 답안으로 읽힌다.</span></p></div></li><li class="step c1"><div class="step-h"><span class="dot">2</span><b>반대 개념 + 예</b></div><div class="step-b"><p><span class="k">무엇을</span><span>반대 개념인 신화적 사고(이유 없이 따르는 것)를 대비하고, 교수의 일요일 11시 교회 예를 붙여 개념을 구체화한다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>mythical thinking</span><span>without any reason</span><span>every Sunday at 11</span><span>following a custom</span></span></p><p class="why"><span class="k">왜 여기</span><span>대비 개념과 수업 예시가 있어야 &#x27;수업을 들었다&#x27;는 증거가 되고, 없으면 정의만 반복한 답이 된다.</span></p></div></li><li class="step c2"><div class="step-h"><span class="dot">3</span><b>효용</b></div><div class="step-b"><p><span class="k">무엇을</span><span>비판적 사고가 왜 필요한지, 즉 옛 신화뿐 아니라 우리가 계속 만드는 새 신화를 극복하게 한다는 점을 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Critical thinking helps us</span><span>overcome myths</span><span>new myths today</span></span></p><p class="why"><span class="k">왜 여기</span><span>정의에서 의미로 넘어가는 다리 역할이라, 빠지면 개념 나열로 끝난다.</span></p></div></li><li class="step c3"><div class="step-h"><span class="dot">4</span><b>한계</b></div><div class="step-b"><p><span class="k">무엇을</span><span>비판적 사고만으로는 철학이 아니며, 철학사에서 승인된 용어·방법(일반적·논리적·합리적 사고)이 더해져야 한다는 점을 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>critical thinking alone is not philosophy</span><span>terms and methods</span><span>history of philosophy</span></span></p><p class="why"><span class="k">왜 여기</span><span>교수가 직접 강조한 반전 포인트로, 이게 있어야 &#x27;구성(5점)&#x27; 이상으로 평가받는다.</span></p></div></li><li class="step c4"><div class="step-h"><span class="dot">5</span><b>실용성</b></div><div class="step-b"><p><span class="k">무엇을</span><span>always·absolute 같은 단정어를 피하는 훈련이 관찰력과 더 나은 결정으로 이어진다는 03·04회 내용을 마무리로 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>practical</span><span>look carefully</span><span>better decisions</span></span></p><p class="why"><span class="k">왜 여기</span><span>다른 회차와 연결하는 마무리라 wow 점수를 노리는 자리이며, 빠져도 답은 성립하지만 깊이가 줄어든다.</span></p></div></li></ol>
+      <div class="sectag">시험지에 쓸 답안 <span class="wc">100단어 · 앞면 1/4</span></div>
+      <p class="exam"><span class="seg c0"><sup class="dot">1</sup>Critical thinking is one of the two features of philosophy. The other is reflective thinking. Philosophy begins when we doubt what other people take for granted.</span> <span class="seg c1"><sup class="dot">2</sup>The opposite is mythical thinking. It means following a custom without any reason. For example, someone goes to church every Sunday at 11 just because everyone does.</span> <span class="seg c2"><sup class="dot">3</sup>Critical thinking helps us overcome myths, and we still make new myths today.</span> <span class="seg c3"><sup class="dot">4</sup>But critical thinking alone is not philosophy. Philosophy must also use terms and methods approved in the history of philosophy.</span> <span class="seg c4"><sup class="dot">5</sup>Critical thinking is also practical. It helps us look carefully and make better decisions.</span></p>
+      <div class="wow"><span class="k">6점을 노린다면</span>의심이 회의주의가 아니라 더 알기 위한 목적 있는 행위라는 03회 발언을 한 줄 덧붙이면 깊이가 생긴다: &quot;Philosophical doubt is not doubt for its own sake. It is a purposeful act to know more.&quot;</div>
+      <div class="pitfalls"><span class="k">감점 포인트</span><ul><li>교회 예를 &#x27;비판적 사고의 예&#x27;로 써 버리는 실수. 이유 없이 습관대로 가는 것은 신화적 사고의 예다.</li><li>&#x27;비판적 사고 = 철학&#x27;으로 등치하는 것. 교수는 &quot;critical thinking is not philosophy&quot;를 분명히 했다.</li><li>비판적 사고를 &#x27;남을 비난하는 것&#x27;이나 &#x27;무조건 의심&#x27;으로 설명하는 것. 수업에서는 당연시된 것을 묻는 것, 목적 있는 의심이다.</li><li>답안에서 always, absolute, perfect를 쓰는 것. 교수가 쓰지 말라고 한 단어라 이 문항에서는 특히 감점 요인이 된다.</li></ul></div>
+      
+    </div>
+  </details>
+</article>
+<article class="q" id="q2">
+  <header class="qhead">
+    <div class="qnum">Q2</div>
+    <div class="qtitle">
+      <h3>What is philosophy in its broad sense?</h3>
+      <p class="ko">넓은 의미의 철학은 무엇인가?</p>
+      <p class="src">02회 · 자료 02a</p>
+    </div>
+    <label class="done"><input type="checkbox" data-done="2"><span>외웠음</span></label>
+  </header>
+  <section class="related">
+    <div class="sectag">관련 수업 내용</div>
+    
+<h4>철학의 세 조건</h4>
+<table><thead><tr><th>조건</th><th>슬라이드 문구</th></tr></thead><tbody>
+<tr><td>① <b>반성적 사고</b></td><td><span class="en">Philosophy is reflective thinking.</span> 단서: <span class="en">Not all reflective thinking is philosophy.</span></td></tr>
+<tr><td>② <b>비판적 사고</b></td><td><span class="en">Philosophy begins when one doubts what others take for granted.</span></td></tr>
+<tr class="hl"><td>③ <b>승인된 용어·방법</b></td><td><span class="en">conducted with terms and methods that have been approved in the history of philosophy (general, logical, and rational thinking)</span></td></tr>
+</tbody></table>
+<ul><li>③이 생기는 과정: 질문에 답하려는 시도가 쌓여 지식이 되고, 그 속에서 <b>방법론과 용어</b>가 확립된다. 예: "왜 배고픈가?"가 인체·소화기관 지식으로 자란다</li></ul>
+<blockquote>According to this definition, most areas in academia belong to philosophy. <cite>02회 슬라이드</cite></blockquote>
+
+<h4>넓은 의미의 근거 세 가지</h4>
+<table><thead><tr><th>근거</th><th>논점</th></tr></thead><tbody>
+<tr><td><b>지식의 나무</b><br><span class="en">The Tree of Knowledge</span></td><td>모든 학문이 연결돼 있고, 넓은 의미에서 이 나무 전체가 철학</td></tr>
+<tr><td><b>뉴턴</b></td><td>물리학을 했지만 scientist가 아니라 <b>natural philosopher</b>로 불렸다</td></tr>
+<tr><td><b>PhD</b></td><td>Doctor of Philosophy. "너희도 넓은 의미에선 철학을 공부한다"</td></tr>
+</tbody></table>
+<blockquote>These pictures show that all disciplines are connected. … in a broad sense, this entire tree is like philosophy. <cite>02회</cite></blockquote>
+<div class="flag">슬라이드에는 그림 제목 "The Tree of Knowledge"만 있고 데카르트 이름은 없다(녹취 판독도 불확실). 답안에는 이름 없이 쓴다. 교수 설명상 나무의 <b>뿌리는 형이상학</b>이므로 "philosophy is the root"라고 쓸 때 이 점을 알고 있자.</div>
+
+<h4>넓은 의미 vs 좁은 의미</h4>
+<table><thead><tr><th></th><th>넓은 의미 <span class="en">broad sense</span></th><th>좁은 의미 <span class="en">narrow sense</span></th></tr></thead><tbody>
+<tr><td>범위</td><td><b>모든 학문</b> (All Disciplines!)</td><td>다른 학문이 독립해 나간 뒤 <b>남은 어려운 질문</b></td></tr>
+<tr><td>내용</td><td>물리학·생물학·법학·공학 등</td><td>형이상학 <span class="en">metaphysics</span>, 인식론 <span class="en">epistemology</span>, 윤리학 <span class="en">ethics</span>, 논리학 <span class="en">logic</span></td></tr>
+</tbody></table>
+<ul><li>연결: 윤리학은 좁은 의미 철학의 한 분과이고, 공학윤리는 그 안의 응용윤리다</li></ul>
+
+  </section>
+  <aside class="think"><b>답을 쓰기 전에 생각해 보기</b><ul><li>세 조건 중 어떤 것이 &#x27;모든 학문 = 철학&#x27;을 가능하게 하나?</li><li>넓은 의미를 설명할 때 근거(뉴턴, PhD)를 몇 개 쓸 것인가?</li><li>좁은 의미와 대비하는 문장을 넣을지, 1/4쪽 안에서?</li></ul></aside>
+  <details class="answer" data-ans="2">
+    <summary><span class="sum-open">답안 구조와 시험지 답안 보기</span><span class="sum-close">답안 접기</span></summary>
+    <div class="ans-body">
+      <div class="sectag">답안 구조</div>
+      <div class="strategy"><span class="k">전략</span>세 조건 → 결론 → 근거 → 좁은 의미와 대비라는 연역 순서로 쓴다. 방향 점수는 &#x27;모든 학문&#x27;이라는 결론, 구성 점수는 세 번째 조건에서 결론을 끌어내는 논리 연결과 근거 셋, wow는 분리 과정이나 메타 학문 같은 한 겹 더 깊은 설명에서 갈린다.</div>
+      <ol class="stepcards"><li class="step c0"><div class="step-h"><span class="dot">1</span><b>세 조건</b></div><div class="step-b"><p><span class="k">무엇을</span><span>철학의 세 조건(반성적 사고, 비판적 사고, 철학사에서 승인된 용어·방법 = 일반적·논리적·합리적 사고)을 빠짐없이 쓴다. 채점자는 세 번째 조건이 있는지를 가장 먼저 본다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>three conditions</span><span>reflective thinking</span><span>critical thinking</span><span>terms and methods approved in the history of philosophy</span></span></p><p class="why"><span class="k">왜 여기</span><span>&#x27;넓은 의미 = 모든 학문&#x27;이라는 결론의 전제이므로 맨 앞에 와야 하고, 세 번째 조건이 빠지면 결론이 근거 없이 튀어나온다.</span></p></div></li><li class="step c1"><div class="step-h"><span class="dot">2</span><b>결론: 모든 학문</b></div><div class="step-b"><p><span class="k">무엇을</span><span>세 조건을 만족하면 대부분의 학문이 철학에 속하므로, 넓은 의미의 철학 = 모든 학문이라는 결론을 질문에 대한 직접 답으로 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>most academic fields belong to philosophy</span><span>broad sense</span><span>all disciplines</span></span></p><p class="why"><span class="k">왜 여기</span><span>질문에 대한 직접 답이라 이 문장이 없으면 방향 점수 자체가 흔들린다.</span></p></div></li><li class="step c2"><div class="step-h"><span class="dot">3</span><b>근거</b></div><div class="step-b"><p><span class="k">무엇을</span><span>지식의 나무(뿌리는 형이상학, 줄기는 물리학, 가지는 나머지 학문이고 나무 전체가 철학), 뉴턴은 자연철학자, PhD는 Doctor of Philosophy라는 세 근거로 결론을 뒷받침한다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>tree of knowledge</span><span>The whole tree is philosophy</span><span>natural philosopher</span><span>Doctor of Philosophy</span></span></p><p class="why"><span class="k">왜 여기</span><span>수업 고유의 근거가 결론을 설득력 있게 만들어 구성 점수를 받는 자리이며, 빠지면 주장만 남는다.</span></p></div></li><li class="step c3"><div class="step-h"><span class="dot">4</span><b>대비: 좁은 의미</b></div><div class="step-b"><p><span class="k">무엇을</span><span>좁은 의미의 철학(다른 학문이 독립한 뒤 남은 형이상학·인식론·윤리학·논리학)과 대비해 넓은 의미를 선명하게 한다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>narrow sense</span><span>what is left</span><span>became independent</span><span>metaphysics, epistemology, ethics and logic</span></span></p><p class="why"><span class="k">왜 여기</span><span>대비가 있어야 &#x27;넓은&#x27;이라는 말의 의미가 분명해져서 마무리로 적합하고, 빠지면 개념의 경계가 흐려진다.</span></p></div></li></ol>
+      <div class="sectag">시험지에 쓸 답안 <span class="wc">99단어 · 앞면 1/4</span></div>
+      <p class="exam"><span class="seg c0"><sup class="dot">1</sup>Philosophy has three conditions. It is reflective thinking, it is critical thinking, and it uses terms and methods approved in the history of philosophy.</span> <span class="seg c1"><sup class="dot">2</sup>So most academic fields belong to philosophy. In the broad sense, philosophy means all disciplines.</span> <span class="seg c2"><sup class="dot">3</sup>In the tree of knowledge, metaphysics is the root, physics is the trunk, and the other sciences are branches. The whole tree is philosophy. Newton was called a natural philosopher. A doctoral degree is a PhD, Doctor of Philosophy.</span> <span class="seg c3"><sup class="dot">4</sup>In the narrow sense, philosophy is what is left after other fields became independent. These are metaphysics, epistemology, ethics and logic.</span></p>
+      <div class="wow"><span class="k">6점을 노린다면</span>좁은 의미 대비 뒤에 철학이 메타 학문이기도 하다는 점을 한 줄 붙이면 깊이가 생긴다: &quot;Philosophy is also a study about other studies. &#x27;What is law?&#x27; is not a question of law. It is a question of philosophy.&quot;</div>
+      <div class="pitfalls"><span class="k">감점 포인트</span><ul><li>세 번째 조건(승인된 용어·방법)을 빼고 반성적·비판적 사고만 쓰는 것. 그러면 &#x27;모든 학문&#x27;이라는 결론이 나오지 않는다.</li><li>넓은 의미와 좁은 의미를 뒤바꾸거나, 넓은 의미를 &#x27;삶의 의미에 대한 생각&#x27;으로 쓰는 것. 교수는 철학과에서 삶의 의미를 배우지 않는다고 했다.</li><li>지식의 나무를 데카르트 이름과 함께 단정적으로 쓰는 것. 슬라이드에는 이름이 없고 녹취의 이름 판독도 확신 중간이다. 안전하게는 이름 없이 쓴다.</li><li>근거를 하나도 들지 않고 결론만 쓰는 것. 1/4쪽이라도 뉴턴이나 PhD 중 하나는 넣어야 한다.</li></ul></div>
+      <div class="note"><b>주의 · 보충</b> &#x27;지식의 나무&#x27;를 데카르트의 비유로 설명한 건 요약 기록 기준입니다. 슬라이드에는 그림만 있고 이름이 없으니, 답안에는 이름 없이 &quot;tree of knowledge&quot;로만 썼습니다.</div>
+    </div>
+  </details>
+</article>
+<article class="q" id="q3">
+  <header class="qhead">
+    <div class="qnum">Q3</div>
+    <div class="qtitle">
+      <h3>Why do we philosophize?</h3>
+      <p class="ko">우리는 왜 철학하는가?</p>
+      <p class="src">02·03·04회 · 자료 02a &quot;Why Learn Philosophy?&quot;</p>
+    </div>
+    <label class="done"><input type="checkbox" data-done="3"><span>외웠음</span></label>
+  </header>
+  <section class="related">
+    <div class="sectag">관련 수업 내용</div>
+    
+<h4>슬라이드 "Why Learn Philosophy?"</h4>
+<table><thead><tr><th>항목</th><th>교수 설명</th></tr></thead><tbody>
+<tr><td><b>A moment when one becomes human</b></td><td>먹고 자고 걸을 때 우리는 동물과 같다. <b>반성적·비판적 사고의 순간</b>이 인간과 동물을 가르고 우리를 인간으로 만든다</td></tr>
+<tr><td><b>Questions come to us</b> (구두)</td><td>원하지 않아도 "여기서 뭘 하고 있지?", "죽으면 어떻게 되지?" 같은 근본 질문이 찾아온다</td></tr>
+<tr><td><b>Overcoming myths</b></td><td>옛 신화는 안 믿지만 우리도 계속 새 신화를 만든다</td></tr>
+<tr><td><b>Balanced and happy life</b></td><td>신화를 극복하고 삶을 반성해서 더 균형 잡히고 행복한 삶</td></tr>
+<tr class="hl"><td><b>Time to be human</b></td><td>대학은 책임은 적고 시간은 많아 반성·비판을 연습하기 가장 좋은 때. 졸업 후엔 "동물처럼 살도록 강요받는다"</td></tr>
+</tbody></table>
+<div class="flag">"Questions come to us"는 Why Learn Philosophy? 페이지에는 없고, 슬라이드상 <b>Why do We Need Ethics? → Personal Aspect</b>에 있다. 02회에 철학을 배우는 이유로 구두로 말했으니 답안에 써도 수업 근거는 있다.</div>
+
+<h4>교수 원문</h4>
+<blockquote>Animals and human beings are very different because of the moment of reflective thinking and critical thinking. And that moment makes us human. <cite>02회</cite></blockquote>
+<blockquote>Philosophy is needed, required, because questions come to us. <cite>02회</cite></blockquote>
+<blockquote>Once you graduate from university, you will be forced to live like animals. So this is kind of a window time when you live fully like a human. <cite>02회</cite></blockquote>
+
+<h4>예시와 논점</h4>
+<ul>
+<li>교수 아버지(거의 90세): "죽으면 어떻게 되나"가 현실적 질문 → 근본 질문은 의도와 상관없이 찾아온다</li>
+<li>"여자친구가 정말 너를 사랑한다고 확신하나?" → 우리도 지금 새 신화를 만든다</li>
+<li>"질문을 너무 많이 하면 상사가 해고한다" → 졸업 후엔 시간·기회가 없으니 대학이 질문의 최적기</li>
+</ul>
+
+<h4>덧붙일 것: 철학은 실용적이다 (03·04회)</h4>
+<ul>
+<li>비판적·반성적이면 <b>더 나은 결정</b>을 내릴 가능성이 크다. <span class="en">being philosophical often means being cautious</span></li>
+<li>04회: 좋은 철학자의 가장 중요한 자질 = <b>관찰력</b>. 철학 책은 어렵지만 철학적 태도는 실용적</li>
+</ul>
+<blockquote>Philosophy is the most realistic way of thinking. And practical, therefore. <cite>03회</cite></blockquote>
+
+  </section>
+  <aside class="think"><b>답을 쓰기 전에 생각해 보기</b><ul><li>이유를 &#x27;개인적 이유&#x27;와 &#x27;시기(대학)&#x27;로 묶어 쓸 수 있나?</li><li>5개를 다 쓸지, 3개만 골라 예를 붙일지?</li></ul></aside>
+  <details class="answer" data-ans="3">
+    <summary><span class="sum-open">답안 구조와 시험지 답안 보기</span><span class="sum-close">답안 접기</span></summary>
+    <div class="ans-body">
+      <div class="sectag">답안 구조</div>
+      <div class="strategy"><span class="k">전략</span>슬라이드 항목 순서(인간됨 → 질문 → 신화 → 행복·대학)대로 번호를 매겨 나열하고, 실용성을 마지막에 덧붙인다. 이유를 3개 이상 정확한 수업 표현으로 쓰면 방향, 각 이유마다 한 구절씩 설명(동물은 반응만, 새 신화 등)을 붙이면 구성, 03·04회 실용성이나 신앙 질문 연결이 wow에서 갈린다.</div>
+      <ol class="stepcards"><li class="step c0"><div class="step-h"><span class="dot">1</span><b>① 인간이 되는 순간</b></div><div class="step-b"><p><span class="k">무엇을</span><span>철학(반성적·비판적 사고)이 우리를 인간답게 만든다는 점과, 동물은 반응만 한다는 첫 번째 이유를 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>reflective and critical thinking</span><span>what makes us human</span><span>Animals only react</span></span></p><p class="why"><span class="k">왜 여기</span><span>슬라이드 첫 항목이자 가장 근본적인 이유라 맨 앞에 와야 하고, 빠지면 답이 &#x27;유용성&#x27; 이야기로만 흐른다.</span></p></div></li><li class="step c1"><div class="step-h"><span class="dot">2</span><b>② 질문이 찾아온다</b></div><div class="step-b"><p><span class="k">무엇을</span><span>원하든 원치 않든 &#x27;왜 여기 있나&#x27;, &#x27;죽으면 어떻게 되나&#x27; 같은 근본 질문이 삶에 찾아온다는 이유를 예와 함께 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>big questions</span><span>Why am I here?</span><span>What happens after death?</span><span>even if we do not want them</span></span></p><p class="why"><span class="k">왜 여기</span><span>철학이 선택이 아니라 피할 수 없는 일임을 보여 주는 단계로, 빠지면 &#x27;왜 굳이 해야 하나&#x27;에 답하지 못한다.</span></p></div></li><li class="step c2"><div class="step-h"><span class="dot">3</span><b>③ 신화 극복</b></div><div class="step-b"><p><span class="k">무엇을</span><span>철학이 신화를 극복하게 하며, 우리는 지금도 새 신화를 만든다는 점을 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Third</span><span>philosophy helps us overcome myths</span><span>we keep making new myths</span></span></p><p class="why"><span class="k">왜 여기</span><span>비판적 사고(Q1)와 연결되는 사회·역사적 이유로, 빠지면 이유가 개인 차원에만 머문다.</span></p></div></li><li class="step c3"><div class="step-h"><span class="dot">4</span><b>④ 행복한 삶 · 대학 시기</b></div><div class="step-b"><p><span class="k">무엇을</span><span>균형 잡히고 행복한 삶으로 이어진다는 점과, 대학이 시간·자유는 있고 책임은 적어 철학하기 가장 좋은 때라는 점을 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>balanced and happy life</span><span>best time</span><span>time and freedom</span><span>little responsibility</span></span></p><p class="why"><span class="k">왜 여기</span><span>슬라이드의 마지막 두 항목이자 학생 자신과 연결되는 결론부로, 빠지면 &#x27;지금 왜&#x27;에 대한 답이 없다.</span></p></div></li><li class="step c4"><div class="step-h"><span class="dot">5</span><b>⑤ 실용성</b></div><div class="step-b"><p><span class="k">무엇을</span><span>철학이 비실용적이라는 통념을 반박하며 관찰력과 더 나은 결정을 길러 준다는 03·04회 내용을 덧붙인다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>practical</span><span>observe carefully</span><span>decide better</span></span></p><p class="why"><span class="k">왜 여기</span><span>다른 회차와 연결하는 덧붙임이라 wow를 노리는 자리이며, 빠져도 답은 성립하지만 깊이가 줄어든다.</span></p></div></li></ol>
+      <div class="sectag">시험지에 쓸 답안 <span class="wc">91단어 · 앞면 1/4</span></div>
+      <p class="exam"><span class="seg c0"><sup class="dot">1</sup>First, we philosophize because reflective and critical thinking is what makes us human. Animals only react.</span> <span class="seg c1"><sup class="dot">2</sup>Second, big questions like &quot;Why am I here?&quot; or &quot;What happens after death?&quot; come to us even if we do not want them.</span> <span class="seg c2"><sup class="dot">3</sup>Third, philosophy helps us overcome myths, because we keep making new myths today.</span> <span class="seg c3"><sup class="dot">4</sup>Fourth, it gives us a balanced and happy life. University is the best time to practice it, because we have time and freedom but little responsibility.</span> <span class="seg c4"><sup class="dot">5</sup>Philosophy is also practical, because it helps us observe carefully and decide better.</span></p>
+      <div class="wow"><span class="k">6점을 노린다면</span>실용성 뒤에 &#x27;질문은 신앙과도 충돌하지 않는다&#x27;는 03회 답변을 한 줄 덧붙이면 한동대 맥락에서 깊이가 생긴다: &quot;Asking good questions can even glorify God. If you love God, you ask many questions about God.&quot;</div>
+      <div class="pitfalls"><span class="k">감점 포인트</span><ul><li>이유를 &#x27;교양을 위해&#x27;, &#x27;삶의 의미를 찾으려고&#x27; 같은 일반론으로만 채우는 것. 슬라이드 항목 표현(a moment when one becomes human 등)이 들어가야 한다.</li><li>다섯 가지를 다 쓰려다 설명 없이 키워드만 나열하는 것. 1/4쪽이면 각 이유에 반 문장이라도 설명을 붙인다.</li><li>&#x27;Questions come to us&#x27;를 &#x27;철학을 배우는 이유&#x27; 슬라이드 항목이라고 단정하는 것. 슬라이드상으로는 윤리가 필요한 이유(Personal Aspect)에 있다. 교수가 구두로 말한 이유로 쓰면 무난하다.</li><li>대학 시기 설명에서 &#x27;책임이 없다(no responsibility)&#x27;를 &#x27;아무것도 안 해도 된다&#x27;로 오해하게 쓰는 것. 요점은 질문할 시간과 자유가 있다는 것이다.</li></ul></div>
+      
+    </div>
+  </details>
+</article>
+<article class="q" id="q4">
+  <header class="qhead">
+    <div class="qnum">Q4</div>
+    <div class="qtitle">
+      <h3>Compare ethics with a map.</h3>
+      <p class="ko">윤리학을 지도와 비교하라.</p>
+      <p class="src">03회 00:13~00:18 · 자료 02a</p>
+    </div>
+    <label class="done"><input type="checkbox" data-done="4"><span>외웠음</span></label>
+  </header>
+  <section class="related">
+    <div class="sectag">관련 수업 내용</div>
+    
+<h4>땅과 지도의 대응</h4>
+<table><thead><tr><th>지도 비유</th><th>윤리</th></tr></thead><tbody>
+<tr><td><b>땅(land)</b>: 지도가 없어도 있다</td><td>인간 역사에 늘 있어 온 <b>도덕 판단</b>(상식): 죽이지 마라, 거짓말하지 마라, 훔치지 마라</td></tr>
+<tr><td><b>지도(map)</b>: 땅의 <b>추상(abstraction)</b></td><td><b>윤리 이론</b>: 막연한 선악 개념에 대한 <b>체계적 관점</b></td></tr>
+</tbody></table>
+<blockquote>There has always been ethical (moral) judgment in human history. Ethics as a philosophical inquiry is to find out a systematic view on such judgments. <cite>02회 슬라이드</cite></blockquote>
+<blockquote>Even if there's no map, there's still land. So the map is an abstraction of the land. <cite>03회</cite></blockquote>
+
+<h4>포항 지도 두 장 (03회)</h4>
+<ul>
+<li>"어느 쪽이 더 정확한가?" → 학생: "이쪽이 운전에 낫다" → 교수: 둘 다 충분히 정확하고 <b>목적과 표현 방식이 다를 뿐</b>. 어느 게 낫다고 할 수 없다</li>
+<li>논점: 서로 다른 윤리 이론이 <b>같은 상식적 판단</b>을 다르게 설명한다. 하나의 이론이 유일한 답이 아니다</li>
+</ul>
+<blockquote>They are accurate enough, but they have different purposes, different ways of presentation. <cite>03회</cite></blockquote>
+<div class="flag">지도 비유를 말할 때 교수는 이론 이름을 들지 않았다. 같은 03회에서 이어 다룬 덕 윤리·의무론·공리주의를 '다른 지도'의 예로 드는 것은 수업 흐름상 자연스러운 정리다.</div>
+
+<h4>왜 지도(이론)가 필요한가</h4>
+<table><thead><tr><th>지도</th><th>윤리 이론</th></tr></thead><tbody>
+<tr><td>없어도 동네 사람은 길을 찾는다</td><td>이론 없이도 선악을 안다(꼭 필요하진 않다)</td></tr>
+<tr><td>더 나은 길, 더 나은 계획, 전체 조감(overview)</td><td>내 판단을 <b>더 잘 이해</b>하고 <b>정당화·방어</b>한다(desire for justification)</td></tr>
+<tr><td>지도가 없던 길도 찾아갈 수 있다</td><td><b>새로운 상황</b>: AI처럼 기술이 만든 문제는 관습·전통만으로 대응할 수 없다</td></tr>
+</tbody></table>
+<blockquote>Without ethical theory, I know what is good and evil, but with ethical theory, I have a better understanding of my ethical judgment. <cite>03회</cite></blockquote>
+<blockquote>If you just have this concept of good and evil out of convention or tradition, you will not be able to deal with the new situation. <cite>02회</cite></blockquote>
+<ul><li>연결: 04회 "윤리 이론은 하나의 답을 주지 않는다". 결정은 개인이 하고, 문제는 그것을 어떻게 <b>방어(defend)</b>하느냐</li></ul>
+
+  </section>
+  <aside class="think"><b>답을 쓰기 전에 생각해 보기</b><ul><li>&#x27;땅&#x27;과 &#x27;지도&#x27;가 각각 무엇에 대응하는지 한 문장씩 말할 수 있나?</li><li>&#x27;둘 다 정확하다&#x27;는 점이 윤리 이론에 대해 무엇을 말해 주나?</li><li>지도가 &#x27;쓸모 있는&#x27; 이유 두 가지는?</li></ul></aside>
+  <details class="answer" data-ans="4">
+    <summary><span class="sum-open">답안 구조와 시험지 답안 보기</span><span class="sum-close">답안 접기</span></summary>
+    <div class="ans-body">
+      <div class="sectag">답안 구조</div>
+      <div class="strategy"><span class="k">전략</span>대응 관계(땅/지도) → 두 지도(여러 이론) → 효용 순으로, 비유의 각 요소를 윤리 쪽에 하나씩 짝지어 쓴다. 땅·지도 대응이 정확하면 방향, 포항 지도 두 장과 &#x27;목적이 다를 뿐 둘 다 정확&#x27;까지 쓰면 구성, 04회의 &#x27;같은 이론도 다른 결론&#x27;이나 &#x27;이론 없이도 윤리적일 수 있다&#x27;는 단서가 wow에서 갈린다.</div>
+      <ol class="stepcards"><li class="step c0"><div class="step-h"><span class="dot">1</span><b>땅 = 도덕 판단, 지도 = 이론</b></div><div class="step-b"><p><span class="k">무엇을</span><span>비유의 대응 관계를 먼저 분명히 한다: 이미 늘 있어 온 도덕 판단은 땅, 윤리학(이론)은 그 판단의 체계적 관점인 지도. 채점자는 &#x27;무엇이 땅이고 무엇이 지도인지&#x27;가 정확한지를 본다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Moral judgments have always existed</span><span>land that exists without a map</span><span>systematic view</span><span>a map shows the land</span></span></p><p class="why"><span class="k">왜 여기</span><span>비교 문항이라 대응 관계가 맨 앞에서 정확히 서야 나머지가 읽히며, 이게 흐리면 방향 점수부터 잃는다.</span></p></div></li><li class="step c1"><div class="step-h"><span class="dot">2</span><b>두 지도 → 여러 이론</b></div><div class="step-b"><p><span class="k">무엇을</span><span>포항 지도 두 장이 목적이 다를 뿐 둘 다 정확하듯, 의무론·공리주의·덕 윤리가 같은 상식을 다르게 설명하며 어느 하나가 유일한 답이 아님을 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Two different maps of Pohang</span><span>different purposes</span><span>same common sense</span><span>no theory gives the only answer</span></span></p><p class="why"><span class="k">왜 여기</span><span>교수가 실제 보여 준 예이자 비유의 핵심 통찰이라 가운데에 놓으며, 빠지면 &#x27;지도 = 이론&#x27;이라는 단순 대응으로 끝난다.</span></p></div></li><li class="step c2"><div class="step-h"><span class="dot">3</span><b>왜 필요한가</b></div><div class="step-b"><p><span class="k">무엇을</span><span>지도가 이해와 계획을 돕듯 이론은 판단을 정당화하고 기술이 만든 새 상황에 대응하게 한다는 효용으로 마무리한다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>understand the land and plan better</span><span>defend our judgments</span><span>new problems created by technology</span></span></p><p class="why"><span class="k">왜 여기</span><span>비유가 왜 중요한지 답하는 결론부로, 빠지면 비유 설명만 있고 의미가 없다.</span></p></div></li></ol>
+      <div class="sectag">시험지에 쓸 답안 <span class="wc">95단어 · 앞면 1/4</span></div>
+      <p class="exam"><span class="seg c0"><sup class="dot">1</sup>Moral judgments have always existed, like land that exists without a map. Ethics gives a systematic view of these judgments, just as a map shows the land.</span> <span class="seg c1"><sup class="dot">2</sup>Two different maps of Pohang can both be correct. They just have different purposes. In the same way, deontology, utilitarianism and virtue ethics explain the same common sense, like &quot;do not lie,&quot; in different ways. So no theory gives the only answer.</span> <span class="seg c2"><sup class="dot">3</sup>A map helps us understand the land and plan better. An ethical theory helps us defend our judgments and deal with new problems created by technology.</span></p>
+      <div class="wow"><span class="k">6점을 노린다면</span>지도가 꼭 필요하진 않지만 있으면 더 잘 이해한다는 교수의 단서를 넣으면 비유의 균형이 생긴다: &quot;We can be ethical without a theory, just as a local person can find the way without a map. But with a theory, we understand and defend our judgments better.&quot;</div>
+      <div class="pitfalls"><span class="k">감점 포인트</span><ul><li>땅과 지도를 뒤바꾸는 것. 땅이 먼저(도덕 판단), 지도는 그 표현(이론)이다.</li><li>&#x27;가장 정확한 지도(이론)를 골라야 한다&#x27;는 식으로 쓰는 것. 교수의 요지는 어느 게 더 낫다고 할 수 없다는 것이다.</li><li>지도가 길을 &#x27;알려 준다&#x27;는 데만 집중해 이론이 정답을 준다고 쓰는 것. 04회에서 같은 이론으로도 다른 결론이 나온다고 했다.</li><li>비유 설명 없이 윤리 이론 세 개 설명으로 분량을 채우는 것. 문항은 &#x27;지도와 비교하라&#x27;이다.</li></ul></div>
+      
+    </div>
+  </details>
+</article><h2 class="parthead" id="p2"><span>윤리 이론</span><small>03~04회</small></h2>
+<article class="q" id="q5">
+  <header class="qhead">
+    <div class="qnum">Q5</div>
+    <div class="qtitle">
+      <h3>Aristotelian ethics cares more about being rather than behavior. Explain.</h3>
+      <p class="ko">아리스토텔레스의 윤리학은 행위보다 존재에 더 신경을 쓴다. 설명하라.</p>
+      <p class="src">03회 00:36~00:46 · 04회 · 자료 02b</p>
+    </div>
+    <label class="done"><input type="checkbox" data-done="5"><span>외웠음</span></label>
+  </header>
+  <section class="related">
+    <div class="sectag">관련 수업 내용</div>
+    
+<h4>핵심 대비: 무엇을 할까 vs 어떤 사람인가</h4>
+<table><thead><tr><th></th><th>의무론(칸트)</th><th>공리주의(벤담·밀)</th><th>아리스토텔레스(덕 윤리)</th></tr></thead><tbody>
+<tr><td>중심 질문</td><td>무엇을 해야 하나?</td><td>무엇을 해야 하나?</td><td>어떤 사람인가?</td></tr>
+<tr class="hl"><td>판단 근거</td><td>규칙·동기 <span class="en">(rules)</span></td><td>결과 <span class="en">(consequences)</span></td><td><b>성품</b> <span class="en">(character)</span></td></tr>
+</tbody></table>
+<blockquote>So, "being before behavior," it says. It's not what to do, but who one is. <cite>03회 · 자료 02b p.4</cite></blockquote>
+<ul><li>문제의 <b>being</b> = <b>character(성품)</b>로 풀어 첫 문장에 쓴다</li></ul>
+
+<h4>유덕한 사람과 습관</h4>
+<blockquote>Virtuous people are those who can control their desire according to their reason. <cite>03회</cite></blockquote>
+<ul>
+<li>덕은 노력 한 번이 아니라 <b>오랜 습관</b>으로 형성된다: <span class="en">"It's not [a] matter of effort. It's a matter of character building."</span> <cite>03회</cite></li>
+<li><b>교수의 예: "오늘 예수님을 만났으니 오늘부터 거짓말 안 한다"</b>: 그렇게는 덕이 안 생긴다. 성품은 쉽게 바뀌지 않는다</li>
+<li><b>교수의 예: 싫어하는 친구</b>: 뒤늦게 잘해 보려 해도 어색해 보인다. 성품은 의지로 당장 못 바꾼다 → <span class="en">"very realistic"</span></li>
+<li>처방이 아니라 서술: <span class="en">description rather than prescription</span> <cite>03회 · 자료 02b p.4</cite>. "무엇을 하라"를 말하지 않는다</li>
+</ul>
+
+<h4>중용(golden mean): 상황에 맞는 적절함</h4>
+<table><thead><tr><th>감정</th><th>부족</th><th>중용</th><th>과함</th></tr></thead><tbody>
+<tr class="hl"><td>두려움 Fear</td><td>무모 Recklessness</td><td><b>용기 Courage</b></td><td>비겁 Cowardice</td></tr>
+<tr><td>분노 Anger</td><td>무기력 Lethargy</td><td><b>온화 Gentleness</b></td><td>성급함 Impatience</td></tr>
+</tbody></table>
+<ul>
+<li><span class="en">"What is good is not too much, not too little."</span> <cite>03회</cite></li>
+<li>중용에 이른 사람이 유덕한 사람</li>
+</ul>
+<blockquote>In appropriate time, in appropriate ways, you do appropriate things. <cite>04회</cite></blockquote>
+<div class="flag">04회에서 교수가 "중용 = 기계적 중간값"이라는 이해를 <b>오해</b>라고 바로잡았다. 소리 질러야 할 때 지르는 것이 중용이다. 답안에 "상황에 맞게(appropriately in each situation)"를 꼭 쓴다.</div>
+<div class="flag">슬라이드의 『니코마코스 윤리학』, 샌델·매킨타이어는 수업에서 말로 다루지 않았다. 답안에 쓰지 않아도 된다.</div>
+
+  </section>
+  <aside class="think"><b>답을 쓰기 전에 생각해 보기</b><ul><li>&#x27;being&#x27;을 한국어로 무엇이라 옮기면 답이 선명해지나? (성품·존재)</li><li>&#x27;습관&#x27;이 왜 &#x27;행위보다 존재&#x27;라는 결론으로 이어지나?</li><li>중용을 &#x27;중간값&#x27;으로 오해하지 않게 쓰려면?</li></ul></aside>
+  <details class="answer" data-ans="5">
+    <summary><span class="sum-open">답안 구조와 시험지 답안 보기</span><span class="sum-close">답안 접기</span></summary>
+    <div class="ans-body">
+      <div class="sectag">답안 구조</div>
+      <div class="strategy"><span class="k">전략</span>&#x27;질문의 차이&#x27;로 being = character를 먼저 정의하고, 습관 → 중용 → 결론 순으로 &#x27;왜 존재가 먼저인가&#x27;를 쌓는다. 방향 점수는 첫 문장의 대비에서, 구성 점수는 &#x27;습관이 성품을 만든다 → 그래서 행동은 결과일 뿐&#x27;이라는 인과 연결에서 갈린다. 중용을 &#x27;상황에 맞는 적절함&#x27;으로 쓰는지가 이해도를 보여 주는 지점이다.</div>
+      <ol class="stepcards"><li class="step c0"><div class="step-h"><span class="dot">1</span><b>질문의 차이</b></div><div class="step-b"><p><span class="k">무엇을</span><span>의무론·공리주의는 &#x27;무엇을 할까&#x27;를 묻고 아리스토텔레스는 &#x27;어떤 사람인가&#x27;를 묻는다는 대비로 문제의 &#x27;being&#x27;을 성품(character)으로 풀어낸다. 채점자는 being = character라는 해석이 첫 문장에 있는지 본다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>what we should do</span><span>what kind of person we should be</span><span>character</span></span></p><p class="why"><span class="k">왜 여기</span><span>문제 문장(&#x27;being rather than behavior&#x27;)을 정의 없이 되풀이하면 방향 점수부터 흔들리므로, 대비로 개념을 먼저 고정해 둔다.</span></p></div></li><li class="step c1"><div class="step-h"><span class="dot">2</span><b>유덕한 사람 · 습관</b></div><div class="step-b"><p><span class="k">무엇을</span><span>유덕한 사람의 정의(이성이 욕망을 통제)와 덕이 한 번의 노력이 아니라 오랜 습관으로 형성된다는 점을 쓴다. 성품이 쉽게 안 바뀐다는 데까지 가야 &#x27;존재&#x27;가 왜 중심인지 드러난다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>controls desires with reason</span><span>long habit</span><span>not from one good act</span><span>does not change quickly</span></span></p><p class="why"><span class="k">왜 여기</span><span>&#x27;행위보다 존재&#x27;의 이유가 바로 이 단계(덕은 행동 하나가 아니라 형성된 상태)이므로, 빠지면 결론이 주장만 남는다.</span></p></div></li><li class="step c2"><div class="step-h"><span class="dot">3</span><b>중용</b></div><div class="step-b"><p><span class="k">무엇을</span><span>중용을 용기(무모와 비겁 사이) 같은 예로 보이고, 기계적 중간값이 아니라 상황에 맞는 적절함이라는 04회 교정까지 쓴다. 채점자는 중용을 &#x27;산술 평균&#x27;으로 오해했는지를 본다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>golden mean</span><span>between recklessness and cowardice</span><span>not just the middle point</span><span>in the right way in each situation</span></span></p><p class="why"><span class="k">왜 여기</span><span>덕의 구체적 내용을 보여 주는 단계이고, &#x27;상황에 맞게&#x27;가 빠지면 04회에서 교수가 바로잡은 오해를 그대로 쓰게 된다.</span></p></div></li><li class="step c3"><div class="step-h"><span class="dot">4</span><b>결론</b></div><div class="step-b"><p><span class="k">무엇을</span><span>좋은 행동은 좋은 성품에서 자연스럽게 나온다는 점으로 문제 문장에 다시 답한다. 앞 단계(습관·중용)를 근거로 묶어야 한다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>good actions</span><span>come naturally from good character</span><span>Aristotle cares more about being than behavior</span></span></p><p class="why"><span class="k">왜 여기</span><span>문제 문장으로 되돌아와 닫아야 구성 점수가 나오고, 빠지면 설명 나열로 끝난다.</span></p></div></li></ol>
+      <div class="sectag">시험지에 쓸 답안 <span class="wc">99단어 · 앞면 1/4</span></div>
+      <p class="exam"><span class="seg c0"><sup class="dot">1</sup>Deontology and utilitarianism ask what we should do. Aristotle asks what kind of person we should be. His focus is character.</span> <span class="seg c1"><sup class="dot">2</sup>A virtuous person controls desires with reason. Virtue comes from long habit, not from one good act, so character does not change quickly.</span> <span class="seg c2"><sup class="dot">3</sup>A virtuous person aims for the golden mean. For example, courage is the mean between recklessness and cowardice. The mean is not just the middle point. It means acting in the right way in each situation.</span> <span class="seg c3"><sup class="dot">4</sup>What matters is whether good actions come naturally from good character. So Aristotle cares more about being than behavior.</span></p>
+      <div class="wow"><span class="k">6점을 노린다면</span>교수의 &#x27;싫어하는 친구&#x27; 예를 한 줄로 넣어 성품은 의지로 당장 못 바꾼다는 점을 보이면 좋다. 넣을 구절: &quot;If such a person suddenly tries to be nice, it looks awkward. Virtue comes from habit, not from effort.&quot;</div>
+      <div class="pitfalls"><span class="k">감점 포인트</span><ul><li>중용을 &#x27;항상 중간을 택하라&#x27;는 산술 평균으로 쓰는 것. 교수가 04회에서 직접 &#x27;오해&#x27;라고 정정했다.</li><li>&#x27;being&#x27;을 존재론(existence) 얘기로 풀어 버리는 것. 수업에서 being은 성품(character)이다.</li><li>니코마코스 윤리학·샌델·매킨타이어를 근거로 끌어오는 것. 수업에서 말로 다루지 않아 분량만 잡아먹는다.</li><li>덕 윤리도 &#x27;무엇을 하라&#x27;는 규칙을 준다고 쓰는 것. 교수는 처방이 아니라 서술이라고 했다.</li></ul></div>
+      <div class="note"><b>주의 · 보충</b> 슬라이드의 『니코마코스 윤리학』, 샌델·매킨타이어는 수업에서 말로 다룬 적이 없습니다. 답안에 쓰지 않아도 됩니다.</div>
+    </div>
+  </details>
+</article>
+<article class="q" id="q6">
+  <header class="qhead">
+    <div class="qnum">Q6</div>
+    <div class="qtitle">
+      <h3>Explain deontology.</h3>
+      <p class="ko">의무론을 설명하라.</p>
+      <p class="src">03회 00:49~01:05 · 04회 · 자료 02b</p>
+    </div>
+    <label class="done"><input type="checkbox" data-done="6"><span>외웠음</span></label>
+  </header>
+  <section class="related">
+    <div class="sectag">관련 수업 내용</div>
+    
+<h4>정의: 결과가 아니라 동기(의무)</h4>
+<blockquote>Deontology says: [a] moral act is an action that you do according to duty, not according to a certain need. <cite>03회 · 자료 02b p.8</cite></blockquote>
+<ul><li><span class="en">"The motivation is very important, and there's only one motivation allowed. That is [the] moral law."</span> <cite>03회</cite></li></ul>
+<table><thead><tr><th>교수의 예: 왜 도왔나?</th><th>판단</th></tr></thead><tbody>
+<tr><td>도움이 필요하니까, 다른 이유 없이</td><td class="ok">윤리적</td></tr>
+<tr class="hl"><td>보는 사람에게 좋은 사람으로 보이고 싶어서 <span class="en">(I want to look good)</span></td><td class="no">비윤리적</td></tr>
+<tr><td>안 도우면 벌받을까 봐</td><td class="no">비윤리적</td></tr>
+</tbody></table>
+<ul><li>논점: 같은 행동이라도 <b>다른 이유</b>가 섞이면 도덕적 행위가 아니다</li></ul>
+
+<h4>도덕법칙과 정언명법</h4>
+<ul>
+<li>도덕법칙은 인간에게 <b>선험적으로 설치되어</b> 있고 이성으로 찾는다: <span class="en">"it's installed in us"</span> <cite>03회</cite></li>
+<li>증거: <span class="en">"anywhere you go, people all know: don't kill, don't lie, don't steal."</span> <cite>03회</cite></li>
+</ul>
+<blockquote>Act only according to that maxim whereby you can at the same time will that it should become a universal law. <cite>자료 02b p.10</cite></blockquote>
+<ul><li><b>준칙(maxim)</b> = <span class="en">"[a] personal rule of action"</span> <cite>03회</cite>. 내 개인 규칙이 일반화될 수 있어야 한다</li></ul>
+<table><thead><tr><th>내 준칙</th><th>모두가 따르면?</th><th>판단</th></tr></thead><tbody>
+<tr><td>필요할 때 거짓말한다</td><td>사회가 혼란(chaos)</td><td class="no">보편화 불가 → 거짓말은 나쁘다</td></tr>
+<tr><td>절대 거짓말하지 않는다</td><td>문제없다</td><td class="ok">좋은 행위</td></tr>
+</tbody></table>
+
+<h4>선의지와 인간 존엄</h4>
+<ul>
+<li><span class="en">"The only thing that is good without qualification is [the] good will."</span> <cite>03회 · 자료 02b p.9</cite></li>
+<li>선의지도 잘못 이끌리면 악을 행한다 → 정언명법과 만나야 한다</li>
+<li>두 번째 정식: <span class="en">"You need to treat human beings not as a means, but as an end."</span> <cite>03회</cite></li>
+<li>인권 개념이 의무론과 깊이 연결된다 <cite>자료 02b p.9</cite></li>
+</ul>
+<div class="flag">규칙 공리주의와 헷갈리지 말 것. 의무론은 규칙이 <b>이성에 주어져 있어서</b> 따르고(의도), 규칙 공리주의는 규칙을 지킨 <b>결과가 좋아서</b> 따른다. <span class="en">"deontology emphasizes the intention."</span> <cite>04회</cite></div>
+
+  </section>
+  <aside class="think"><b>답을 쓰기 전에 생각해 보기</b><ul><li>&#x27;동기&#x27;를 설명할 예시로 무엇을 쓸까? (돕기 4가지)</li><li>정언명법을 외운 문장 그대로 쓸 수 있나?</li><li>공리주의와 대비하는 한 문장을 넣을까?</li></ul></aside>
+  <details class="answer" data-ans="6">
+    <summary><span class="sum-open">답안 구조와 시험지 답안 보기</span><span class="sum-close">답안 접기</span></summary>
+    <div class="ans-body">
+      <div class="sectag">답안 구조</div>
+      <div class="strategy"><span class="k">전략</span>&#x27;동기&#x27;를 첫 문장에서 고정하고, 도덕법칙 → 정언명법(+거짓말 예) → 선의지·인간 존엄 → 동기 예 순으로 정의와 적용을 번갈아 쓴다. 방향 점수는 result와 대비한 motive에서, 구성 점수는 정언명법을 예로 적용했는지에서 갈린다. 6점은 규칙 공리주의와의 차이나 &#x27;선의지도 misguided될 수 있다&#x27;는 한계처럼 이해를 보여 주는 한 줄에서 나온다.</div>
+      <ol class="stepcards"><li class="step c0"><div class="step-h"><span class="dot">1</span><b>기준: 동기</b></div><div class="step-b"><p><span class="k">무엇을</span><span>의무론(칸트)은 결과가 아니라 동기로 판단하며, &#x27;의무이기 때문에&#x27; 한 행위만 도덕적이라는 정의를 첫 문장에 쓴다. 채점자는 result와 대비된 motive/duty가 있는지 본다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Kant</span><span>by its motive, not by its result</span><span>out of duty</span></span></p><p class="why"><span class="k">왜 여기</span><span>정의가 첫 문장에 있어야 이후 도덕법칙·정언명법이 &#x27;왜 나오는지&#x27; 연결되며, 빠지면 개념 나열이 된다.</span></p></div></li><li class="step c1"><div class="step-h"><span class="dot">2</span><b>도덕법칙</b></div><div class="step-b"><p><span class="k">무엇을</span><span>도덕법칙이 이성에 선험적으로 주어져(설치되어) 있다는 칸트의 전제와 그 증거(어디서나 죽이지 마라·거짓말하지 마라를 안다)를 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>moral law</span><span>already in our reason</span><span>should not kill or lie</span></span></p><p class="why"><span class="k">왜 여기</span><span>&#x27;의무&#x27;의 출처를 밝히는 단계라서, 빠지면 의무가 누구의 명령인지 모호해진다.</span></p></div></li><li class="step c2"><div class="step-h"><span class="dot">3</span><b>정언명법 + 예</b></div><div class="step-b"><p><span class="k">무엇을</span><span>정언명법(내가 따르는 규칙을 모든 사람이 따라도 되는가)을 쓰고, &#x27;편할 때 거짓말해도 된다&#x27;는 규칙을 모두가 따르면 사회가 무너져서 보편 법칙이 될 수 없다는 예로 적용한다. 채점자는 공식만 외웠는지, 적용까지 했는지를 본다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>categorical imperative</span><span>a rule that everyone could follow</span><span>If everyone lied</span><span>society would fall apart</span><span>the rule cannot be universal</span></span></p><p class="why"><span class="k">왜 여기</span><span>의무론의 판단 &#x27;방법&#x27;을 보여 주는 핵심 단계로, 예가 없으면 문장 암기로만 보인다.</span></p></div></li><li class="step c3"><div class="step-h"><span class="dot">4</span><b>선의지 · 인간 존엄</b></div><div class="step-b"><p><span class="k">무엇을</span><span>무조건적으로 선한 유일한 것은 선의지라는 점과, 인간을 수단이 아니라 목적으로 대하라는 두 번째 정식을 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>good will</span><span>good without condition</span><span>as ends</span><span>never only as means</span></span></p><p class="why"><span class="k">왜 여기</span><span>동기 중심 윤리의 바탕(선의지)과 사회적 함의(인권)를 보여 주어 설명의 폭을 넓히는 단계다.</span></p></div></li><li class="step c4"><div class="step-h"><span class="dot">5</span><b>동기 예시</b></div><div class="step-b"><p><span class="k">무엇을</span><span>같은 돕는 행동도 잘 보이려는 다른 이유가 섞이면 도덕적이지 않다는 교수 예로 동기 기준을 다시 확인한다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>helping just to look good</span><span>not moral</span></span></p><p class="why"><span class="k">왜 여기</span><span>마지막에 구체 예로 첫 문장의 &#x27;동기&#x27; 기준을 다시 확인해 답안을 닫는 단계로, 빠지면 추상적인 설명으로 끝난다.</span></p></div></li></ol>
+      <div class="sectag">시험지에 쓸 답안 <span class="wc">100단어 · 앞면 1/4</span></div>
+      <p class="exam"><span class="seg c0"><sup class="dot">1</sup>Kant&#x27;s deontology judges an action by its motive, not by its result. An action is moral when we do it out of duty.</span> <span class="seg c1"><sup class="dot">2</sup>The moral law is already in our reason, so everyone knows we should not kill or lie.</span> <span class="seg c2"><sup class="dot">3</sup>The categorical imperative says we should act only on a rule that everyone could follow. If everyone lied when convenient, society would fall apart. So the rule cannot be universal, and lying is wrong.</span> <span class="seg c3"><sup class="dot">4</sup>The good will is good without condition. We must treat people as ends, never only as means.</span> <span class="seg c4"><sup class="dot">5</sup>So helping just to look good is not moral.</span></p>
+      <div class="wow"><span class="k">6점을 노린다면</span>규칙 공리주의와 구분하는 한 문장을 덧붙이면 의무론의 핵심(동기)을 정확히 이해했다는 게 드러난다. 넣을 구절: &quot;Rule utilitarianism follows rules because the results are good. Deontology follows the moral law because it is already in our reason.&quot;</div>
+      <div class="pitfalls"><span class="k">감점 포인트</span><ul><li>정언명법을 &#x27;남에게 대접받고 싶은 대로 대접하라&#x27;(황금률)로만 바꿔 쓰는 것. 교수가 학생 질문에 황금률을 언급하긴 했지만 정언명법의 정식은 &#x27;보편법칙&#x27;이다.</li><li>&#x27;하나님이 명령해서 도왔다&#x27;를 비윤리적이라고 쓰는 것. 교수 예에서는 다른 이유가 없으면 윤리적, &#x27;지옥 갈까 봐&#x27;가 비윤리적이다.</li><li>규칙을 따른다는 점만 보고 규칙 공리주의와 같다고 쓰는 것. 근거(이성에 주어진 법칙 vs 좋은 결과)가 정반대다.</li><li>도덕적이지 않은 행위를 곧 악한 행위라고 쓰는 것. 교수는 공부처럼 그냥 &#x27;행위 중 하나&#x27;라고 했다.</li></ul></div>
+      
+    </div>
+  </details>
+</article>
+<article class="q" id="q7">
+  <header class="qhead">
+    <div class="qnum">Q7</div>
+    <div class="qtitle">
+      <h3>Explain the 7 criteria of quantitative utilitarianism. (no need to list them)</h3>
+      <p class="ko">양적 공리주의의 7가지 기준을 설명하라. (나열할 필요는 없음)</p>
+      <p class="src">04회 00:20~00:30 (교수 &quot;this is the most important&quot;) · 자료 02b p.13~15</p>
+    </div>
+    <label class="done"><input type="checkbox" data-done="7"><span>외웠음</span></label>
+  </header>
+  <section class="related">
+    <div class="sectag">관련 수업 내용</div>
+    
+<div class="flag">교수가 <b>"this is the most important"</b>라고 직접 말한 구간 <cite>04회</cite>. "(no need to list them)" = 기준 이름 나열이 아니라 <b>7기준이 무엇을 주장하는 논증인지</b>를 쓰라는 뜻.</div>
+
+<h4>배경: 양적(벤담) vs 질적(밀)</h4>
+<table><thead><tr><th></th><th>양적 공리주의(벤담)</th><th>질적 공리주의(밀)</th></tr></thead><tbody>
+<tr><td>측정</td><td>쾌락의 <b>양</b>만</td><td>양과 <b>질</b></td></tr>
+<tr><td>교수 예</td><td>배부른 돼지의 쾌락</td><td>철학책 읽는 행복</td></tr>
+<tr><td>약점</td><td>질을 무시하는 것처럼 보인다</td><td>질의 단계가 많아 계산이 너무 복잡</td></tr>
+</tbody></table>
+<ul>
+<li>공리의 원칙: <span class="en">maximize pleasure and minimize pain for the greatest number of people</span> <cite>자료 02b p.11</cite></li>
+<li>밀: <span class="en">"better to be Socrates dissatisfied than a fool satisfied"</span> <cite>자료 02b p.13</cite></li>
+</ul>
+
+<h4>7기준의 주장: 양으로 재도 질이 반영된다</h4>
+<blockquote>If you consider these quantitative matters, you can represent quality as well. <cite>04회 · 자료 02b p.14</cite></blockquote>
+<ul>
+<li>강도(intensity) 하나가 아니라 여러 <b>양적 차원</b>으로 재면 질의 차이가 저절로 드러난다</li>
+<li>수업에서 설명한 기준: <b>강도, 지속성(duration), 다산성(productiveness)</b>. 나머지는 이름만</li>
+<li><span class="supp">수업 밖 보충</span> 범위(extent) = 영향을 받는 사람 수</li>
+</ul>
+<p class="chips"><span>intensity</span><span>duration</span><span>certainty</span><span>proximity</span><span>productiveness</span><span>purity</span><span>extent</span></p>
+
+<h4>교수의 예: 마약 vs 철학책 <cite>04회</cite></h4>
+<table><thead><tr><th>기준</th><th>마약</th><th>철학책</th></tr></thead><tbody>
+<tr><td>강도</td><td class="ok">높다, 당장은 마약 승</td><td>낮다</td></tr>
+<tr><td>지속성</td><td>오래 못 간다</td><td class="ok">지혜는 오래간다</td></tr>
+<tr><td>다산성</td><td>매우 낮다, 결국 중독</td><td class="ok">지식이 더 많은 지식을 낳는다</td></tr>
+<tr class="hl"><td>합계</td><td>강도만 이긴다</td><td class="ok"><b>철학책이 낫다</b></td></tr>
+</tbody></table>
+<blockquote>So only by quantity, you can measure the quality as well. <cite>04회</cite></blockquote>
+
+  </section>
+  <aside class="think"><b>답을 쓰기 전에 생각해 보기</b><ul><li>&#x27;나열할 필요 없음&#x27; → 기준 이름 대신 무엇을 써야 점수가 나오나?</li><li>밀의 비판을 먼저 쓰고 7기준을 &#x27;대답&#x27;으로 놓는 구조가 좋은가?</li><li>마약 vs 철학책에서 어떤 기준 두세 개를 쓸까?</li></ul></aside>
+  <details class="answer" data-ans="7">
+    <summary><span class="sum-open">답안 구조와 시험지 답안 보기</span><span class="sum-close">답안 접기</span></summary>
+    <div class="ans-body">
+      <div class="sectag">답안 구조</div>
+      <div class="strategy"><span class="k">전략</span>벤담(양) → 밀의 비판(질) → 7기준(벤담의 대답) → 마약 vs 철학책(검증) → 결론의 &#x27;문제-대답-검증&#x27; 구조로 쓴다. 방향 점수는 7기준을 &#x27;밀에 대한 대답&#x27;으로 놓았는지, 구성 점수는 예에서 기준별 이유를 붙였는지에서 갈린다. 기준을 7개 다 나열하는 데 분량을 쓰면 오히려 손해다.</div>
+      <ol class="stepcards"><li class="step c0"><div class="step-h"><span class="dot">1</span><b>양적 공리주의</b></div><div class="step-b"><p><span class="k">무엇을</span><span>벤담의 양적 공리주의가 쾌락의 양만 재서 최대 다수의 최대 행복을 계산한다는 점을 쓴다. 채점자는 7기준의 주인이 벤담(양적)임을 알고 있는지 본다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Bentham&#x27;s utilitarianism</span><span>only the amount</span><span>pleasure</span></span></p><p class="why"><span class="k">왜 여기</span><span>7기준이 &#x27;무엇을 위한&#x27; 도구인지 출발점을 정해 두는 단계로, 빠지면 기준이 누구의 것인지부터 흐려진다.</span></p></div></li><li class="step c1"><div class="step-h"><span class="dot">2</span><b>밀의 비판</b></div><div class="step-b"><p><span class="k">무엇을</span><span>밀이 쾌락에는 질의 차이가 있다고 반박한 점을 유명한 문장으로 보인다. 7기준이 대답하는 &#x27;문제&#x27;를 세우는 단계다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Mill</span><span>differ in quality</span><span>Socrates dissatisfied</span><span>a fool satisfied</span></span></p><p class="why"><span class="k">왜 여기</span><span>7기준은 이 비판에 대한 대답이므로, 비판이 없으면 7기준이 왜 필요한지 설명할 수 없다.</span></p></div></li><li class="step c2"><div class="step-h"><span class="dot">3</span><b>7기준 = 벤담의 대답</b></div><div class="step-b"><p><span class="k">무엇을</span><span>7기준의 핵심 주장, 즉 강도 하나가 아니라 여러 양적 차원으로 재면 양만으로도 질이 반영된다는 점을 쓴다. 이름 나열 대신 몇 개를 예로 들며 &#x27;논증&#x27;으로 쓰는지가 핵심이다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>seven criteria</span><span>Bentham&#x27;s answer</span><span>duration, productiveness and extent</span><span>the amount already includes the quality</span></span></p><p class="why"><span class="k">왜 여기</span><span>문제가 묻는 본론이며 &#x27;no need to list them&#x27;의 의도(논증 설명)가 여기서 채점된다.</span></p></div></li><li class="step c3"><div class="step-h"><span class="dot">4</span><b>예: 마약 vs 철학책</b></div><div class="step-b"><p><span class="k">무엇을</span><span>교수의 마약 vs 철학책 예로 강도에선 마약이 이기지만 지속성·다산성에선 철학책이 이긴다는 비교를 쓴다. 각 기준마다 이유(지혜는 오래감, 지식이 지식을 낳음, 중독)를 붙여야 한다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>drugs with a philosophy book</span><span>wisdom lasts</span><span>knowledge makes more knowledge</span><span>addiction</span></span></p><p class="why"><span class="k">왜 여기</span><span>추상적 주장을 구체적으로 검증하는 단계로, 빠지면 7기준이 실제로 질을 반영하는지 보여 줄 수 없다.</span></p></div></li><li class="step c4"><div class="step-h"><span class="dot">5</span><b>결론</b></div><div class="step-b"><p><span class="k">무엇을</span><span>합산하면 철학책이 낫다는 결론으로, 양적 계산만으로 질이 반영됐음을 확인한다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>In total</span><span>the book is better</span></span></p><p class="why"><span class="k">왜 여기</span><span>예의 결과를 첫 주장(양으로 질을 잰다)으로 되돌려 논증을 닫아야 구성이 완성된다.</span></p></div></li></ol>
+      <div class="sectag">시험지에 쓸 답안 <span class="wc">95단어 · 앞면 1/4</span></div>
+      <p class="exam"><span class="seg c0"><sup class="dot">1</sup>Bentham&#x27;s utilitarianism measures only the amount of pleasure.</span> <span class="seg c1"><sup class="dot">2</sup>Mill said that pleasures also differ in quality. He said it is better to be Socrates dissatisfied than a fool satisfied.</span> <span class="seg c2"><sup class="dot">3</sup>The seven criteria are Bentham&#x27;s answer. If we measure pleasure in many ways, such as intensity, duration, productiveness and extent, the amount already includes the quality.</span> <span class="seg c3"><sup class="dot">4</sup>Compare drugs with a philosophy book. Drugs give stronger pleasure. But the book gives longer pleasure, because wisdom lasts. It is also more productive, because knowledge makes more knowledge, while drugs lead to addiction.</span> <span class="seg c4"><sup class="dot">5</sup>In total, the book is better.</span></p>
+      <div class="wow"><span class="k">6점을 노린다면</span>교수가 든 &#x27;속이기(cheating)&#x27; 확장을 한 줄 붙이면 7기준이 윤리 판단에도 쓰인다는 점이 드러난다. 넣을 구절: &quot;In the same way, cheating gives a quick gain. But if we use all seven criteria over a long time, cheating is not good.&quot;</div>
+      <div class="pitfalls"><span class="k">감점 포인트</span><ul><li>7기준 이름만 나열하고 끝내는 것. 문제에 &#x27;no need to list them&#x27;이 붙어 있고, 묻는 건 논증이다.</li><li>7기준을 밀(질적 공리주의)의 기준으로 쓰는 것. 벤담(양적)이 밀의 비판에 답하는 도구다.</li><li>마약 vs 철학책에서 &#x27;철학책은 질이 높으니까 낫다&#x27;고 쓰는 것. 요점은 질을 끌어오지 않고 양적 기준(지속성·다산성)만으로 이긴다는 것이다.</li><li>확실성·근접성·순수성·범위의 뜻을 자세히 풀다 분량을 넘기는 것. 수업에서는 이름만 나왔다.</li></ul></div>
+      
+    </div>
+  </details>
+</article><h2 class="parthead" id="p3"><span>전문직 윤리 · NSPE</span><small>03·05·06회</small></h2>
+<article class="q" id="q8">
+  <header class="qhead">
+    <div class="qnum">Q8</div>
+    <div class="qtitle">
+      <h3>Why should other people care about professional ethics?</h3>
+      <p class="ko">왜 다른 사람들이 직업 윤리에 신경을 써야 하는가?</p>
+      <p class="src">03회 00:21~00:25 · 자료 02a · 자료 03 p.11</p>
+    </div>
+    <label class="done"><input type="checkbox" data-done="8"><span>외웠음</span></label>
+  </header>
+  <section class="related">
+    <div class="sectag">관련 수업 내용</div>
+    
+<h4>네 가지 이유: 슬라이드 원문 (자료 03 p.11)</h4>
+<table><thead><tr><th>슬라이드 문장</th><th>답안용 해석</th></tr></thead><tbody>
+<tr><td><span class="en">Experts are also citizens of the given society.</span></td><td>같은 사회 시민 사이의 일이니 다른 시민도 관심 가질 자격이 있다</td></tr>
+<tr><td><span class="en">Experts are respected by the members of society.</span></td><td>그 존중이 받을 만한지 시민이 알아야 한다</td></tr>
+<tr><td><span class="en">The role of experts in modern society has become very crucial and critical.</span></td><td>기술은 엔지니어가 만들고, 그 결정이 모두의 안전에 영향을 준다</td></tr>
+<tr class="hl"><td><span class="en">Any kind of power should be regulated.</span></td><td>전문 지식도 권력이다: <span class="en">"what they have is a lot of power."</span> <cite>03회</cite></td></tr>
+</tbody></table>
+<div class="flag">05회에 교수는 이 슬라이드를 "전에 설명했다"며 넘어갔다. 실제 설명은 <b>03회</b>(엔지니어 vs 비엔지니어)에 있으니, 슬라이드 4개 이유에 03회의 투표 비유·권력을 붙여 쓴다.</div>
+
+<h4>비전문가의 역할 (자료 02a · 03회)</h4>
+<ul>
+<li>슬라이드: <span class="en">Social responsibility of experts <b>should be supported by non-experts.</b></span> / 분야의 구체적 문제를 알아야 <span class="en">engage in the discourse actively</span></li>
+<li>비엔지니어는 엔지니어의 일과 <b>도덕적 의무</b>를 알아야 <b>요구</b>할 수 있다. 모르면 기술이 만든 상황에 수동적으로 반응만 한다</li>
+<li>일반인은 직접 검사할 수 없다(<b>교회 벽돌 일화</b>: 옆에서 봐도 뭘 하는지 모른다) → 기술 하나하나가 아니라 <b>전문가가 지킬 윤리 기준</b>을 알고 요구하는 방식으로 관여한다 <cite>06회</cite></li>
+</ul>
+<blockquote><span class="en">"non-engineering citizens need to know engineering ethics so that they can demand what they want from engineers."</span><cite>03회</cite></blockquote>
+
+<h4>대통령·투표 비유 (03회): 핵심 예시</h4>
+<table><thead><tr><th>정치</th><th>공학</th></tr></thead><tbody>
+<tr><td>대통령의 경제 결정이 내게 영향을 준다</td><td>엔지니어의 일이 우리 삶에 영향을 준다</td></tr>
+<tr><td>경제를 잘 몰라도 <b>투표권</b>이 있다</td><td>기술을 몰라도 엔지니어에게 <b>말할 수 있어야</b> 하고, 엔지니어는 들어야 한다</td></tr>
+</tbody></table>
+<ul><li>논점: <b>영향을 받는 사람은 전문 지식이 없어도 발언권이 있다.</b> 모른다는 것이 관심을 꺼도 되는 이유가 아니다</li></ul>
+<blockquote><span class="en">"So this influence is both ways. The same should happen among engineers and non-engineers."</span><cite>03회</cite></blockquote>
+<ul><li>연결(Q11): 신뢰가 무너지면 전문가 말이 "정치의 말"이 된다(4대강). 시민의 관심이 그 신뢰에 근거를 준다</li></ul>
+
+  </section>
+  <aside class="think"><b>답을 쓰기 전에 생각해 보기</b><ul><li>네 가지 이유를 다 쓰면 1/4쪽이 찬다. 예시 하나를 넣으려면 무엇을 줄일까?</li><li>&#x27;power should be regulated&#x27;를 엔지니어에게 맞게 풀면?</li></ul></aside>
+  <details class="answer" data-ans="8">
+    <summary><span class="sum-open">답안 구조와 시험지 답안 보기</span><span class="sum-close">답안 접기</span></summary>
+    <div class="ans-body">
+      <div class="sectag">답안 구조</div>
+      <div class="strategy"><span class="k">전략</span>질문의 초점은 &#x27;other people(비전문가)&#x27;이므로, 슬라이드의 네 이유를 뼈대로 쓰되 마지막에 반드시 &#x27;비전문가가 무엇을 해야 하는가(지지·요구·참여)&#x27;로 끝낸다. 방향(4점)은 &#x27;모든 사람의 일&#x27;이라는 입장, 구성(5점)은 네 이유를 빠짐없이 원문 표현으로, wow(6점)는 03회 투표 비유나 교회 벽돌 일화 같은 교수 예시를 한 문장으로 붙이는 데서 갈린다.</div>
+      <ol class="stepcards"><li class="step c0"><div class="step-h"><span class="dot">1</span><b>도입</b></div><div class="step-b"><p><span class="k">무엇을</span><span>질문에 바로 답하는 한 문장. 직업 윤리는 전문가끼리의 일이 아니라 모든 사람의 일이라는 입장을 먼저 밝힌다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Professional ethics</span><span>matters to everyone</span><span>not only to experts</span></span></p><p class="why"><span class="k">왜 여기</span><span>채점자는 첫 줄에서 &#x27;방향&#x27;이 맞는지 본다. 결론부터 밝혀야 뒤의 이유 나열이 하나의 주장으로 읽힌다.</span></p></div></li><li class="step c1"><div class="step-h"><span class="dot">2</span><b>이유 ①②</b></div><div class="step-b"><p><span class="k">무엇을</span><span>슬라이드의 첫째·둘째 이유(전문가도 시민, 사회의 존중)를 영어 원문에 가깝게 쓰고, 존중이 정당한지 시민이 확인해야 한다는 해석을 붙인다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>experts are also citizens</span><span>people respect experts</span><span>deserve it</span></span></p><p class="why"><span class="k">왜 여기</span><span>수업 슬라이드 원문을 그대로 재현했는지가 &#x27;구성&#x27; 점수의 기본이다. 해석 없이 나열만 하면 암기 답안으로 보인다.</span></p></div></li><li class="step c2"><div class="step-h"><span class="dot">3</span><b>이유 ③④</b></div><div class="step-b"><p><span class="k">무엇을</span><span>셋째·넷째 이유(현대 사회에서 결정적 역할, 권력은 견제되어야 함)를 쓰고, 엔지니어의 결정이 모두의 안전에 영향을 준다는 것과 전문 지식이 곧 권력이라는 연결을 보인다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>very important role in modern society</span><span>everyone&#x27;s safety</span><span>every kind of power should be controlled</span><span>expert knowledge is power</span></span></p><p class="why"><span class="k">왜 여기</span><span>넷째 이유가 교수가 03회에 직접 말한 &#x27;a lot of power&#x27;와 이어지는 핵심이다. 빠지면 &#x27;왜 시민이 관여해야 하는가&#x27;의 정당성이 약해진다.</span></p></div></li><li class="step c3"><div class="step-h"><span class="dot">4</span><b>비전문가의 역할</b></div><div class="step-b"><p><span class="k">무엇을</span><span>일반인은 엔지니어의 일을 직접 판단할 수 없지만 그래도 목소리를 낼 수 있다는 것, 대통령·투표 비유로 시민이 엔지니어에게 필요한 것을 요구할 수 있다는 것, 그러려면 분야의 문제를 알아야 한다는 것을 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>cannot judge engineers&#x27; work</span><span>speak up</span><span>voters influence a president</span><span>demand what they need from engineers</span><span>issues of the field</span></span></p><p class="why"><span class="k">왜 여기</span><span>이 단계가 &#x27;왜 다른 사람들이(other people)&#x27;라는 질문의 주어에 정면으로 답한다. 빠지면 &#x27;전문가 윤리가 왜 중요한가&#x27;라는 다른 질문의 답이 된다.</span></p></div></li></ol>
+      <div class="sectag">시험지에 쓸 답안 <span class="wc">95단어 · 앞면 1/4</span></div>
+      <p class="exam"><span class="seg c0"><sup class="dot">1</sup>Professional ethics matters to everyone, not only to experts.</span> <span class="seg c1"><sup class="dot">2</sup>First, experts are also citizens. Second, people respect experts, so we should check that they deserve it.</span> <span class="seg c2"><sup class="dot">3</sup>Third, experts play a very important role in modern society, and engineers&#x27; decisions affect everyone&#x27;s safety. Fourth, every kind of power should be controlled, and expert knowledge is power.</span> <span class="seg c3"><sup class="dot">4</sup>Ordinary people cannot judge engineers&#x27; work by themselves, but they can still speak up. Just as voters influence a president, citizens can demand what they need from engineers. To do this, they must learn about the issues of the field.</span></p>
+      <div class="wow"><span class="k">6점을 노린다면</span>교수의 대통령·투표 비유를 그대로 살려 &#x27;모른다고 발언권이 없는 게 아니다&#x27;를 보여 준다. 넣을 구절: &quot;I do not understand economics, but the president&#x27;s decision affects me, so I vote. In the same way, engineers&#x27; work affects our life. So ordinary people should be able to speak to engineers, and engineers need to listen.&quot;</div>
+      <div class="pitfalls"><span class="k">감점 포인트</span><ul><li>네 이유를 한국어 뜻만 쓰고 영어 원문 표현(citizens, respect, very important role, every kind of power should be controlled)을 빠뜨리는 것</li><li>&#x27;엔지니어가 왜 윤리적이어야 하는가&#x27;로 답이 흘러가 비전문가(other people)의 입장이 사라지는 것</li><li>&#x27;power should be controlled&#x27;를 정부 규제(법)로만 풀어 시민의 요구·참여라는 수업의 논점을 놓치는 것</li><li>이유만 나열하고 03회 투표 비유 같은 교수 예시를 하나도 넣지 않아 수업을 들었다는 흔적이 없는 것</li></ul></div>
+      
+    </div>
+  </details>
+</article>
+<article class="q" id="q9">
+  <header class="qhead">
+    <div class="qnum">Q9</div>
+    <div class="qtitle">
+      <h3>NSPE code is not a law. Then why does it have certain influence?</h3>
+      <p class="ko">NSPE code는 법이 아니다. 그런데도 일정한 영향력을 가지는 이유는?</p>
+      <p class="src">05회 · 06회 Q4·Q6 · 자료 03</p>
+    </div>
+    <label class="done"><input type="checkbox" data-done="9"><span>외웠음</span></label>
+  </header>
+  <section class="related">
+    <div class="sectag">관련 수업 내용</div>
+    
+<h4>동아리 비유 (06회 Q6): 핵심 예시</h4>
+<ul><li>교수 팀 학생: 동아리 활동 "2년 필수" 때문에 군대를 미룬다. 스스로 들어갔지만 나갈 때는 자유롭지 않다</li></ul>
+<table><thead><tr><th></th><th>동아리</th><th>NSPE 강령</th></tr></thead><tbody>
+<tr><td>가입</td><td>자기 의지로</td><td>협회에 가입: <span class="en">"The code applies to NSPE members."</span></td></tr>
+<tr><td>의무</td><td>내부 규칙(2년 필수)</td><td>회원이면 강령을 지켜야 한다</td></tr>
+<tr><td>어기면</td><td>처벌은 없지만 <b>약속</b>이다</td><td>비난받거나 <b>제명</b>될 수 있다</td></tr>
+<tr><td>비회원</td><td>상관없다</td><td>지키지 않아도 된다</td></tr>
+</tbody></table>
+<blockquote><span class="en">"Nobody will punish you. … But that's your promise. So there is certain binding power, but this is not legal power."</span><cite>06회</cite></blockquote>
+<ul><li>교수: 강령은 동아리와 비슷하지만 <b>"a little bit stronger"</b></li></ul>
+
+<h4>힘의 출처: 혜택 · 스스로 만든 규칙</h4>
+<ul>
+<li><b>혜택</b>: 협회가 <b>교육·보호</b>를 준다. 고객은 "NSPE 회원이면 정직하겠지"라고 <b>신뢰</b>한다 → 회원 자격이 가치 있을수록 강령의 힘이 커진다 <cite>06회</cite></li>
+<li><b>스스로 만든 규칙</b>: 엔지니어 집단이 만든 강령. 다 같이 정한 규칙을 지켜야 <b>장기적으로</b> 모두 잘 된다. 예: 남의 분야 침범 금지 = <span class="en">"a gentleman's agreement among engineers"</span> <cite>05회</cite></li>
+<li><b>참고자료</b>: 미국 상황을 반영하지만 <span class="en">"the most extensive code in the world … So it's a good reference."</span> <cite>06회</cite></li>
+</ul>
+
+<h4>강령이 하는 일: 방향을 준다 (자료 03 p.9 · p.12)</h4>
+<ul>
+<li>구체적 행동 계획은 주지 못하고 해석이 필요하다. 대신 무엇이 더 중요한지 <b>방향</b>을 준다: <span class="en">"It's a matter of direction, not individual actions."</span> <cite>05회</cite></li>
+<li>제1 기본 강령: <span class="en">"Engineers shall hold paramount the safety, health, and welfare of the public."</span></li>
+<li><span class="en">"If you read any engineering ethics textbook, they always refer to this."</span> <cite>05회</cite> → 회원 밖으로 미치는 영향력</li>
+</ul>
+
+  </section>
+  <aside class="think"><b>답을 쓰기 전에 생각해 보기</b><ul><li>&#x27;영향력의 출처&#x27;를 몇 갈래로 정리할까? (약속·혜택·장기 이익·방향)</li><li>동아리 비유를 답안 첫 문장에 쓰면 어떤가?</li></ul></aside>
+  <details class="answer" data-ans="9">
+    <summary><span class="sum-open">답안 구조와 시험지 답안 보기</span><span class="sum-close">답안 접기</span></summary>
+    <div class="ans-body">
+      <div class="sectag">답안 구조</div>
+      <div class="strategy"><span class="k">전략</span>&#x27;법적 구속력 없음 → 그런데도 힘이 있음 → 그 힘의 출처들&#x27;의 순서로 쓴다. 방향(4점)은 &#x27;법적 힘이 아니라 약속·자발적 가입에서 나오는 힘&#x27;이라는 핵심, 구성(5점)은 출처를 약속·혜택·장기 이익·방향 네 갈래로 나누는 것, wow(6점)는 교수의 동아리 일화를 구체적으로(2년 필수, 군대) 쓰거나 &#x27;모든 교과서가 인용한다&#x27;를 덧붙이는 데서 갈린다.</div>
+      <ol class="stepcards"><li class="step c0"><div class="step-h"><span class="dot">1</span><b>동아리 비유</b></div><div class="step-b"><p><span class="k">무엇을</span><span>강령이 법이 아닌데도 구속력이 있는 이유를 동아리 비유로 설명한다. 자발적 가입, 회원이면 약속을 지켜야 함, 법적 처벌은 없지만 비난·제명이 있음.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>rules of a club</span><span>by their own choice</span><span>keep its promises</span><span>blamed or removed</span></span></p><p class="why"><span class="k">왜 여기</span><span>질문의 &#x27;법이 아닌데&#x27;에 정면으로 답하는 교수의 대표 예시라 맨 앞에 둔다. 빠지면 &#x27;구속력의 출처&#x27;가 설명되지 않는다.</span></p></div></li><li class="step c1"><div class="step-h"><span class="dot">2</span><b>혜택 · 신뢰</b></div><div class="step-b"><p><span class="k">무엇을</span><span>왜 사람들이 회원이 되어 그 약속을 받아들이는지: 교육·보호, 그리고 &#x27;NSPE 회원이면 정직하겠지&#x27;라는 고객의 신뢰라는 혜택을 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>education</span><span>protection</span><span>trust of clients</span></span></p><p class="why"><span class="k">왜 여기</span><span>비유만 있으면 &#x27;그냥 탈퇴하면 그만&#x27;이라는 반론이 남는다. 회원 자격의 가치가 영향력의 실제 원천임을 보여 줘야 논리가 닫힌다.</span></p></div></li><li class="step c2"><div class="step-h"><span class="dot">3</span><b>스스로 만든 규칙</b></div><div class="step-b"><p><span class="k">무엇을</span><span>엔지니어 집단이 스스로 만든 규칙이라 지키는 것이 모두의 장기적 이익이라는 점(남의 분야 침범 금지 같은 신사협정 포함), 그리고 세계에서 가장 방대한 강령이라 참고자료로 가치가 있다는 점을 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Engineers made the code themselves</span><span>in the long run</span><span>most detailed code</span><span>good reference</span></span></p><p class="why"><span class="k">왜 여기</span><span>외부 강제가 아니라 내부 합의에서 힘이 나온다는 점이 &#x27;법과 다른 종류의 힘&#x27;을 설명한다. 빠지면 강령이 단순한 회칙처럼 보인다.</span></p></div></li><li class="step c3"><div class="step-h"><span class="dot">4</span><b>방향을 준다</b></div><div class="step-b"><p><span class="k">무엇을</span><span>강령은 구체적 행동이 아니라 무엇이 더 중요한지 방향을 준다는 기능을 쓰고, 그 대표로 제1 기본 강령(안전·건강·복지 최우선)을 인용한다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>the right direction</span><span>not exact actions</span><span>safety, health and welfare of the public</span><span>first</span></span></p><p class="why"><span class="k">왜 여기</span><span>회원이 아닌 사람에게까지 미치는 영향력(모든 교과서가 인용)을 보여 주는 마무리다. 빠지면 영향력이 회원 내부로만 한정된다.</span></p></div></li></ol>
+      <div class="sectag">시험지에 쓸 답안 <span class="wc">100단어 · 앞면 1/4</span></div>
+      <p class="exam"><span class="seg c0"><sup class="dot">1</sup>The NSPE code works like the rules of a club. People join by their own choice, and members must keep its promises. Breaking them is not punished by law, but members can be blamed or removed.</span> <span class="seg c1"><sup class="dot">2</sup>People join for education, protection and, most of all, the trust of clients.</span> <span class="seg c2"><sup class="dot">3</sup>Engineers made the code themselves, so keeping it helps them all in the long run. It is also the most detailed code, so it is a good reference.</span> <span class="seg c3"><sup class="dot">4</sup>Finally, it shows the right direction, not exact actions. For example, engineers must put the safety, health and welfare of the public first.</span></p>
+      <div class="wow"><span class="k">6점을 노린다면</span>교수의 말 &quot;there is certain binding power, but this is not legal power&quot;를 그대로 인용하고, 강령이 동아리보다 &#x27;조금 더 강하다&#x27;고 한 이유(고객 신뢰·보호라는 실익)를 한 문장으로 연결한다. 넣을 구절: &quot;As the professor said, there is certain binding power, but it is not legal power. It is the power of a promise. Members keep it because membership earns clients&#x27; trust.&quot;</div>
+      <div class="pitfalls"><span class="k">감점 포인트</span><ul><li>&#x27;법이 아니니 영향력이 없다/약하다&#x27;로 방향을 잘못 잡는 것</li><li>동아리 비유를 쓰면서 &#x27;처벌은 없지만 약속&#x27;이라는 핵심 대비를 빼먹는 것</li><li>강령이 &#x27;구체적 행동 지침을 준다&#x27;고 잘못 쓰는 것. 교수는 방향만 준다고 강조했다</li><li>Fundamental Canon의 순서(safety &gt; health &gt; welfare)를 틀리게 쓰는 것</li></ul></div>
+      
+    </div>
+  </details>
+</article><h2 class="parthead" id="p4"><span>정직과 부정직</span><small>06·07회</small></h2>
+<article class="q" id="q10">
+  <header class="qhead">
+    <div class="qnum">Q10</div>
+    <div class="qtitle">
+      <h3>Failing to seek out the truth. Explain.</h3>
+      <p class="ko">진실을 찾지 않음. 설명하라.</p>
+      <p class="src">06회 공윤2 00:14~00:24 · 07회 00:05~00:07 (교수 &quot;I want to emphasize&quot;)</p>
+    </div>
+    <label class="done"><input type="checkbox" data-done="10"><span>외웠음</span></label>
+  </header>
+  <section class="related">
+    <div class="sectag">관련 수업 내용</div>
+    
+<h4>부정직의 5가지 형태 (자료 04 p.5 · 06회)</h4>
+<table><thead><tr><th>형태</th><th>일상 vs 엔지니어</th></tr></thead><tbody>
+<tr><td>Lying 거짓말</td><td>어디서나 나쁘다</td></tr>
+<tr><td>Deliberate deception 고의적 속임</td><td>말은 사실이어도 <b>속이려는 의도</b>가 있다</td></tr>
+<tr><td>Withholding information 정보 은폐</td><td>일상엔 흔하지만, 엔지니어가 위험을 말 안 하면 큰 문제</td></tr>
+<tr class="hl"><td><b>Failing to seek out the truth</b> 진실을 찾지 않음</td><td><b>일상엔 적용 안 됨.</b> 엔지니어는 이상하면 반드시 조사</td></tr>
+<tr><td>Revealing confidential information 기밀 유출</td><td>전문가가 회사 비밀을 밖에서 말하면 큰 문제</td></tr>
+</tbody></table>
+<div class="flag">교수가 06회(<span class="en">"a very strict standard"</span>)와 07회(<span class="en">"something that I want to emphasize"</span>) <b>두 번 연속 강조</b>한 항목이다.</div>
+
+<h4>일상 vs 엔지니어 (친구 미행 · 팀 학생 비유)</h4>
+<table><thead><tr><th></th><th>일상(layman)</th><th>엔지니어(professional)</th></tr></thead><tbody>
+<tr><td>뭔가 이상할 때</td><td>친구를 따라가 캐내는 건 의무가 아니고 오히려 <b>무례</b></td><td><b>조사해야 한다</b></td></tr>
+<tr><td>성격</td><td>우정으로 할 수는 있다</td><td><b>직업적 의무</b></td></tr>
+<tr><td>"내 일 아니다"</td><td>괜찮다</td><td>허용 안 됨: <span class="en">"You shouldn't just cover it."</span></td></tr>
+</tbody></table>
+<blockquote><span class="en">"If you are an engineer and you have exclusive knowledge, and if you find something is off, then you have to investigate. Seek the truth."</span><cite>06회</cite></blockquote>
+<blockquote><span class="en">"if you find something is not right, then you need to investigate. That's your professional duty."</span><cite>07회</cite></blockquote>
+
+<h4>왜 '부정직'인가: 배타적 지식</h4>
+<ul>
+<li>07회 학생 질문: 거짓말도 안 했는데 왜 부정직인가? → 이건 <b>공학 분야에 특화된</b> 부정직 개념이다</li>
+<li>엔지니어만 위험을 알아챌 수 있다(<span class="en">"Other experts' eyes can see it, but we don't."</span> <cite>06회</cite>). 외면하면 결과적으로 모두에게 진실이 가려진다</li>
+<li><span class="en">"With great power comes great responsibility"</span>에 교수 동의: 배타적 지식이 더 큰 책임을 진다 <cite>07회</cite></li>
+</ul>
+
+<h4>사례: 챌린저호 (12회)</h4>
+<ul><li>엔지니어들은 저온 데이터가 없음을 알고 <b>발사가 안전하지 않다고 말했다</b> → <span class="en">"they were not blamed because they were not silent."</span> 교과서에 <b>good engineer</b>로 남았다 <cite>12회</cite></li></ul>
+
+  </section>
+  <aside class="think"><b>답을 쓰기 전에 생각해 보기</b><ul><li>&#x27;일상에선 무례, 엔지니어에겐 의무&#x27; 대비를 한 문장으로?</li><li>왜 이것이 &#x27;부정직&#x27;인가, 거짓말을 안 했는데도?</li><li>사례로 챌린저호를 쓸까, 다른 걸 쓸까?</li></ul></aside>
+  <details class="answer" data-ans="10">
+    <summary><span class="sum-open">답안 구조와 시험지 답안 보기</span><span class="sum-close">답안 접기</span></summary>
+    <div class="ans-body">
+      <div class="sectag">답안 구조</div>
+      <div class="strategy"><span class="k">전략</span>&#x27;일상엔 의무 아님 ↔ 엔지니어에겐 직업적 의무&#x27;라는 대비가 답안의 척추다. 방향(4점)은 &#x27;엔지니어에게만 적용되는 엄격한 기준&#x27;이라는 핵심, 구성(5점)은 5형태 속 위치 → 대비 → 배타적 지식이라는 이유의 연결, wow(6점)는 &#x27;거짓말을 안 했는데 왜 부정직인가&#x27;에 답하는 해석이나 챌린저호 같은 사례에서 갈린다.</div>
+      <ol class="stepcards"><li class="step c0"><div class="step-h"><span class="dot">1</span><b>정의 · 5형태 중 하나</b></div><div class="step-b"><p><span class="k">무엇을</span><span>&#x27;진실을 찾지 않음&#x27;이 부정직의 다섯 형태 중 하나임을 밝히고 나머지 네 형태를 함께 나열해 위치를 보여 준다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Failing to seek out the truth</span><span>five forms of dishonesty</span><span>lying</span><span>withholding information</span></span></p><p class="why"><span class="k">왜 여기</span><span>채점자는 이 개념이 어디에 속하는지(부정직의 한 형태) 아는지부터 본다. 빠지면 정의 없이 설명만 하는 답이 된다.</span></p></div></li><li class="step c1"><div class="step-h"><span class="dot">2</span><b>일상: 의무 아님</b></div><div class="step-b"><p><span class="k">무엇을</span><span>일상에서는 이것이 의무가 아니며, 친구 일을 캐는 건 오히려 무례하다는 교수의 대비를 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>not a duty</span><span>daily life</span><span>can be rude</span></span></p><p class="why"><span class="k">왜 여기</span><span>&#x27;일상에선 아님&#x27;을 먼저 보여 줘야 엔지니어에게만 해당하는 엄격한 기준이라는 대비가 산다. 빠지면 단순한 &#x27;정직하자&#x27;로 읽힌다.</span></p></div></li><li class="step c2"><div class="step-h"><span class="dot">3</span><b>엔지니어: 직업적 의무</b></div><div class="step-b"><p><span class="k">무엇을</span><span>엔지니어는 뭔가 잘못됐다고 느끼면 조사해야 하는 직업적 의무가 있고 &#x27;내 일 아니다&#x27;는 허용되지 않는다는 핵심을 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>professional duty</span><span>seems wrong</span><span>must check it</span><span>not their job</span></span></p><p class="why"><span class="k">왜 여기</span><span>문항의 중심 주장이다. 교수가 07회에 &#x27;강조하고 싶다&#x27;고 한 문장이 여기 들어가므로 빠지면 방향 점수가 무너진다.</span></p></div></li><li class="step c3"><div class="step-h"><span class="dot">4</span><b>이유: 배타적 지식</b></div><div class="step-b"><p><span class="k">무엇을</span><span>왜 엔지니어에게만 의무인지: 배타적 지식 때문에 엔지니어만 위험을 알아챌 수 있으니, 외면하면 모두에게 위험을 숨기는 셈이 된다는 논리를 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Only engineers have the knowledge</span><span>notice the danger</span><span>look away</span><span>hidden from everyone</span></span></p><p class="why"><span class="k">왜 여기</span><span>&#x27;거짓말을 안 했는데 왜 부정직인가&#x27;라는 07회 학생 질문에 대한 답이 이 단계다. 빠지면 분류의 이유가 설명되지 않는다.</span></p></div></li><li class="step c4"><div class="step-h"><span class="dot">5</span><b>사례</b></div><div class="step-b"><p><span class="k">무엇을</span><span>챌린저호 엔지니어처럼 위험을 알아채고 &#x27;안전하지 않다&#x27;고 말한 사례로 개념을 구체화한다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Challenger</span><span>remembered as good engineers</span><span>the launch was not safe</span></span></p><p class="why"><span class="k">왜 여기</span><span>개념 설명을 실제 사례로 마무리하면 &#x27;구성&#x27;에서 &#x27;이해&#x27;로 넘어간다. 빠지면 추상적 설명으로 끝난다.</span></p></div></li></ol>
+      <div class="sectag">시험지에 쓸 답안 <span class="wc">100단어 · 앞면 1/4</span></div>
+      <p class="exam"><span class="seg c0"><sup class="dot">1</sup>Failing to seek out the truth is one of the five forms of dishonesty. Others include lying and withholding information.</span> <span class="seg c1"><sup class="dot">2</sup>In daily life, it is not a duty. Asking too much about a friend&#x27;s life can be rude.</span> <span class="seg c2"><sup class="dot">3</sup>But for engineers, it is a professional duty. When something seems wrong, they must check it. They cannot say it is not their job.</span> <span class="seg c3"><sup class="dot">4</sup>Only engineers have the knowledge to notice the danger. If they look away, the risk stays hidden from everyone.</span> <span class="seg c4"><sup class="dot">5</sup>In the Challenger case, the engineers are remembered as good engineers because they said the launch was not safe.</span></p>
+      <div class="wow"><span class="k">6점을 노린다면</span>07회 학생 질문을 직접 끌어와 &#x27;거짓말을 안 해도 왜 부정직인가&#x27;에 답한다. 넣을 구절: &quot;It may not look like dishonesty. But only the engineer has the knowledge. If he looks away, the truth stays hidden from everyone.&quot;</div>
+      <div class="pitfalls"><span class="k">감점 포인트</span><ul><li>&#x27;진실을 찾지 않음&#x27;을 &#x27;진실을 말하지 않음(정보 은폐)&#x27;과 혼동하는 것</li><li>일상에서도 똑같이 의무라고 써서 교수가 강조한 대비(일상엔 적용 안 됨)를 놓치는 것</li><li>&#x27;배타적 지식(exclusive knowledge)&#x27;이라는 이유를 빼고 &#x27;엔지니어니까 당연히&#x27;로 끝내는 것</li><li>기밀 유출과의 긴장을 길게 쓰다가 정작 정의와 대비를 짧게 처리하는 것</li></ul></div>
+      
+    </div>
+  </details>
+</article>
+<article class="q" id="q11">
+  <header class="qhead">
+    <div class="qnum">Q11</div>
+    <div class="qtitle">
+      <h3>Why does engineers&#x27; dishonesty matter?</h3>
+      <p class="ko">공학자의 부정직이 왜 문제가 되는가?</p>
+      <p class="src">06회 공윤2 00:24~00:33 · 07회 · 자료 04 p.6·8</p>
+    </div>
+    <label class="done"><input type="checkbox" data-done="11"><span>외웠음</span></label>
+  </header>
+  <section class="related">
+    <div class="sectag">관련 수업 내용</div>
+    
+<h4>네 가지 이유 (자료 04 p.8 · 06회)</h4>
+<table><thead><tr><th>슬라이드 원문</th><th>교수 설명</th></tr></thead><tbody>
+<tr class="hl"><td>① <span class="en">Dishonesty deprives others of their autonomy.</span></td><td>틀린 정보로 상대가 <b>더 나은 판단</b>을 할 기회를 뺏는다. <span class="en">"That's the most fundamental level."</span></td></tr>
+<tr><td>② <span class="en">Lay citizens have to rely on engineers and experts.</span></td><td>엔지니어에게 <b>배타적 지식</b>이 있어서</td></tr>
+<tr><td>③ <span class="en">Engineers' dishonesty could do a lot of damage to people.</span></td><td>짧게 언급</td></tr>
+<tr class="hl"><td>④ <span class="en">Engineers' dishonesty can lead to the general distrust of a society.</span></td><td><span class="en">"people will not trust the experts anymore. And this is a big disaster."</span> → 4대강으로 길게 설명</td></tr>
+</tbody></table>
+<blockquote><span class="en">"By giving other people wrong information, you deprive them of their chance to have better judgment."</span><cite>06회</cite></blockquote>
+<ul><li><span class="supp">수업 밖 보충</span> 자율성 논점은 의무론(사람을 스스로 판단하는 존재로 대함)과 이어진다. 교수가 이 대목에서 칸트를 직접 언급하지는 않았다</li></ul>
+
+<h4>④의 사례: 4대강 사업 (06회 · 13회)</h4>
+<table><thead><tr><th>전문가 발언</th><th>대중의 반응</th></tr></thead><tbody>
+<tr><td>"가능합니다"</td><td><span class="en">"This guy wants to be a minister."</span></td></tr>
+<tr><td>"불가능합니다"</td><td>"저건 좌파구만"</td></tr>
+<tr class="hl"><td colspan="2"><span class="en">"There is no respect for their expertise."</span> 왜? <span class="en">"They have said too many lies, instead of sticking to their expertise."</span> <cite>06회</cite></td></tr>
+</tbody></table>
+<ul><li>13회: 전문가의 말이 <span class="en">"the word of politics"</span>가 됐다. 대안은 강한 엔지니어 협회</li></ul>
+
+<h4>전문가의 작은 거짓말은 다르다 (06회 · 자료 04 p.6)</h4>
+<ul>
+<li>일상의 작은 거짓말은 대개 아무 일도 안 생긴다. 그래도 정당화되지는 않는다</li>
+<li><span class="en">"if you start lying as a professional, as engineers, that's another problem, whether it be small or big."</span> <cite>06회</cite></li>
+<li><b>교수·학생 비유</b>: 교수의 작은 거짓말이 더 큰 문제로 이어진다. <span class="en">"the professor must be more honest than students. And this has to do with professional ethics."</span></li>
+<li><b>회사 압력</b>(슬라이드 <span class="en">under the pressure imposed by company</span>): <span class="en">"you will be under constant pressure once you graduate and enter a company"</span> → 그 순간을 넘기려는 거짓말이 큰 문제로 번진다</li>
+</ul>
+
+  </section>
+  <aside class="think"><b>답을 쓰기 전에 생각해 보기</b><ul><li>네 이유 중 어떤 것을 &#x27;가장 근본적&#x27;으로 강조할까?</li><li>4대강 사례를 한 문장으로 줄이면?</li><li>&#x27;작은 거짓말&#x27; 논점은 넣을 공간이 있나?</li></ul></aside>
+  <details class="answer" data-ans="11">
+    <summary><span class="sum-open">답안 구조와 시험지 답안 보기</span><span class="sum-close">답안 접기</span></summary>
+    <div class="ans-body">
+      <div class="sectag">답안 구조</div>
+      <div class="strategy"><span class="k">전략</span>슬라이드의 네 이유를 순서대로 쓰되, ①자율성은 &#x27;가장 근본적&#x27;으로, ④불신은 4대강 사례로 무게를 둔다. 방향(4점)은 &#x27;엔지니어의 부정직은 개인이 아니라 사회 문제&#x27;라는 관점, 구성(5점)은 네 이유를 빠짐없이 원문 표현으로, wow(6점)는 4대강 대중 반응을 구체적으로 쓰거나 &#x27;전문가의 작은 거짓말&#x27; 논점(교수·학생 비유)을 덧붙이는 데서 갈린다.</div>
+      <ol class="stepcards"><li class="step c0"><div class="step-h"><span class="dot">1</span><b>네 가지 이유: ① 자율성</b></div><div class="step-b"><p><span class="k">무엇을</span><span>네 가지 이유가 있다고 먼저 예고하고, 첫째로 교수가 &#x27;가장 근본적&#x27;이라고 한 자율성 박탈(올바른 정보 없이 판단하게 만듦)을 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>four reasons</span><span>most importantly</span><span>takes away people&#x27;s autonomy</span><span>true information</span></span></p><p class="why"><span class="k">왜 여기</span><span>교수가 직접 &#x27;가장 근본적 수준&#x27;이라고 순위를 매긴 이유라 맨 앞에 와야 한다. 빠지거나 뒤로 가면 우선순위를 이해하지 못한 답으로 보인다.</span></p></div></li><li class="step c1"><div class="step-h"><span class="dot">2</span><b>② 의존 · ③ 피해</b></div><div class="step-b"><p><span class="k">무엇을</span><span>둘째, 시민은 배타적 지식 때문에 엔지니어에게 의존할 수밖에 없고, 셋째, 부정직은 많은 사람에게 큰 피해를 줄 수 있다는 점을 간결하게 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>depend on engineers</span><span>special knowledge</span><span>great harm to many people</span></span></p><p class="why"><span class="k">왜 여기</span><span>교수가 짧게 지나간 두 이유라 한 문장씩 압축해 공간을 아낀다. 빠지면 슬라이드 네 항목이 불완전해 구성 점수가 깎인다.</span></p></div></li><li class="step c2"><div class="step-h"><span class="dot">3</span><b>④ 불신 + 4대강</b></div><div class="step-b"><p><span class="k">무엇을</span><span>넷째, 사회 전반의 불신을 쓰고, 4대강 사업에서 대중이 전문성 대신 속셈(&#x27;장관 되고 싶다&#x27;, &#x27;좌파다&#x27;)만 본 사례로 뒷받침한다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>distrust experts</span><span>Four Rivers Project</span><span>hidden motives</span><span>leftist</span></span></p><p class="why"><span class="k">왜 여기</span><span>교수가 가장 길게 설명한 이유이자 유일한 구체적 사례다. 빠지면 답안이 슬라이드 나열에 그친다.</span></p></div></li><li class="step c3"><div class="step-h"><span class="dot">4</span><b>전문가의 작은 거짓말</b></div><div class="step-b"><p><span class="k">무엇을</span><span>전문가의 작은 거짓말은 일상의 작은 거짓말보다 심각하며(교수·학생 비유), 특히 회사 압력 아래에서 그렇다는 점을 덧붙인다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>a professional&#x27;s small lie</span><span>more serious</span><span>ordinary person&#x27;s small lie</span></span></p><p class="why"><span class="k">왜 여기</span><span>&#x27;왜 엔지니어의&#x27;라는 질문의 &#x27;엔지니어&#x27;에 대한 답을 완성한다. 빠지면 &#x27;부정직은 나쁘다&#x27;라는 일반론과 구별되지 않는다.</span></p></div></li></ol>
+      <div class="sectag">시험지에 쓸 답안 <span class="wc">98단어 · 앞면 1/4</span></div>
+      <p class="exam"><span class="seg c0"><sup class="dot">1</sup>Engineers&#x27; dishonesty matters for four reasons. First, and most importantly, it takes away people&#x27;s autonomy, because people cannot make good decisions without true information.</span> <span class="seg c1"><sup class="dot">2</sup>Second, citizens have to depend on engineers, because engineers have special knowledge. Third, it can cause great harm to many people.</span> <span class="seg c2"><sup class="dot">3</sup>Fourth, it makes people distrust experts. In the Four Rivers Project, people only looked at experts&#x27; hidden motives. If an expert said yes, they thought he wanted a high position. If he said no, they called him a leftist.</span> <span class="seg c3"><sup class="dot">4</sup>Also, a professional&#x27;s small lie is more serious than an ordinary person&#x27;s small lie.</span></p>
+      <div class="wow"><span class="k">6점을 노린다면</span>교수·학생 비유로 &#x27;작은 거짓말도 전문가가 하면 다르다&#x27;를 보여 준다. 넣을 구절: &quot;A small lie is more serious when an expert tells it. As the professor said, in the classroom the professor must be more honest than students. This is part of professional ethics.&quot;</div>
+      <div class="pitfalls"><span class="k">감점 포인트</span><ul><li>네 이유의 순서를 섞어 자율성(가장 근본적)을 뒤에 두거나 빠뜨리는 것</li><li>4대강 사례에서 대중 반응(장관/좌파)과 그 원인(전문가들이 거짓말을 너무 많이 해 옴)을 연결하지 않는 것</li><li>&#x27;autonomy&#x27;를 &#x27;자유&#x27;로만 풀어 &#x27;더 나은 판단의 기회를 빼앗는다&#x27;는 핵심을 놓치는 것</li><li>4대강을 정치적 찬반 문제로 쓰는 것. 교수의 논점은 정책의 옳고 그름이 아니라 전문성에 대한 불신이다</li></ul></div>
+      
+    </div>
+  </details>
+</article>
+<article class="q" id="q12">
+  <header class="qhead">
+    <div class="qnum">Q12</div>
+    <div class="qtitle">
+      <h3>Concerning the Kim Handong&#x27;s case, what was your group&#x27;s conclusion? Explain.</h3>
+      <p class="ko">김한동 사례와 관련하여 당신 그룹의 결론이 무엇이었는지 설명하라.</p>
+      <p class="src">07회 역할극(녹음 없음) · 자료 06 p.1 · 사용자 결론(10/16)</p>
+    </div>
+    <label class="done"><input type="checkbox" data-done="12"><span>외웠음</span></label>
+  </header>
+  <section class="related">
+    <div class="sectag">관련 수업 내용</div>
+    
+<div class="flag">역할극 본 활동은 <b>녹음되지 않았고</b> 사례 원문도 없다. 확인되는 것은 <b>자료 06 p.1 학생 질문</b>뿐이다. 조는 하나의 결론에 이르지 못했고, 아래 '내 결론'은 사용자 입장(10/16)이다.</div>
+
+<h4>사례의 쟁점: 학생 질문 (자료 06 p.1)</h4>
+<table><thead><tr><th>학생 질문</th><th>쟁점</th></tr></thead><tbody>
+<tr class="hl"><td><span class="en">If there had been a detailed contract, there would not have been a problem of Kim Handong.</span></td><td><b>계약</b>이 경계를 정했어야 한다 (내 결론과 같은 방향)</td></tr>
+<tr><td><span class="en">Is the motivation of Kim Handong's important to judge whether it was ethical?</span></td><td><b>동기</b>가 중요한가</td></tr>
+<tr><td><span class="en">What if the idea were developed independently of the company?</span></td><td>기술의 <b>소유</b></td></tr>
+<tr><td><span class="en">What if I made the method in the first place? I cannot make myself forget about the thing I made.</span></td><td>머릿속 지식을 버리라 할 수 있나</td></tr>
+<tr><td><span class="en">Ethics needs more detailed contents.</span></td><td>강령이 구체적 답을 못 준다</td></tr>
+</tbody></table>
+
+<h4>내 결론과 받쳐 주는 수업 개념</h4>
+<ol>
+<li>조 결론은 하나로 모이지 않았다 → 이건 윤리보다 <b>법의 문제</b>다</li>
+<li>법을 어기지 않았다면 비윤리적이라 할 수 없다</li>
+<li>오히려 <b>현재 회사에서 합법적으로 최선을 다할 직업적 의무</b>가 있다</li>
+</ol>
+<table><thead><tr><th>수업 근거</th><th>연결</th></tr></thead><tbody>
+<tr><td><b>강령은 방향만 준다</b>: <span class="en">"It's a matter of direction, not individual actions."</span> <cite>05회</cite></td><td>기술을 어디까지 써도 되는지 같은 구체적 경계는 <b>계약·법</b>이 정한다</td></tr>
+<tr class="hl"><td><b>충실한 대리인</b>: NSPE 기본 강령 4항 <span class="en">"Act for each employer or client as faithful agents or trustees."</span> <cite>13회</cite></td><td>"현재 회사에서 최선을 다할 의무"의 직접 근거</td></tr>
+<tr><td><b>강령의 구속력 ≠ 법의 구속력</b>: <span class="en">"not legal power"</span> <cite>06회</cite></td><td>권리(소유)가 걸린 문제는 법적 기준으로 판단</td></tr>
+</tbody></table>
+
+<h4>예상 반론과 대응</h4>
+<table><thead><tr><th>반론 (수업)</th><th>내용</th></tr></thead><tbody>
+<tr class="hl"><td><b>법으로 다 해결할 수 없다</b> <cite>13회</cite></td><td><span class="en">"It's not matter of law. You cannot solve every problem with law."</span> 내 결론에 대한 <b>가장 직접적인 반론</b></td></tr>
+<tr><td><b>"I kept all the laws"</b> <cite>08회</cite></td><td>놀이공원 운영자가 법을 다 지켰다고 했지만 사람들은 화를 냈다. 윤리이자 법의 문제이고 <b>태도</b>가 중요하다</td></tr>
+<tr><td><b>기밀 유출 = 부정직</b> <cite>06회</cite></td><td>전문가가 회사 비밀을 밖에서 말하면 큰 문제(정직의 문제로 다룸)</td></tr>
+<tr><td><b>동기가 중요하다</b> <cite>07회</cite></td><td>합법이어도 동기가 나쁘면 비윤리적일 수 있다</td></tr>
+</tbody></table>
+<ul>
+<li><b>인정</b>: 법과 윤리는 같지 않고, 법을 지켜도 책임이 끝나지 않을 수 있다</li>
+<li><b>구분</b>: 그 말은 안전처럼 <b>공공에 대한 책임</b>의 영역이다. 이 사례의 쟁점은 <b>기술의 소유와 사용 범위</b>다</li>
+<li><b>흡수</b>: 기밀 문서를 <b>일부러</b> 빼돌렸다면 이미 불법이라 충돌하지 않는다. 자기가 만든 방법을 기억하는 것까지 비윤리라 할 수는 없다</li>
+<li><b>해법</b>: 강령은 방향만 주므로 개인 비난보다 <b>더 분명한 계약</b></li>
+<li><span class="supp">수업 밖 보충</span> 영업비밀(trade secret) 같은 법 개념은 수업에서 다루지 않았다. 답안에는 <span class="en">contracts and trade-secret law</span> 정도로만 쓴다</li>
+</ul>
+
+  </section>
+  <aside class="think"><b>답을 쓰기 전에 생각해 보기</b><ul><li>반론 인정 문장을 1/4쪽 안에 넣을 수 있나? (지금 답안은 마지막 한 문장으로 처리)</li><li>13회 &#x27;faithful agent&#x27;를 근거로 덧붙일까?</li><li>역할극에서 내가 맡은 역할을 밝히면 더 설득력 있을까?</li></ul></aside>
+  <details class="answer" data-ans="12">
+    <summary><span class="sum-open">답안 구조와 시험지 답안 보기</span><span class="sum-close">답안 접기</span></summary>
+    <div class="ans-body">
+      <div class="sectag">답안 구조</div>
+      <div class="strategy"><span class="k">전략</span>&#x27;조는 결론이 갈림 → 나는 법의 문제로 봄 → 근거 → 합법이면 비난 불가 → 오히려 현 직장에 대한 의무 → 반론 인정·흡수&#x27; 순서로 쓴다. 방향(4점)은 자기 결론을 분명히 밝히는 것, 구성(5점)은 계약·학생 질문·충실한 대리인 같은 수업 근거, wow(6점)는 교수가 강조한 &#x27;법 ≠ 윤리&#x27;(08회 놀이공원, 13회 &#x27;You cannot solve every problem with law&#x27;)를 먼저 인정하고 자기 결론과 양립시키는 데서 갈린다.</div>
+      <ol class="stepcards"><li class="step c0"><div class="step-h"><span class="dot">1</span><b>조 결론 → 내 결론</b></div><div class="step-b"><p><span class="k">무엇을</span><span>질문이 &#x27;그룹의 결론&#x27;을 물으므로 먼저 조가 하나의 결론에 이르지 못했음을 정직하게 밝히고, 이어서 내 결론(윤리보다 법의 문제)을 한 문장으로 제시한다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>did not agree on one conclusion</span><span>a legal question rather than an ethical one</span></span></p><p class="why"><span class="k">왜 여기</span><span>질문에 대한 직접 답이 첫 줄에 있어야 방향 점수를 받는다. 조 결론을 꾸며 내지 않고 사실대로 밝히는 것 자체가 이 단원(정직)의 태도와 맞는다.</span></p></div></li><li class="step c1"><div class="step-h"><span class="dot">2</span><b>근거: 계약 · 법</b></div><div class="step-b"><p><span class="k">무엇을</span><span>왜 법의 문제인지: 기술의 소유와 사용 범위는 계약과 영업비밀 법이 정하며, 학생 질문처럼 자세한 계약이 있었다면 문제가 없었을 것이라는 근거를 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Who owns a technology</span><span>contracts and the law</span><span>clear contract</span></span></p><p class="why"><span class="k">왜 여기</span><span>결론만 있고 근거가 없으면 구성 점수가 없다. 자료 06 p.1의 학생 질문과 연결하면 수업 근거가 생긴다.</span></p></div></li><li class="step c2"><div class="step-h"><span class="dot">3</span><b>합법이면 비난 불가</b></div><div class="step-b"><p><span class="k">무엇을</span><span>법을 어기지 않았다면 비윤리적이라 부를 수 없다는 주장과, 자기가 만든 방법을 잊을 수는 없다는 이유를 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>did not break the law</span><span>cannot call him unethical</span><span>cannot forget a method</span></span></p><p class="why"><span class="k">왜 여기</span><span>결론의 가장 논쟁적인 부분이라 이유를 함께 붙여야 한다. 빠지면 &#x27;법의 문제&#x27;가 김한동 평가로 이어지지 않는다.</span></p></div></li><li class="step c3"><div class="step-h"><span class="dot">4</span><b>직업윤리</b></div><div class="step-b"><p><span class="k">무엇을</span><span>김한동에게 오히려 현재 회사에서 합법적 범위 안에서 최선을 다할 직업적 의무가 있다는 적극적 주장을 쓴다. 가능하면 NSPE 4항 &#x27;충실한 대리인&#x27;을 근거로 붙인다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>professional duty</span><span>do his best for his current company</span><span>within the law</span></span></p><p class="why"><span class="k">왜 여기</span><span>&#x27;비난할 수 없다&#x27;에서 멈추지 않고 윤리적 의무를 긍정적으로 제시해야 &#x27;윤리를 버린 답&#x27;이 아님을 보여 준다. 13회 근거가 붙으면 수업 연결이 생긴다.</span></p></div></li><li class="step c4"><div class="step-h"><span class="dot">5</span><b>반론 처리 · 해법</b></div><div class="step-b"><p><span class="k">무엇을</span><span>교수가 강조한 &#x27;법 ≠ 윤리&#x27;나 &#x27;기밀 유출은 부정직&#x27;이라는 반론을 인정한 뒤, 의도적 유출은 이미 불법이라 충돌하지 않고, 강령은 방향만 주므로 더 분명한 계약이 해법이라고 마무리한다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Leaking secret documents</span><span>already be illegal</span><span>clearer contracts</span></span></p><p class="why"><span class="k">왜 여기</span><span>교수는 &#x27;법을 지켰다&#x27;와 &#x27;윤리적이다&#x27;를 여러 번 구분했으므로 이 단계가 없으면 수업 내용과 충돌하는 답으로 읽힌다. 반론을 흡수해야 wow 점수 후보가 된다.</span></p></div></li></ol>
+      <div class="sectag">시험지에 쓸 답안 <span class="wc">99단어 · 앞면 1/4</span></div>
+      <p class="exam"><span class="seg c0"><sup class="dot">1</sup>Our group did not agree on one conclusion. My conclusion is that this case is a legal question rather than an ethical one.</span> <span class="seg c1"><sup class="dot">2</sup>Who owns a technology is decided by contracts and the law. With a clear contract, there would have been no problem.</span> <span class="seg c2"><sup class="dot">3</sup>If Kim Handong did not break the law, we cannot call him unethical. He cannot forget a method that he made himself.</span> <span class="seg c3"><sup class="dot">4</sup>Instead, he has a professional duty to do his best for his current company within the law.</span> <span class="seg c4"><sup class="dot">5</sup>Leaking secret documents on purpose would already be illegal. So the better solution is clearer contracts.</span></p>
+      <div class="wow"><span class="k">6점을 노린다면</span>가장 강한 반론을 직접 인용하고 받아친다. 넣을 구절: &quot;I agree with the professor that we cannot solve every problem with law. Keeping all the laws does not end an engineer&#x27;s responsibility. But that is about public safety. Who owns a technology is a matter of rights, and contracts set its limits.&quot;</div>
+      <div class="pitfalls"><span class="k">감점 포인트</span><ul><li>조가 하나의 결론에 이른 것처럼 꾸며 쓰는 것. 실제로는 결론이 갈렸다</li><li>역할극 사례의 세부(회사명·구체적 행위)를 기억나는 대로 지어내는 것. 확인된 건 자료 06 p.1 학생 질문뿐이다</li><li>&#x27;법만 지키면 된다&#x27;로 끝내 교수가 여러 번 강조한 법과 윤리의 구분을 무시하는 것으로 읽히는 것</li><li>반론 처리에 분량을 너무 써서 정작 내 결론의 근거(계약, 충실한 대리인)가 빈약해지는 것</li></ul></div>
+      <div class="note"><b>주의 · 보충</b> &#x27;영업비밀(trade secret)&#x27;, &#x27;근무 중 얻은 일반 지식은 개인에게 남는다&#x27;는 생각은 수업에서 다루지 않은 일반적인 법 개념입니다(확신 중간). 교수는 &#x27;법 ≠ 윤리&#x27;를 강조하는 편이라, 반론 처리 문장을 빼면 감점될 수 있습니다. 이건 제 해석이고, 교수 기준이 다르면 그쪽이 맞습니다.</div>
+    </div>
+  </details>
+</article><h2 class="parthead" id="p5"><span>위험과 안전</span><small>08·09·12회</small></h2>
+<article class="q" id="q13">
+  <header class="qhead">
+    <div class="qnum">Q13</div>
+    <div class="qtitle">
+      <h3>Explain the notion of permissible risk.</h3>
+      <p class="ko">허용 가능한 위험 개념을 설명하라.</p>
+      <p class="src">08회 00:01~00:11 ★ · 09회 Pinto · 12회 · 자료 06</p>
+    </div>
+    <label class="done"><input type="checkbox" data-done="13"><span>외웠음</span></label>
+  </header>
+  <section class="related">
+    <div class="sectag">관련 수업 내용</div>
+    <h4>1. 전제: danger와 risk</h4>
+<table><thead><tr><th></th><th>교수 정의</th><th>교수의 예</th></tr></thead><tbody>
+<tr><td><b>Danger</b></td><td><span class="en">"the possibility of suffering harm or injury"</span>. 피해야 할 것</td><td>절벽 끝에 서 있는 것</td></tr>
+<tr><td><b>Risk</b></td><td><span class="en">"risk is when you have something to gain"</span>. 이득을 위해 <b>스스로</b> 위험에 들어감</td><td>"절벽 끝에 2시간 서 있으면 1,000달러" → <span class="en">"danger becomes risk"</span> / 도박</td></tr>
+</tbody></table>
+<div class="flag"><b>교재와 정의가 다르다.</b> 교재 7장: risk = 확률 × 피해 크기. 답안은 교수 정의로 쓴다.</div>
+<h4>2. 리스크는 필연, 그래서 permissible risk ★</h4>
+<ul>
+<li><span class="en">"There is no engineering project without risk."</span> / <span class="en">"all machines break down at a certain point."</span> <cite>08회</cite></li>
+</ul>
+<table><thead><tr><th></th><th>오바마의 방탄차</th><th>교수의 옛 차</th></tr></thead><tbody>
+<tr><td>안전</td><td>미사일 공격에도 안전</td><td>거의 20년 된 차, <span class="en">"vulnerable"</span></td></tr>
+<tr><td>대가</td><td><b>매우 비싸고 너무 무겁고</b> 느리다</td><td>싸다. 그러나 <b>검사를 모두 통과</b></td></tr>
+<tr class="hl"><td>판정</td><td>그래도 완전히 안전하지는 않다</td><td><span class="en">"safe enough… in the range of permissible risk"</span></td></tr>
+</tbody></table>
+<blockquote>once you manage to [meet a] certain degree of safety regulation, then, although there [is] some risk in extreme cases, they allow people to drive that car. And that's permissible risk. <cite>08회</cite></blockquote>
+<blockquote>being safe means being safe enough. Not completely safe. <cite>08회</cite></blockquote>
+<h4>3. 선은 있지만 고정되지 않는다</h4>
+<ul>
+<li>선이 있다: <span class="en">"there is a line for permissible risk"</span>. 정기 검사로 <span class="en">"safe enough to drive"</span>인지 확인 / 엘리베이터 <b>안전율</b>·교체 규정</li>
+<li>고정이 아니다: <span class="en">"the concept of risk differs from country to country… it's not [a] fixed line. It depends on the economy… And people."</span> <cite>08회</cite></li>
+<li>슬라이드 질문: <span class="en">"How safe is safe? How risky is risky?"</span></li>
+</ul>
+<h4>4. 반례: Ford Pinto (09회)</h4>
+<ul>
+<li>가스탱크 설계 결함. <b>대당 $11</b>이면 고칠 수 있었지만, 보상금이 수리비보다 싸다고 계산해 고치지 않음</li>
+<li><span class="en">"this was not a permissible risk. They could have fixed it."</span> / <span class="en">"they calculated human life with money."</span> <cite>09회</cite></li>
+<li>논점: 기준만 넘으면 끝이 아니다. 쉽게 고칠 수 있는 알려진 결함을 돈 계산으로 남기면 허용 범위 밖</li>
+</ul>
+  </section>
+  <aside class="think"><b>답을 쓰기 전에 생각해 보기</b><ul><li>danger/risk 구분부터 쓸까, permissible risk 정의부터 쓸까?</li><li>오바마 차 예와 Pinto 반례 둘 다 넣을 공간이 있나?</li><li>&#x27;선이 고정돼 있지 않다&#x27;를 어떻게 한 문장으로?</li></ul></aside>
+  <details class="answer" data-ans="13">
+    <summary><span class="sum-open">답안 구조와 시험지 답안 보기</span><span class="sum-close">답안 접기</span></summary>
+    <div class="ans-body">
+      <div class="sectag">답안 구조</div>
+      <div class="strategy"><span class="k">전략</span>정의 → 필연성 → 정의+예 → 한계 → 반례 순으로, &#x27;완전히 안전&#x27;이 아니라 &#x27;safe enough&#x27;라는 한 문장을 중심에 둔다. 정의와 오바마 차 예까지 쓰면 방향(4점), 고정되지 않은 선과 Pinto로 경계를 보여 주면 구성(5점)이다. 판단 기준이 입장마다 다르다(엔지니어/대중/정부)는 점까지 짚으면 6점을 노릴 수 있다.</div>
+      <ol class="stepcards"><li class="step c0"><div class="step-h"><span class="dot">1</span><b>danger → risk</b></div><div class="step-b"><p><span class="k">무엇을</span><span>danger(피해 가능성)와 risk(이득을 위해 감수하는 위험)를 구분해 정의하는지 본다. 교수의 절벽·1,000달러 예나 도박 예 하나를 짧게 넣으면 정의가 살아난다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Danger is the possibility of harm</span><span>accept danger to gain something</span><span>it becomes risk</span></span></p><p class="why"><span class="k">왜 여기</span><span>permissible &#x27;위험&#x27;이 risk임을 먼저 정해야 뒤의 &#x27;감수해도 되는 위험&#x27;이 성립하며, 빠지면 정의가 공중에 뜬다.</span></p></div></li><li class="step c1"><div class="step-h"><span class="dot">2</span><b>리스크는 필연</b></div><div class="step-b"><p><span class="k">무엇을</span><span>공학에서 리스크를 0으로 만들 수 없다는 전제를 쓴다. 이것이 permissible risk 개념이 필요한 이유임을 채점자가 확인한다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Risk cannot be avoided</span><span>in engineering</span><span>no perfect engineering</span></span></p><p class="why"><span class="k">왜 여기</span><span>&#x27;왜 허용 기준이 필요한가&#x27;의 근거라서 정의 바로 앞에 와야 하고, 빠지면 permissible risk가 위험을 방치하는 말처럼 읽힌다.</span></p></div></li><li class="step c2"><div class="step-h"><span class="dot">3</span><b>정의 + 오바마 차</b></div><div class="step-b"><p><span class="k">무엇을</span><span>안전 기준을 충족하면 남은 위험이 있어도 허용한다는 정의와, 오바마 차 대비 교수의 옛 차 예, &#x27;safe enough&#x27; 결론이 들어가야 한다. 답안의 핵심 단계다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Permissible risk</span><span>meets safety standards</span><span>Obama&#x27;s car</span><span>safe enough, not completely safe</span></span></p><p class="why"><span class="k">왜 여기</span><span>문항이 묻는 정의 자체이자 교수가 가장 길게 든 예라서 방향 점수(4점)가 여기서 결정된다.</span></p></div></li><li class="step c3"><div class="step-h"><span class="dot">4</span><b>선은 고정 아님</b></div><div class="step-b"><p><span class="k">무엇을</span><span>허용선이 있지만(검사·규정) 나라·경제·사람에 따라 달라진다는 점을 쓴다. 판단의 어려움을 보여 주는지 본다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>this line</span><span>not fixed</span><span>different in each country</span></span></p><p class="why"><span class="k">왜 여기</span><span>정의만 쓰면 단순 암기로 보이는데, 이 단계가 개념의 한계와 판단 문제를 보여 줘 구성 점수(5점)를 받친다.</span></p></div></li><li class="step c4"><div class="step-h"><span class="dot">5</span><b>반례: Pinto</b></div><div class="step-b"><p><span class="k">무엇을</span><span>허용되지 않는 위험의 예로 Pinto를 들어 경계선을 보여 준다. $11 수리비와 보상금 계산, 인간 생명을 돈으로 계산했다는 비판이 핵심이다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>not a permissible risk</span><span>Ford did not fix it</span><span>paying victims was cheaper</span></span></p><p class="why"><span class="k">왜 여기</span><span>&#x27;어디까지가 허용인가&#x27;를 반례로 닫아 주는 마무리라서, 빠지면 permissible risk가 비용만 맞추면 된다는 뜻으로 오해된다.</span></p></div></li></ol>
+      <div class="sectag">시험지에 쓸 답안 <span class="wc">100단어 · 앞면 1/4</span></div>
+      <p class="exam"><span class="seg c0"><sup class="dot">1</sup>Danger is the possibility of harm. When we accept danger to gain something, it becomes risk.</span> <span class="seg c1"><sup class="dot">2</sup>Risk cannot be avoided in engineering, because there is no perfect engineering.</span> <span class="seg c2"><sup class="dot">3</sup>Permissible risk means we allow a product when it meets safety standards, even if some risk is left. Obama&#x27;s car is safe from missiles but too expensive. An old car that passed inspection is safe enough. Being safe means safe enough, not completely safe.</span> <span class="seg c3"><sup class="dot">4</sup>But this line is not fixed. It is different in each country.</span> <span class="seg c4"><sup class="dot">5</sup>Pinto was not a permissible risk. Ford did not fix it because paying victims was cheaper.</span></p>
+      <div class="wow"><span class="k">6점을 노린다면</span>허용 기준을 누가 정하느냐는 문제를 한 줄로 덧붙인다. 엔지니어는 permissible risk를 이해하지만 대중은 그 감각이 없으므로 엔지니어가 설득하거나 더 안전하게 만들어야 한다는 교수의 결론이다. 영어: &quot;Engineers understand permissible risk, but the public does not. So engineers must persuade people or make the product even safer.&quot;</div>
+      <div class="pitfalls"><span class="k">감점 포인트</span><ul><li>risk를 교재 정의(확률 × 피해 크기)로만 쓰고 교수의 danger/risk 구분을 빼는 것. 교수 정의가 중심이고 교재 정의는 덧붙임으로만 쓴다</li><li>permissible risk를 &#x27;위험해도 괜찮다&#x27;로 써서 기준(검사·규정) 충족이라는 조건을 빠뜨리는 것</li><li>엘리베이터 안전율 숫자(1.5~2 / 1.25~1.5 / 5~10)를 출처 없이 쓰는 것. 교수와 슬라이드 숫자가 달라 감점 위험이 있다</li><li>엔지니어와 정부 기준(no evidence for a problem / evidence for no problem)을 뒤바꿔 쓰는 것</li></ul></div>
+      <div class="note"><b>주의 · 보충</b> 교재 7장은 risk를 &#x27;확률 × 피해 크기&#x27;로 정의해 교수 정의와 다릅니다. 여유가 있으면 &quot;the textbook defines risk as likelihood × magnitude of harm&quot; 한 줄을 덧붙이면 안전합니다. 엘리베이터 안전율은 교수 말(1.5~2배)과 슬라이드(1.25~1.5배 시험, 케이블 5~10)가 달라 숫자는 쓰지 않는 게 낫습니다. Pinto의 &#x27;$11&#x27;은 교수가 말한 수치이고, 연도·재판 등 세부는 수업에 나오지 않았습니다.</div>
+    </div>
+  </details>
+</article>
+<article class="q" id="q14">
+  <header class="qhead">
+    <div class="qnum">Q14</div>
+    <div class="qtitle">
+      <h3>Explain Fault Tree Analysis.</h3>
+      <p class="ko">고장결과예상분석을 설명하라.</p>
+      <p class="src">08회 00:21~00:22 (짧게) · 09회 · 자료 06 · 교재 7장(보충)</p>
+    </div>
+    <label class="done"><input type="checkbox" data-done="14"><span>외웠음</span></label>
+  </header>
+  <section class="related">
+    <div class="sectag">관련 수업 내용</div>
+    <div class="flag">교수는 08회 끝에 1분 남짓만 다뤘다. <b>슬라이드(자료 06 p.10~12, p.22)</b>를 1차 근거로 쓴다.</div>
+<h4>1. 정의: 리스크 통제 방법 (슬라이드 p.10)</h4>
+<table><thead><tr><th>방법</th><th>슬라이드 원문</th><th>뜻</th></tr></thead><tbody>
+<tr class="hl"><td><b>Fault Tree Analysis</b></td><td><span class="en">"coping with possible faults"</span></td><td>일어날 수 있는 고장에 <b>대처</b></td></tr>
+<tr><td>Event Tree Analysis</td><td><span class="en">"preventing possible faults"</span></td><td>일어날 수 있는 고장을 <b>예방</b></td></tr>
+</tbody></table>
+<ul>
+<li>교수: <span class="en">"you find out where it is, what went wrong, and you can find it quickly."</span> <cite>08회</cite></li>
+</ul>
+<div class="flag">"이중·삼중 안전장치(double and triple safety measures)"는 녹음상 <b>ETA 설명</b>에 붙어 있다. FTA의 특징으로 쓰지 않는다.</div>
+<h4>2. 방법: "Car Won't Start" (슬라이드 p.11)</h4>
+<ul>
+<li>맨 위에 원치 않는 결과를 두고, 가능한 원인을 가지로 펼친다
+ <ul><li><b>Car Won't Start</b> → Battery / Start System(Switches, Transmission, Seat Belt, Starter) / Fuel System / Ignition System / Other Issue</li></ul></li>
+<li><span class="supp">교재 보충</span> <span class="en">"we begin with an undesirable event… We reason back to the events that might have caused this undesirable event."</span> → 결과에서 <b>거꾸로</b> 원인 추론</li>
+</ul>
+<h4>3. 쓰임: 위험마다 해법이 다르다 (09회, 슬라이드 p.22)</h4>
+<table><thead><tr><th>위험</th><th>해법</th><th>교수 설명</th></tr></thead><tbody>
+<tr class="hl"><td><b>자동차 고장</b></td><td><b>Insurance, Fault Tree analysis</b></td><td><span class="en">"even if you make [a] car very strong, still [a] car breaks down."</span> 그래서 보험 의무</td></tr>
+<tr><td>원전·핵폐기물·GMO</td><td>Event tree analysis + α</td><td><span class="en">"big risk, but very small chance"</span> → <span class="en">"multiple safety measures"</span></td></tr>
+</tbody></table>
+<h4>4. FTA vs ETA</h4>
+<table><thead><tr><th></th><th>FTA</th><th>ETA</th></tr></thead><tbody>
+<tr><td>출발점</td><td>원치 않는 <b>최종 결과</b>(Car won't start)</td><td><b>초기 사건</b>(Pipe break, 슬라이드 p.12)</td></tr>
+<tr><td>방향 <span class="supp">교재 보충</span></td><td>거꾸로</td><td>앞으로, 안전계통마다 Available / Fails로 갈라짐</td></tr>
+<tr><td>짝지은 위험</td><td>흔한 고장 + 보험</td><td>드물지만 치명적인 위험</td></tr>
+</tbody></table>
+<blockquote>So the solutions for car breakdown and nuclear power plant are very different. <cite>09회</cite></blockquote>
+  </section>
+  <aside class="think"><b>답을 쓰기 전에 생각해 보기</b><ul><li>슬라이드의 &#x27;coping with&#x27;를 답에 그대로 쓸까?</li><li>&#x27;Car won&#x27;t start&#x27; 예를 그림 없이 문장으로 설명하려면?</li><li>ETA 대비를 넣으면 1/4쪽을 넘나?</li></ul></aside>
+  <details class="answer" data-ans="14">
+    <summary><span class="sum-open">답안 구조와 시험지 답안 보기</span><span class="sum-close">답안 접기</span></summary>
+    <div class="ans-body">
+      <div class="sectag">답안 구조</div>
+      <div class="strategy"><span class="k">전략</span>슬라이드 정의 → 그림 예 → 쓰임 → ETA 대비 순으로, &#x27;deal with possible faults&#x27;와 &#x27;a car that will not start&#x27; 두 가지를 반드시 넣는다. 정의와 예까지가 방향(4점), 자동차 고장 + 보험이라는 쓰임까지 쓰면 구성(5점)이다. ETA와 &#x27;흔한 고장 vs 드물지만 치명적&#x27; 대비를 깔끔하게 맺으면 6점을 노릴 수 있다.</div>
+      <ol class="stepcards"><li class="step c0"><div class="step-h"><span class="dot">1</span><b>정의 (슬라이드)</b></div><div class="step-b"><p><span class="k">무엇을</span><span>FTA를 공학의 리스크 통제 방법으로 정의하고 슬라이드 표현 &#x27;deal with possible faults&#x27;를 쓴다. 한국어 명칭(고장결과분석)도 함께 쓸 수 있다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Fault Tree Analysis</span><span>helps engineers</span><span>deal with possible faults</span></span></p><p class="why"><span class="k">왜 여기</span><span>교수가 짧게만 다룬 문항이라 슬라이드 정의를 그대로 쓰는 것이 방향 점수(4점)의 근거이고, 빠지면 출처 없는 설명이 된다.</span></p></div></li><li class="step c1"><div class="step-h"><span class="dot">2</span><b>방법 + 예</b></div><div class="step-b"><p><span class="k">무엇을</span><span>맨 위에 원치 않는 사건을 두고 거꾸로 가능한 원인을 가지로 펼치는 방법을, 슬라이드의 &#x27;a car that will not start&#x27; 예로 구체적으로 보여 준다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>at the top</span><span>a car that will not start</span><span>go backward</span><span>every possible cause</span></span></p><p class="why"><span class="k">왜 여기</span><span>정의만으로는 &#x27;나무(tree)&#x27;가 무엇인지 안 드러나서, 그림 예를 문장으로 옮겨야 구성 점수(5점)를 받는다.</span></p></div></li><li class="step c2"><div class="step-h"><span class="dot">3</span><b>효용 · 쓰임</b></div><div class="step-b"><p><span class="k">무엇을</span><span>원인을 빨리 찾는다는 교수 설명과, 자동차 고장처럼 흔한 고장에 보험과 함께 쓴다는 슬라이드 p.22의 짝을 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>find what went wrong quickly</span><span>common problems</span><span>car breakdowns</span><span>insurance</span></span></p><p class="why"><span class="k">왜 여기</span><span>&#x27;왜 쓰나&#x27;를 수업 사례로 보여 주는 단계라서, 빠지면 교과서 정의만 외운 답으로 보인다.</span></p></div></li><li class="step c3"><div class="step-h"><span class="dot">4</span><b>ETA와 대비</b></div><div class="step-b"><p><span class="k">무엇을</span><span>ETA가 초기 사건에서 앞으로 진행하며 안전계통마다 갈라지고, 원전처럼 드물지만 치명적인 위험에 쓰인다는 점을 대비한다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Event Tree Analysis</span><span>goes forward through each safety system</span><span>rare but very dangerous</span><span>nuclear plants</span></span></p><p class="why"><span class="k">왜 여기</span><span>수업이 두 분석을 한 쌍으로 가르쳤으므로 대비가 이해의 깊이를 보여 주고, wow(6점) 쪽으로 가는 단계다.</span></p></div></li></ol>
+      <div class="sectag">시험지에 쓸 답안 <span class="wc">97단어 · 앞면 1/4</span></div>
+      <p class="exam"><span class="seg c0"><sup class="dot">1</sup>Fault Tree Analysis helps engineers deal with possible faults.</span> <span class="seg c1"><sup class="dot">2</sup>They put a problem at the top, for example a car that will not start. Then they go backward and list every possible cause, such as the battery or the fuel system, and then more detailed causes.</span> <span class="seg c2"><sup class="dot">3</sup>This helps them find what went wrong quickly. It is useful for common problems like car breakdowns, together with insurance.</span> <span class="seg c3"><sup class="dot">4</sup>Event Tree Analysis works the other way. It starts from one event and goes forward through each safety system. It is used for rare but very dangerous risks like nuclear plants.</span></p>
+      <div class="wow"><span class="k">6점을 노린다면</span>FTA·ETA의 한계를 한 줄 덧붙인다(교재 7.6). 영어: &quot;But engineers cannot predict every failure or human error. The numbers are often only guesses.&quot; 교재 내용이므로 마지막에 짧게만 쓴다.</div>
+      <div class="pitfalls"><span class="k">감점 포인트</span><ul><li>FTA와 ETA의 방향을 뒤바꾸는 것(FTA = 결과에서 거꾸로, ETA = 초기 사건에서 앞으로)</li><li>슬라이드 표현을 뒤바꾸는 것(FTA = coping with, ETA = preventing)</li><li>&#x27;이중·삼중 안전장치&#x27;를 FTA의 특징으로 쓰는 것. 녹음 순서상 ETA 쪽 설명이고, 슬라이드는 원전 = ETA + 다중 안전장치로 짝지었다</li><li>ETA 설명이 길어져 정작 FTA의 예(a car that will not start)가 빠지는 것</li></ul></div>
+      <div class="note"><b>주의 · 보충</b> FTA·ETA의 방향(거꾸로/앞으로)과 한계는 교재 7장, AND/OR 게이트는 조원 발표에서 온 보충입니다(교재에는 없음). 교수는 짧게만 설명했으니, 교수가 다르게 설명하면 그쪽이 맞습니다.</div>
+    </div>
+  </details>
+</article>
+<article class="q" id="q15">
+  <header class="qhead">
+    <div class="qnum">Q15</div>
+    <div class="qtitle">
+      <h3>Explain the concept of ecology of engineering by Willem Vanderburg.</h3>
+      <p class="ko">Willem Vanderburg의 &#x27;공학의 생태학&#x27; 개념을 설명하라.</p>
+      <p class="src">12회 00:07~00:16 · 13회 · 자료 06 p.27~28</p>
+    </div>
+    <label class="done"><input type="checkbox" data-done="15"><span>외웠음</span></label>
+  </header>
+  <section class="related">
+    <div class="sectag">관련 수업 내용</div>
+    <div class="flag">교수: <span class="en">"We don't need to know his name, okay? But just know the concept."</span> <cite>12회</cite> 교수는 이것을 리스크 관리의 두 모델로 소개했다.</div>
+<h4>1. 두 방식 (자료 06 p.27)</h4>
+<blockquote>Willem Vanderburg suggests to distinguish the economy of engineering and the ecology of engineering. <cite>자료 06 p.27</cite></blockquote>
+<table><thead><tr><th></th><th>Economy of engineering</th><th>Ecology of engineering</th></tr></thead><tbody>
+<tr><td>정의</td><td><span class="en">"calculating immediate cost and benefit"</span></td><td><span class="en">"long-term calculation"</span></td></tr>
+<tr><td>구조</td><td><span class="en">Project A → problem caused by project A → Project B</span></td><td><span class="en">"anticipating problems and provide solutions from the beginning"</span></td></tr>
+<tr class="hl"><td>비용</td><td>처음엔 싸다</td><td><span class="en">"more resources in the beginning, but the cost would be less than the sum of cost spent for project A and B."</span></td></tr>
+</tbody></table>
+<h4>2. 교수 설명 (12회)</h4>
+<ul>
+<li><b>Economy</b>: <span class="en">"they calculate cost and benefit separately. 1st project, 2nd project, 3rd project…"</span> 따로 예산을 잡아 <b>땜빵식</b>으로 고친다</li>
+<li>예: <b>리콜</b>(<span class="en">"Recall is… economy of engineering, typical"</span>), <b>Pinto</b>(<span class="en">"that's typical case"</span>)</li>
+<li><b>Ecology</b>: <span class="en">"you try to imagine all the problems possible beforehand. So that you don't need to have the 2nd or 3rd project."</span> 처음엔 오래 걸리고 비싸지만 전체로 보면 더 싸다</li>
+</ul>
+<h4>3. 교수의 사례: ChatGPT 3.5 vs 구글 ★</h4>
+<table><thead><tr><th>OpenAI (economy)</th><th>구글 등 (ecology)</th></tr></thead><tbody>
+<tr><td><span class="en">"They knew that they had some safety issues, but they launched ChatGPT 3.5 anyway."</span></td><td>비슷한 AI가 있었지만 <span class="en">"hallucination and other issues"</span> 때문에 출시하지 않고 <span class="en">"wanted to wait"</span></td></tr>
+</tbody></table>
+<h4>4. 윤리적 결론</h4>
+<ul>
+<li>"OpenAI가 더 성공하지 않았냐?" → <span class="en">"So in the real market, but we are talking about ethics here, right?"</span></li>
+<li>회사만 보면 대충 내고 고치는 게 이득일 수 있다. 그러나 <b>손해 보는 사람의 손해까지 다 계산하면</b> 처음부터 좋은 제품을 만드는 게 낫다 <cite>12회</cite></li>
+<li>엔지니어는 <span class="en">"care more about the benefit of more people"</span>. 교수도 <span class="en">"too idealistic"</span>이라는 비판은 인정했다</li>
+</ul>
+  </section>
+  <aside class="think"><b>답을 쓰기 전에 생각해 보기</b><ul><li>&#x27;economy&#x27;와 대비하지 않고 &#x27;ecology&#x27;를 설명할 수 있나? (대비가 핵심)</li><li>최근 사례(ChatGPT)를 쓸까, 고전 사례(Pinto)를 쓸까?</li><li>&#x27;손해 보는 사람까지 계산&#x27;이라는 윤리적 결론을 어디에 둘까?</li></ul></aside>
+  <details class="answer" data-ans="15">
+    <summary><span class="sum-open">답안 구조와 시험지 답안 보기</span><span class="sum-close">답안 접기</span></summary>
+    <div class="ans-body">
+      <div class="sectag">답안 구조</div>
+      <div class="strategy"><span class="k">전략</span>대비 틀 → economy → ecology → 사례 → 윤리 결론 순으로, &#x27;long term vs short term&#x27;와 &#x27;처음엔 비싸지만 A+B보다 싸다&#x27;를 반드시 넣는다. 두 개념을 정확히 대비하면 방향(4점), ChatGPT 사례까지 붙이면 구성(5점)이다. &#x27;회사가 아니라 피해자 전체를 계산한다&#x27;는 윤리적 결론이나 &#x27;너무 이상적&#x27;이라는 비판에 대한 답을 덧붙이면 6점을 노릴 수 있다.</div>
+      <ol class="stepcards"><li class="step c0"><div class="step-h"><span class="dot">1</span><b>구분</b></div><div class="step-b"><p><span class="k">무엇을</span><span>Vanderburg가 공학을 두 방식(economy vs ecology)으로 나눴다는 틀을 첫 문장에 세운다. 이름은 몰라도 되지만 문항에 있으니 그대로 쓰면 된다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Vanderburg</span><span>economy</span><span>ecology of engineering</span></span></p><p class="why"><span class="k">왜 여기</span><span>대비가 이 개념의 핵심이라 처음에 틀을 세워야 뒤의 두 단계가 한 쌍으로 읽히고, 빠지면 ecology만 떼어 설명한 답이 된다.</span></p></div></li><li class="step c1"><div class="step-h"><span class="dot">2</span><b>경제: 단기 · 땜빵</b></div><div class="step-b"><p><span class="k">무엇을</span><span>즉각적 비용-편익 계산과 &#x27;프로젝트 A → 문제 → 프로젝트 B&#x27; 구조를 쓰고, 리콜이나 Pinto 예를 붙인다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>short term costs and benefits</span><span>Project A causes a problem</span><span>Project B is needed to fix it</span><span>Recalls and the Pinto case</span></span></p><p class="why"><span class="k">왜 여기</span><span>ecology를 설명하려면 비교 대상이 먼저 있어야 하고, 이 단계가 빠지면 &#x27;장기적&#x27;이 무엇과 비교해 장기적인지 안 보인다.</span></p></div></li><li class="step c2"><div class="step-h"><span class="dot">3</span><b>생태: 장기 · 예방</b></div><div class="step-b"><p><span class="k">무엇을</span><span>장기 계산, 처음부터 문제를 예상해 해결책을 넣는다는 점, 초기 비용은 크지만 A+B의 합보다 싸다는 점까지 써야 한다. 문항의 핵심 단계다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>long term</span><span>solves problems from the start</span><span>costs more at first</span><span>less than A and B together</span></span></p><p class="why"><span class="k">왜 여기</span><span>문항이 직접 묻는 개념이라 방향 점수(4점)가 여기서 갈리고, 비용 비교가 빠지면 단순한 &#x27;안전 우선&#x27;론으로 약해진다.</span></p></div></li><li class="step c3"><div class="step-h"><span class="dot">4</span><b>사례</b></div><div class="step-b"><p><span class="k">무엇을</span><span>교수의 최신 사례(ChatGPT 3.5 출시 vs 환각 문제로 출시를 미룬 구글)로 두 방식을 대비한다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>ChatGPT 3.5</span><span>That is economic</span><span>That is ecological</span></span></p><p class="why"><span class="k">왜 여기</span><span>교수가 직접 &#x27;좋은 예&#x27;라고 든 사례라서 수업을 들었음을 보여 주고, 빠지면 정의 암기로만 보여 구성 점수(5점)가 약해진다.</span></p></div></li><li class="step c4"><div class="step-h"><span class="dot">5</span><b>윤리적 결론</b></div><div class="step-b"><p><span class="k">무엇을</span><span>피해 보는 사람들의 손해까지 계산하면 처음부터 안전하게 만드는 것이 낫다는 교수의 윤리적 결론으로 맺는다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>count the losses</span><span>people who get hurt</span><span>building safely is better</span></span></p><p class="why"><span class="k">왜 여기</span><span>이 개념을 공학윤리 수업에서 다루는 이유를 보여 주는 마무리라서, 빠지면 비용 효율 이야기로만 끝난다.</span></p></div></li></ol>
+      <div class="sectag">시험지에 쓸 답안 <span class="wc">97단어 · 앞면 1/4</span></div>
+      <p class="exam"><span class="seg c0"><sup class="dot">1</sup>Vanderburg compares the economy and the ecology of engineering.</span> <span class="seg c1"><sup class="dot">2</sup>The economy of engineering looks only at short term costs and benefits. Project A causes a problem, so Project B is needed to fix it. Recalls and the Pinto case are examples.</span> <span class="seg c2"><sup class="dot">3</sup>The ecology of engineering looks at the long term. It solves problems from the start. It costs more at first, but less than A and B together.</span> <span class="seg c3"><sup class="dot">4</sup>ChatGPT 3.5 was released with known problems. That is economic. Google waited. That is ecological.</span> <span class="seg c4"><sup class="dot">5</sup>If we count the losses of people who get hurt, building safely is better.</span></p>
+      <div class="wow"><span class="k">6점을 노린다면</span>&#x27;너무 이상적이다&#x27;라는 비판을 인정하면서 답하는 한 줄을 덧붙인다. 영어: &quot;Some say this is too idealistic, especially for small companies. But in ethics, we must count everyone who is affected, not only the company&#x27;s profit.&quot;</div>
+      <div class="pitfalls"><span class="k">감점 포인트</span><ul><li>economy of engineering을 &#x27;돈을 아끼는 나쁜 방식&#x27;으로만 쓰는 것. 슬라이드 정의(short term costs and benefits, Project A → B)를 정확히 쓴다</li><li>ecology를 &#x27;환경 보호(친환경)&#x27;로만 해석하는 것. 핵심은 장기 계산과 문제를 처음부터 예상하는 것이다(p.28의 친환경 사례는 예시일 뿐)</li><li>&#x27;초기 비용은 더 든다&#x27;는 점을 빠뜨려 ecology가 공짜인 것처럼 쓰는 것</li><li>ChatGPT 사례에서 어느 쪽이 economy인지 뒤바꾸는 것(출시한 OpenAI = economy, 기다린 구글 = ecology)</li></ul></div>
+      
+    </div>
+  </details>
+</article><h2 class="parthead" id="p6"><span>학문윤리</span><small>10회 영상</small></h2>
+<article class="q" id="q16">
+  <header class="qhead">
+    <div class="qnum">Q16</div>
+    <div class="qtitle">
+      <h3>Why shall we consider ethics in studying?</h3>
+      <p class="ko">왜 공부에서 윤리를 고려해야 하는가?</p>
+      <p class="src">10회 영상 강의 · Academic Integrity PDF</p>
+    </div>
+    <label class="done"><input type="checkbox" data-done="16"><span>외웠음</span></label>
+  </header>
+  <section class="related">
+    <div class="sectag">관련 수업 내용</div>
+    <h4>전제: 공부는 왜 윤리의 문제인가 (PDF p.4)</h4>
+<ul>
+<li>윤리 = <b>사회 속의 행동 규칙(rule of conduct in a society)</b>. 혼자 살면 윤리가 필요 없다</li>
+<li><b>책 비유</b>: 방에서 혼자 책을 읽어도 저자와 교류하고, 그 저자도 다른 책을 읽고 썼다 → 공부는 사회적 활동</li>
+<li>우리는 <b>학문 공동체(academia)</b>에 속한다 → 그 규칙이 학생에게는 <b>academic integrity</b>, 연구자에게는 research ethics</li>
+</ul>
+<blockquote>So when you read a book alone at your room, actually, you are corresponding with many other people. <cite>10회</cite></blockquote>
+<h4>3부 구성: 개인 → 공동체 → 사회 (PDF p.5)</h4>
+<table><thead><tr><th>부</th><th>수준</th><th>항목 · 답안에 쓸 핵심</th></tr></thead><tbody>
+<tr><td>Ⅰ Attitude</td><td>개인</td><td><b>Purpose</b>: <span class="en">Exam cannot be the purpose of your study.</span> / <b>Integrity</b>: <span class="en">The process of study is as important as the result.</span> / <b>Responsibility</b>: <b>개인적 기회비용(personal opportunity cost)</b>, 시간·에너지·기회에 책임</td></tr>
+<tr class="hl"><td>Ⅱ Rules ★</td><td>학문 공동체</td><td>① <b>새 아이디어로 기여</b>: 학계의 "골"(<span class="en">like a goal in football</span>), 중복 게재 금지 ② <b>타인의 성취 인정</b>: <b>인용</b>, 안 하면 표절 = 학문적 절도 (→ 17번) ③ <b>공정한 경쟁</b>: 저자 표시는 기여만큼, 무임승차자 이름 넣기는 부정행위</td></tr>
+<tr><td>Ⅲ Social Responsibility</td><td>사회</td><td><b>진리 탐구</b>: 위조·변조(falsification and fabrication)는 사회에 대한 범죄, 예 <b>황우석 사건</b> / <b>이해충돌(conflict of interest)</b> 회피, 불가피하면 공개 / <b>사회적 기회비용</b>: 교육비 일부는 세금 → <span class="en">you owe something to the society</span></td></tr>
+</tbody></table>
+<ul><li>교수: Ⅱ부가 강의의 중심. <span class="en">"this is the most important part of today's lecture"</span> <cite>10회</cite> → 답안에서 분량을 가장 많이</li></ul>
+<h4>결론 문장 (PDF p.24~25)</h4>
+<blockquote>academics should be responsible not only for themselves, and people in close relationship, but also for academic world, and also human society in general. <cite>10회</cite></blockquote>
+<ul><li>책임 범위가 <b>나 → 학문 공동체 → 인간 사회</b>로 넓어지는 구조. 마지막 말 <span class="en">"be a good academic"</span></li></ul>
+<div class="flag">"There is no absolute desert(응분)"는 슬라이드 p.22에만 있다. 교수가 말한 표현은 "do not think that you deserve everything"이므로 답안에는 이쪽을 쓴다.</div>
+
+  </section>
+  <aside class="think"><b>답을 쓰기 전에 생각해 보기</b><ul><li>&#x27;공부 = 사회적 활동&#x27;이라는 전제를 첫 문장에 둘까?</li><li>3부 구성(개인·공동체·사회)을 뼈대로 쓰면 1/4쪽에 들어가나?</li><li>인상적인 문장(Exam cannot be…) 하나를 인용할까?</li></ul></aside>
+  <details class="answer" data-ans="16">
+    <summary><span class="sum-open">답안 구조와 시험지 답안 보기</span><span class="sum-close">답안 접기</span></summary>
+    <div class="ans-body">
+      <div class="sectag">답안 구조</div>
+      <div class="strategy"><span class="k">전략</span>첫 문장에서 &#x27;윤리 = 사회의 규칙, 공부 = 사회적 활동&#x27;이라는 전제로 질문에 바로 답하고, 이어서 강의의 3부 구조(개인·학문 공동체·사회)를 뼈대로 쓴다. 방향(4점)은 전제 문장에서, 구성(5점)은 3부를 빠짐없이 순서대로 쓰는 데서 갈리고, Ⅱ부에 분량을 가장 많이 주면 강의의 강조점과 맞는다. 6점은 구체적 예시(황우석, 무임승차자, 세금) 하나와 결론 문장에서 나온다.</div>
+      <ol class="stepcards"><li class="step c0"><div class="step-h"><span class="dot">1</span><b>전제: 공부는 사회적</b></div><div class="step-b"><p><span class="k">무엇을</span><span>윤리는 사회의 행동 규칙이라는 정의에서 출발해, 혼자 하는 것 같은 공부도 저자·학문 공동체와 엮인 사회적 활동임을 보인다. 채점자는 질문의 &#x27;왜&#x27;에 직접 답하는 이 전제가 있는지를 본다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>a set of rules for living in society</span><span>studying is also social</span><span>meeting its author</span><span>academic integrity</span></span></p><p class="why"><span class="k">왜 여기</span><span>이 전제가 없으면 뒤의 세 단계가 &#x27;공부 잘하는 요령&#x27; 나열로 보이고, 왜 &#x27;윤리&#x27;인지가 빠진다.</span></p></div></li><li class="step c1"><div class="step-h"><span class="dot">2</span><b>Ⅰ 개인: 태도</b></div><div class="step-b"><p><span class="k">무엇을</span><span>먼저 세 단계(개인, 공동체, 사회)를 한 문장으로 모두 말하고, 첫 번째인 개인 단계에서 목적·성실·책임 세 가지 태도를 쓴다. 대표 문장 하나로 뜻을 보인다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>three levels</span><span>the individual, the community and society</span><span>First, individuals need the right attitude</span><span>purpose, integrity and responsibility</span><span>The exam should not be the purpose of study</span></span></p><p class="why"><span class="k">왜 여기</span><span>세 단계를 먼저 이름으로 말해 두어야 뒤의 Second, Third가 이어지고, 빠지면 &#x27;세 단계&#x27;라고만 하고 내용이 안 보인다.</span></p></div></li><li class="step c2"><div class="step-h"><span class="dot">3</span><b>Ⅱ 공동체: 규칙</b></div><div class="step-b"><p><span class="k">무엇을</span><span>학문 공동체의 규칙 세 가지를 행동으로 쓴다. 새 아이디어로 기여하기(옛 것을 새것처럼 내놓지 않기), 남의 성취를 인용으로 인정하기, 공정하게 경쟁하기.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Second</span><span>three rules</span><span>Contribute new ideas</span><span>cite others</span><span>compete fairly</span></span></p><p class="why"><span class="k">왜 여기</span><span>교수가 &#x27;가장 중요한 부분&#x27;이라고 한 단계라 분량을 가장 많이 줘야 하며, 빠지면 방향 점수부터 깎인다.</span></p></div></li><li class="step c3"><div class="step-h"><span class="dot">4</span><b>Ⅲ 사회: 책임</b></div><div class="step-b"><p><span class="k">무엇을</span><span>학문이 사회를 위한 것임을 진리 탐구, 이해충돌 회피, 세금으로 지원받은 데 대한 보답으로 보인다. 마지막에 &#x27;나·학계·인간 사회 전체에 책임&#x27;이라는 결론 문장으로 닫으면 좋다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Third</span><span>search for truth</span><span>avoid conflicts of interest</span><span>give back</span><span>taxes support our education</span></span></p><p class="why"><span class="k">왜 여기</span><span>책임 범위가 사회까지 넓어지는 마지막 단계라 결론 역할을 하며, 빠지면 &#x27;왜 윤리인가&#x27;의 가장 큰 답(사회에 대한 책임)이 사라진다.</span></p></div></li></ol>
+      <div class="sectag">시험지에 쓸 답안 <span class="wc">100단어 · 앞면 1/4</span></div>
+      <p class="exam"><span class="seg c0"><sup class="dot">1</sup>Ethics is a set of rules for living in society, and studying is also social. Reading a book means meeting its author. So we belong to an academic community with rules called academic integrity.</span> <span class="seg c1"><sup class="dot">2</sup>There are three levels, the individual, the community and society. First, individuals need the right attitude, such as purpose, integrity and responsibility. The exam should not be the purpose of study.</span> <span class="seg c2"><sup class="dot">3</sup>Second, the academic community has three rules. Contribute new ideas, cite others, and compete fairly.</span> <span class="seg c3"><sup class="dot">4</sup>Third, society expects us to search for truth, avoid conflicts of interest and give back, because taxes support our education.</span></p>
+      <div class="wow"><span class="k">6점을 노린다면</span>마지막에 강의 결론 문장을 그대로 인용해 세 범위를 한 번에 묶는다: &quot;Academics should be responsible not only for themselves and people in close relationship, but also for the academic world and human society in general. Be a good academic!&quot;</div>
+      <div class="pitfalls"><span class="k">감점 포인트</span><ul><li>&#x27;공부는 사회적 활동&#x27;이라는 전제 없이 바로 표절 금지 같은 규칙부터 나열하는 것</li><li>3부 중 하나(특히 Ⅲ 사회적 책임)를 빼먹는 것</li><li>Ⅱ부 규칙을 인용·표절만 쓰고 새 아이디어·공정한 경쟁을 빠뜨리는 것</li><li>&#x27;There is no absolute desert&#x27;를 교수 말처럼 인용하는 것. 슬라이드 문구다(교수 말은 &#x27;do not think that you deserve everything&#x27;)</li></ul></div>
+      <div class="note"><b>주의 · 보충</b> 황우석 사건의 &#x27;서울대&#x27;는 교수가 &#x27;national university&#x27;라고만 말한 것을 보충한 것입니다(확신 높음).</div>
+    </div>
+  </details>
+</article>
+<article class="q" id="q17">
+  <header class="qhead">
+    <div class="qnum">Q17</div>
+    <div class="qtitle">
+      <h3>What are 3 purposes of citation?</h3>
+      <p class="ko">인용의 세 가지 목적이 무엇인가?</p>
+      <p class="src">10회 · Academic Integrity PDF p.14~17</p>
+    </div>
+    <label class="done"><input type="checkbox" data-done="17"><span>외웠음</span></label>
+  </header>
+  <section class="related">
+    <div class="sectag">관련 수업 내용</div>
+    <h4>인용이 나오는 자리 (PDF p.13)</h4>
+<ul>
+<li>Ⅱ부 학문의 규칙 ② <b>Appreciating others' achievement</b>: 새 아이디어를 낸 사람은 인정받아야 하고, <b>내가 그 덕을 봤다면 인정은 의무(duty)</b></li>
+<li><span class="en">"Citation" expresses the appreciation.</span> 감사를 표현하는 가장 간단한 방법이 인용</li>
+<li>교수 예시: 기술철학 책을 받으면 참고문헌에서 자기 이름부터 찾는다 → 인용은 동료에게 주는 <b>칭찬</b> (목적 ①의 근거)</li>
+<li>인용은 <b>쪽 번호까지</b> 자세히: <span class="en">"detailed information which lead readers to the original source"</span> (목적 ②와 직결)</li>
+</ul>
+<blockquote>So in the world of academia, the greatest praise is to cite somebody else's article. <cite>10회</cite></blockquote>
+<h4>인용의 3가지 목적 (PDF p.14) ★</h4>
+<table><thead><tr><th></th><th>슬라이드 원문 (시험용 영어)</th><th>뜻</th><th>누구를 향하나</th></tr></thead><tbody>
+<tr><td>①</td><td><span class="en">Acknowledging and appreciating the achievement of academic colleagues.</span></td><td>동료의 성취 인정·감사</td><td>저자</td></tr>
+<tr><td>②</td><td><span class="en">Providing readers of my research the accessibility to the source.</span></td><td>독자가 원출처로 갈 수 있게. 그래서 참고문헌 목록이 있다</td><td>독자</td></tr>
+<tr class="hl"><td>③</td><td><span class="en">Allowing my research to be examined by others whether the citation is appropriate.</span></td><td>교수: "조금 더 복잡한 목적". <b>putting myself into examination</b>: 남이 참고문헌을 확인해 <b>내 해석이 맞는지</b> 검증</td><td>나</td></tr>
+</tbody></table>
+<blockquote>somebody else has to examine, and when they examine, they check my reference, and then see whether I interpreted that book correctly in my article. <cite>10회</cite></blockquote>
+<div class="flag">③의 초점: 슬라이드는 "인용이 적절한지(whether the citation is appropriate)", 교수는 "내 해석이 맞는지(whether I interpreted that book correctly)". 답안에는 둘 다 넣으면 안전하다.</div>
+<h4>인용하지 않으면: 표절 (PDF p.15~16)</h4>
+<ul>
+<li>슬라이드: <span class="en">No appreciation for other's achievement / Stealing other's achievement / Academic theft</span></li>
+<li>교수: <span class="en">"The plagiarism is serious crime in academia."</span> 학계의 목표가 새 아이디어인데 훔쳐서 내 것처럼 내면 공부 과정 전체가 망가진다</li>
+<li><b>문장이 달라도 핵심 아이디어(main idea)가 같으면</b> 인용해야 한다. <b>출처가 모호해도(unclear reference)</b> 부적절</li>
+</ul>
+
+  </section>
+  <aside class="think"><b>답을 쓰기 전에 생각해 보기</b><ul><li>세 목적을 &#x27;누구를 위한 것인가&#x27;(저자·독자·나)로 묶으면 외우기 쉬운가?</li><li>세 번째 목적을 예로 풀 수 있나?</li></ul></aside>
+  <details class="answer" data-ans="17">
+    <summary><span class="sum-open">답안 구조와 시험지 답안 보기</span><span class="sum-close">답안 접기</span></summary>
+    <div class="ans-body">
+      <div class="sectag">답안 구조</div>
+      <div class="strategy"><span class="k">전략</span>첫 문장에서 &#x27;인용에는 세 가지 목적이 있다&#x27;고 밝히고, 슬라이드 원문에 가까운 영어로 ①·②·③을 순서대로 쓴다. 방향(4점)은 세 목적을 정확히 대는 데서, 구성(5점)은 각 목적에 한 구절씩 이유나 결과(의무, 쪽 번호, 해석 검증)를 붙이는 데서 갈린다. 6점은 ③을 교수 말(&#x27;lets others check my work&#x27;)로 풀고 표절과 연결하는 마무리에서 나온다.</div>
+      <ol class="stepcards"><li class="step c0"><div class="step-h"><span class="dot">1</span><b>① 저자: 인정 · 감사</b></div><div class="step-b"><p><span class="k">무엇을</span><span>첫째 목적으로 동료 학자의 성취를 인정하고 감사하는 것을 쓰고, 남의 새 아이디어 덕을 봤다면 인정이 &#x27;의무&#x27;라는 점을 붙인다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>three purposes</span><span>respect and thanks</span><span>we must say so</span><span>biggest compliment in academia</span></span></p><p class="why"><span class="k">왜 여기</span><span>교수가 인용을 &#x27;감사의 방법&#x27;으로 처음 소개했으므로 맨 앞이며, 빠지면 표절이 왜 무례·절도인지 설명할 근거가 없다.</span></p></div></li><li class="step c1"><div class="step-h"><span class="dot">2</span><b>② 독자: 출처 접근</b></div><div class="step-b"><p><span class="k">무엇을</span><span>둘째 목적으로 독자가 원출처에 갈 수 있게 하는 것을 쓰고, 그래서 쪽 번호까지 자세히 적어야 한다는 결과를 붙인다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>helps readers find the source</span><span>detailed</span><span>page numbers</span></span></p><p class="why"><span class="k">왜 여기</span><span>&#x27;누구를 위한 목적인가&#x27;가 저자에서 독자로 넘어가는 자리이며, 빠지면 세 목적 중 하나가 비어 구성 점수가 깎인다.</span></p></div></li><li class="step c2"><div class="step-h"><span class="dot">3</span><b>③ 나: 검증</b></div><div class="step-b"><p><span class="k">무엇을</span><span>셋째 목적으로 내 연구를 남의 검증에 내놓는 것을 쓰고, 남이 참고문헌을 확인해 내 해석(인용)이 맞는지 볼 수 있다는 뜻까지 풀어 준다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Third</span><span>lets others check my work</span><span>understood the original correctly</span></span></p><p class="why"><span class="k">왜 여기</span><span>교수가 &#x27;조금 더 복잡한 목적&#x27;이라 한 것이라 풀어 쓰는 정도에서 이해가 드러나며, 이름만 쓰고 넘어가면 차별화가 안 된다.</span></p></div></li><li class="step c3"><div class="step-h"><span class="dot">4</span><b>안 하면: 표절</b></div><div class="step-b"><p><span class="k">무엇을</span><span>인용하지 않으면 표절, 곧 학문적 절도가 된다는 점으로 마무리하고, 문장이 달라도 핵심 아이디어가 같으면 인용해야 한다는 기준을 덧붙인다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>plagiarism</span><span>academic theft</span><span>the sentences are different</span><span>the main idea is the same</span></span></p><p class="why"><span class="k">왜 여기</span><span>세 목적의 반대편을 보여 왜 인용이 중요한지를 닫는 단계이며, 빠지면 답이 목록에서 끝나 wow가 약해진다.</span></p></div></li></ol>
+      <div class="sectag">시험지에 쓸 답안 <span class="wc">91단어 · 앞면 1/4</span></div>
+      <p class="exam"><span class="seg c0"><sup class="dot">1</sup>Citation has three purposes. First, it shows respect and thanks for other scholars&#x27; work. If we use someone&#x27;s idea, we must say so. Being cited is the biggest compliment in academia.</span> <span class="seg c1"><sup class="dot">2</sup>Second, it helps readers find the source. So a citation should be detailed, even with page numbers.</span> <span class="seg c2"><sup class="dot">3</sup>Third, it lets others check my work, to see if I understood the original correctly.</span> <span class="seg c3"><sup class="dot">4</sup>If we do not cite, it is plagiarism, which is academic theft. This is true even if the sentences are different but the main idea is the same.</span></p>
+      <div class="wow"><span class="k">6점을 노린다면</span>교수의 농담을 한 줄로 넣는다: 책을 받으면 참고문헌에서 자기 이름부터 찾는다. &quot;In the world of academia, the greatest praise is to cite somebody else&#x27;s article.&quot; 또는 세 목적을 &#x27;저자·독자·나&#x27;를 향한 것으로 묶어 정리한다.</div>
+      <div class="pitfalls"><span class="k">감점 포인트</span><ul><li>세 목적 대신 직접·간접 인용, URL·접속일 같은 &#x27;인용 방법&#x27;을 쓰는 것</li><li>③을 &#x27;독자가 확인할 수 있게&#x27;로 써서 ②와 겹치게 만드는 것. ③은 내 연구·해석을 검증받는 것</li><li>표절 기준(6단어)만 길게 쓰고 목적 설명이 짧아지는 것</li><li>③을 슬라이드 표현(인용의 적절성)과 교수 표현(해석의 정확성) 중 하나만 써서 뜻이 좁아지는 것. 둘 다 쓰면 안전</li></ul></div>
+      
+    </div>
+  </details>
+</article><h2 class="parthead" id="p7"><span>이원형 교수 특강</span><small>11회 영상</small></h2>
+<article class="q" id="q18">
+  <header class="qhead">
+    <div class="qnum">Q18</div>
+    <div class="qtitle">
+      <h3>What are responsibilities in engineering practice, according to prof. Won Hyung Lee?</h3>
+      <p class="ko">이원형 교수에 따르면 공학현장에서의 책임으로 어떤 것이 있는가?</p>
+      <p class="src">11회 영상 특강 00:56~00:58 · 자료 10 p.50</p>
+    </div>
+    <label class="done"><input type="checkbox" data-done="18"><span>외웠음</span></label>
+  </header>
+  <section class="related">
+    <div class="sectag">관련 수업 내용</div>
+    <h4>핵심 질문 (p.29)</h4>
+<blockquote>If a technology works well, is it necessarily good for humans? <cite>자료 10 p.29 · 11회</cite></blockquote>
+<ul>
+<li>교수 답: 작동하지 않는 기술은 좋은 기술이 아니다. 하지만 "잘 작동하면 곧 좋은 기술인가"는 <b>한번 질문해 볼 필요</b>가 있다</li>
+<li>강연 제목 <span class="en">Designing AI Robots for People</span>. 교수는 <b>사람을 대상으로 하는 연구</b>(HRI)를 해서 이런 질문을 만난다</li>
+</ul>
+<h4>공학 실무의 5가지 책임 (p.50) ★</h4>
+<table><thead><tr><th>책임 · 슬라이드 원문 (시험용 영어)</th><th>관련 사례 (정리)</th></tr></thead><tbody>
+<tr><td><b>Goals</b>: <span class="en">Whose difficulties are we addressing?</span></td><td>ADHD 아동: 기술 경험 기회에서 소외됨, 훈련 대상으로만 보지 않기</td></tr>
+<tr><td><b>Design</b>: <span class="en">What behavior do we encourage, and what choices remain?</span></td><td>놀이 추천 로봇의 <b>게임화</b>: 참여를 돕나, 멈추기 어렵게 하나</td></tr>
+<tr class="hl"><td><b>Experiments</b>: <span class="en">What do we collect, and when do we stop?</span></td><td><b>ADHD 아동 VR 훈련</b>: IRB 승인 프로토콜, 아이가 조금이라도 불편하면(어지러우면) <b>즉시 중단</b></td></tr>
+<tr><td><b>Evaluation</b>: <span class="en">What evidence shows that we help?</span></td><td>즐거움·훈련 점수·일상의 도움은 <b>같은 성과가 아니다</b></td></tr>
+<tr><td><b>Operation</b>: <span class="en">How do we handle errors, changes, and termination?</span></td><td>로봇이 부서지거나 서비스가 끝날 때의 상실감 (When a Robot Is Gone)</td></tr>
+</tbody></table>
+<ul><li>사례 슬라이드 원문: <span class="en">Apply strict experimental protocols; stop immediately if dizziness occurs.</span> (p.46)</li></ul>
+<div class="flag">교수는 5가지 책임을 이름과 질문만 읽었고 <b>사례와 1:1로 짝짓지 않았다</b>. 위 '관련 사례'는 정리한 것이다. 답안에는 <b>p.50 이름(Goals·Design·Experiments·Evaluation·Operation)</b>을 개발 순서대로 쓴다.</div>
+<h4>정리 문장 (p.50)</h4>
+<blockquote>Engineering ethics shapes what we build, how we test it, what we call success, and how far our responsibility extends. <cite>자료 10 p.50</cite></blockquote>
+<ul>
+<li>교수: 공학적인 질문인 줄 알았지만 "<b>다 윤리적인 질문과 맞닿아 있더라</b>". 특히 사람·생명체 대상 연구라면 피할 수 없다</li>
+<li>19번과 구분: 19번은 '누가 책임지나(주체)', 18번은 '공학자가 단계마다 무엇을 책임지나(내용)'</li>
+</ul>
+
+  </section>
+  <aside class="think"><b>답을 쓰기 전에 생각해 보기</b><ul><li>5단계 이름을 순서대로 외울 수 있나? (목표 → 설계 → 실험 → 평가 → 운영)</li><li>각 단계 질문을 한 줄씩 쓰고 사례는 하나만 넣을까?</li></ul></aside>
+  <details class="answer" data-ans="18">
+    <summary><span class="sum-open">답안 구조와 시험지 답안 보기</span><span class="sum-close">답안 접기</span></summary>
+    <div class="ans-body">
+      <div class="sectag">답안 구조</div>
+      <div class="strategy"><span class="k">전략</span>핵심 질문 한 문장 → 다섯 책임을 슬라이드 이름(Goals·Design·Experiments·Evaluation·Operation)과 질문 그대로 순서대로 → 사례 하나 → 결론 문장 순서로 쓴다. 방향(4점)은 &#x27;다섯 가지 책임&#x27;과 핵심 질문을 맞게 대는 데서, 구성(5점)은 다섯 개를 빠짐없이 순서대로 쓰는 데서 갈린다. 6점은 ADHD VR 실험의 즉시 중단 같은 구체 사례와 p.50 결론 문장에서 나온다.</div>
+      <ol class="stepcards"><li class="step c0"><div class="step-h"><span class="dot">1</span><b>핵심 질문</b></div><div class="step-b"><p><span class="k">무엇을</span><span>이원형 교수의 핵심 질문(기술이 잘 작동하면 사람에게도 좋은가)을 영어로 인용하고, 그 답으로 다섯 가지 책임을 제시한다고 밝힌다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Professor Lee</span><span>a technology that works well</span><span>always good for people</span><span>five responsibilities</span></span></p><p class="why"><span class="k">왜 여기</span><span>다섯 책임이 왜 &#x27;윤리&#x27;의 문제인지 알려 주는 출발점이라 맨 앞이며, 빠지면 단순한 개발 절차 목록처럼 읽힌다.</span></p></div></li><li class="step c1"><div class="step-h"><span class="dot">2</span><b>목표 · 설계</b></div><div class="step-b"><p><span class="k">무엇을</span><span>Goals와 Design을 슬라이드 질문 그대로 쓴다. 누구의 어려움인지, 어떤 행동을 유도하고 사용자에게 어떤 선택권을 남기는지가 핵심이다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>In goals</span><span>whose problem we are solving</span><span>what behavior it encourages</span><span>what choices users still have</span></span></p><p class="why"><span class="k">왜 여기</span><span>다섯 단계가 개발 순서(목표→설계→실험→평가→운영)대로 가므로 앞의 두 개를 먼저 묶으며, 순서가 바뀌면 구성 점수가 약해진다.</span></p></div></li><li class="step c2"><div class="step-h"><span class="dot">3</span><b>실험 + 사례</b></div><div class="step-b"><p><span class="k">무엇을</span><span>Experiments(무엇을 수집하고 언제 멈추는가)를 쓰고, ADHD 아동 VR 실험에서 아이가 조금이라도 불편하면 즉시 중단한 사례로 구체화한다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>In experiments</span><span>what data we collect and when to stop</span><span>VR study</span><span>a child felt uncomfortable</span></span></p><p class="why"><span class="k">왜 여기</span><span>다섯 책임 중 강의에 가장 생생한 사례가 붙은 곳이라 여기에 예시를 넣고, 사례가 빠지면 목록만 외운 답이 된다.</span></p></div></li><li class="step c3"><div class="step-h"><span class="dot">4</span><b>평가 · 운영</b></div><div class="step-b"><p><span class="k">무엇을</span><span>Evaluation(도움이 된다는 증거)과 Operation(오류·변경·종료 대응)을 쓴다. 분량이 되면 &#x27;즐거움·훈련 점수·일상 도움은 같은 성과가 아니다&#x27;, &#x27;로봇이 사라질 때&#x27;를 한 구절씩 붙인다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>In evaluation</span><span>what proves it really helps</span><span>In operation</span><span>errors, changes and the end of a service</span></span></p><p class="why"><span class="k">왜 여기</span><span>개발 뒤 단계의 책임까지 이어져야 &#x27;책임이 어디까지 미치는가&#x27;가 보이며, 빠지면 다섯 개 중 둘이 비어 감점된다.</span></p></div></li><li class="step c4"><div class="step-h"><span class="dot">5</span><b>정리 문장</b></div><div class="step-b"><p><span class="k">무엇을</span><span>p.50의 결론 문장으로 공학윤리가 무엇을 만들고 어떻게 시험하며 무엇을 성공이라 부르고 어디까지 책임지는지를 정한다고 정리한다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Ethics shapes</span><span>what we build</span><span>build and test</span></span></p><p class="why"><span class="k">왜 여기</span><span>&#x27;공학적 질문이 모두 윤리적 질문과 맞닿아 있다&#x27;는 강의 결론을 보여 주는 단계라 끝에 두며, 빠지면 목록으로만 끝난다.</span></p></div></li></ol>
+      <div class="sectag">시험지에 쓸 답안 <span class="wc">96단어 · 앞면 1/4</span></div>
+      <p class="exam"><span class="seg c0"><sup class="dot">1</sup>Professor Lee asks if a technology that works well is always good for people. He gives five responsibilities.</span> <span class="seg c1"><sup class="dot">2</sup>In goals, we ask whose problem we are solving. In design, we ask what behavior it encourages and what choices users still have.</span> <span class="seg c2"><sup class="dot">3</sup>In experiments, we ask what data we collect and when to stop. In his VR study, the test stopped when a child felt uncomfortable.</span> <span class="seg c3"><sup class="dot">4</sup>In evaluation, we ask what proves it really helps. In operation, we ask how to handle errors, changes and the end of a service.</span> <span class="seg c4"><sup class="dot">5</sup>Ethics shapes what we build and test.</span></p>
+      <div class="wow"><span class="k">6점을 노린다면</span>교수의 결론을 덧붙인다: 공학적 질문인 줄 알았던 것이 모두 윤리적 질문과 맞닿아 있었다. &quot;What seemed to be engineering questions all turned out to be ethical questions, especially in research with human participants.&quot; (교수 말은 한국어였으므로 영어는 답안용 의역)</div>
+      <div class="pitfalls"><span class="k">감점 포인트</span><ul><li>다섯 책임의 이름을 p.45의 &#x27;연구를 따라가는 5가지 질문&#x27;과 섞어 쓰는 것. 답은 p.50의 이름</li><li>Evaluation과 Operation을 하나로 뭉치거나 하나를 빠뜨리는 것</li><li>사례를 길게 쓰느라 다섯 개를 다 못 쓰는 것. 사례는 하나만</li><li>Experiments를 &#x27;실험을 많이 한다&#x27;처럼 써서 &#x27;무엇을 수집하고 언제 멈추는가&#x27;라는 윤리적 핵심을 놓치는 것</li></ul></div>
+      
+    </div>
+  </details>
+</article>
+<article class="q" id="q19">
+  <header class="qhead">
+    <div class="qnum">Q19</div>
+    <div class="qtitle">
+      <h3>According to prof. Won Hyung Lee, the subject of responsibility concerning AI technology is not one but many. Explain.</h3>
+      <p class="ko">이원형 교수에 따르면 인공지능 기술 관련 책임의 주체가 하나가 아니라 여럿이다. 설명하라.</p>
+      <p class="src">11회 영상 특강 00:20~00:36 · 자료 10 p.42</p>
+    </div>
+    <label class="done"><input type="checkbox" data-done="19"><span>외웠음</span></label>
+  </header>
+  <section class="related">
+    <div class="sectag">관련 수업 내용</div>
+    <h4>배경: 도구에서 관계로 (p.33)</h4>
+<ul>
+<li><span class="en">From Tools to Relational Agents</span>: 사용자 경험이 <span class="en">Tools → Feels like a conversation partner → Feels like an agent that acts</span>로 바뀌어, 이제 AI와 <b>관계를 맺는</b> 단계 (결론 문장에 쓴다)</li>
+</ul>
+<h4>첫 구분: AI가 느끼는가, 사람이 느끼는가 (p.40~41)</h4>
+<ul>
+<li>논점 ①: AI 자체가 감정·윤리를 가질 수 있는가 (Claude's Constitution의 <b>기능적 감정(functional emotions)</b> 소개)</li>
+<li>논점 ②: 사람이 AI와 상호작용하며 어떻게 상상하고 느끼는가</li>
+<li>교수: 두 질문을 <b>구분</b>해야 하고, "<b>그 느낌의 주체는 사람이다</b>" → 그래서 책임도 AI를 둘러싼 사람들에게 있다</li>
+</ul>
+<h4>책임 주체는 여럿 (p.42 도식) ★</h4>
+<table><thead><tr><th>주체 (영어)</th><th>교수가 말한 관점</th></tr></thead><tbody>
+<tr><td><b>Data provider</b></td><td>AI는 데이터를 보고 학습 → 데이터를 제공·가공하는 사람이 사실은 <b>제일 큰 문제</b></td></tr>
+<tr><td><b>AI developer</b></td><td>개발한 사람이 <b>윤리적 책임의 핵심</b></td></tr>
+<tr class="hl"><td><b>Producer of AI outputs</b></td><td>AI로 <b>가짜 뉴스</b>를 만드는 사람이 문제, AI는 잘못 없다. <b>칼 비유</b>: 칼을 쓰는 사람의 문제지 칼 자체나 칼 만든 사람의 문제가 아니다</td></tr>
+<tr><td><b>Consumer of AI outputs</b></td><td>가짜 뉴스를 걸러내지 않고 <b>단톡방에 공유</b>하는 사람도 소비자로서 윤리적 책임</td></tr>
+</tbody></table>
+<blockquote>그래서 이런 다양한 관점은 사실 우리가 다 가지고 있어야 돼서 <cite>11회 (원어 한국어)</cite></blockquote>
+<p class="chips"><span>A Multifaceted Understanding of AI and Robot Ethics</span><span>not one but many</span><span>the one who feels is human</span></p>
+<div class="flag">도식에는 'AI interaction user' 칸도 있지만 교수가 책임 관점을 붙인 것은 위 <b>4개</b>다. 또 <b>칼 비유는 '생산자 책임' 관점을 소개한 것</b>이지 교수의 결론이 아니다. 결론은 "이런 다양한 관점을 모두 함께 가져야 한다"이다.</div>
+<ul><li>18번과 연결: 5가지 책임(Goals~Operation)은 이 중 <b>개발자</b>가 지는 책임을 단계별로 푼 것</li></ul>
+
+  </section>
+  <aside class="think"><b>답을 쓰기 전에 생각해 보기</b><ul><li>네 주체를 &#x27;만드는 쪽(데이터·개발) → 쓰는 쪽(생산·소비)&#x27; 흐름으로 쓰면?</li><li>칼 비유를 어느 주체에 붙여야 정확한가?</li><li>왜 &#x27;하나만 탓하면 안 되는지&#x27;를 마지막 문장으로?</li></ul></aside>
+  <details class="answer" data-ans="19">
+    <summary><span class="sum-open">답안 구조와 시험지 답안 보기</span><span class="sum-close">답안 접기</span></summary>
+    <div class="ans-body">
+      <div class="sectag">답안 구조</div>
+      <div class="strategy"><span class="k">전략</span>첫 문장에서 &#x27;책임은 한 명이 아니라 여러 사람&#x27;이라는 답을 먼저 말하고, p.42 도식 순서(데이터·개발자 → 생산자 → 소비자)로 주체를 하나씩 쓴 뒤 &#x27;모든 관점을 함께 가져야 한다&#x27;로 닫는다. 방향(4점)은 여러 주체와 그 이유를 대는 데서, 구성(5점)은 만드는 쪽 → 쓰는 쪽 흐름과 칼 비유의 정확한 위치에서 갈린다. 6점은 칼 비유가 한 관점일 뿐이라는 점을 짚고, 결론에서 한 주체만 탓하지 않는다고 분명히 말하는 데서 나온다.</div>
+      <ol class="stepcards"><li class="step c0"><div class="step-h"><span class="dot">1</span><b>책임은 여럿</b></div><div class="step-b"><p><span class="k">무엇을</span><span>먼저 AI의 책임 주체가 하나가 아니라 여러 사람이라고 답을 말하고, AI에는 데이터를 만드는 사람, 만드는 사람, 그걸로 무언가를 만드는 사람, 결과를 쓰는 사람이 모두 관여한다고 한 줄로 예고한다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>many people, not one, are responsible for AI</span><span>make the data</span><span>build the AI</span><span>use the results</span></span></p><p class="why"><span class="k">왜 여기</span><span>질문(&#x27;책임의 주체가 하나가 아니라 여럿&#x27;)에 대한 직접적인 답이고, 뒤에 나올 네 주체를 미리 알려 주므로 맨 앞에 와야 한다.</span></p></div></li><li class="step c1"><div class="step-h"><span class="dot">2</span><b>데이터 · 개발자</b></div><div class="step-b"><p><span class="k">무엇을</span><span>p.42 도식의 데이터 제공자와 AI 개발자를 쓰고, 각자 왜 책임이 있는지(데이터로 학습한다, 개발자가 핵심이다)를 한 구절씩 붙인다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Data providers are responsible</span><span>bad data affects everything</span><span>Developers are also central</span></span></p><p class="why"><span class="k">왜 여기</span><span>도식에서 AI가 만들어지는 쪽(입력·개발)을 먼저 쓰고 쓰는 쪽으로 넘어가는 흐름이며, 빠지면 &#x27;만드는 쪽&#x27; 책임이 비어 방향이 약해진다.</span></p></div></li><li class="step c2"><div class="step-h"><span class="dot">3</span><b>생산자 (칼 비유)</b></div><div class="step-b"><p><span class="k">무엇을</span><span>AI로 가짜 뉴스 같은 산출물을 만드는 생산자의 책임을 쓰고, 칼 비유로 그 관점을 보인다. 이것이 한 관점의 논리라는 점이 드러나게 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>fake news</span><span>the person who uses the knife</span><span>not the knife</span></span></p><p class="why"><span class="k">왜 여기</span><span>강의에서 가장 인상적인 비유라 채점자가 기억하는 표지이며, 빠지면 수업을 들었다는 증거가 약해진다.</span></p></div></li><li class="step c3"><div class="step-h"><span class="dot">4</span><b>소비자</b></div><div class="step-b"><p><span class="k">무엇을</span><span>AI 산출물을 걸러 보지 않고 공유하는 소비자의 윤리적 책임을 쓴다(단톡방에 가짜 뉴스를 퍼뜨리는 예).</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Consumers also share responsibility</span><span>fake news</span><span>without checking it</span></span></p><p class="why"><span class="k">왜 여기</span><span>책임이 쓰는 사람의 끝단까지 미친다는 점을 보여 &#x27;여럿&#x27;을 완성하며, 빠지면 네 관점 중 하나가 빈다.</span></p></div></li><li class="step c4"><div class="step-h"><span class="dot">5</span><b>결론</b></div><div class="step-b"><p><span class="k">무엇을</span><span>네 주체가 서로 다른 관점이므로 한 주체만 탓하지 말고 이 관점들을 모두 함께 봐야 한다는 교수의 결론으로 닫는다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>not blame only one group</span><span>consider all these views</span></span></p><p class="why"><span class="k">왜 여기</span><span>질문의 &#x27;not one but many&#x27;에 직접 답하는 마무리 문장이라 끝에 두며, 빠지면 나열로 끝난다.</span></p></div></li></ol>
+      <div class="sectag">시험지에 쓸 답안 <span class="wc">91단어 · 앞면 1/4</span></div>
+      <p class="exam"><span class="seg c0"><sup class="dot">1</sup>Professor Lee says many people, not one, are responsible for AI. People make the data, build the AI, create with it and use the results.</span> <span class="seg c1"><sup class="dot">2</sup>Data providers are responsible, because bad data affects everything. Developers are also central.</span> <span class="seg c2"><sup class="dot">3</sup>People who use AI to make fake news are responsible too. As one view says, the problem is the person who uses the knife, not the knife.</span> <span class="seg c3"><sup class="dot">4</sup>Consumers also share responsibility when they share fake news without checking it.</span> <span class="seg c4"><sup class="dot">5</sup>So we should not blame only one group. We must consider all these views.</span></p>
+      <div class="wow"><span class="k">6점을 노린다면</span>도식의 다섯째 칸 &#x27;AI interaction user&#x27;까지 언급하거나, 13회 손화철 교수의 &#x27;multiple layers&#x27;, &#x27;it is not easy to blame somebody&#x27;와 연결해 한 주체만 탓할 수 없는 이유를 보강한다: &quot;As the title of Professor Lee&#x27;s chapter says, we need to understand AI and robot ethics from many sides.&quot;</div>
+      <div class="pitfalls"><span class="k">감점 포인트</span><ul><li>칼 비유를 개발자 책임의 근거로 쓰는 것. 칼 비유는 &#x27;생산자(사용자) 책임&#x27; 관점의 논리</li><li>칼 비유를 교수 자신의 최종 입장처럼 쓰는 것. 교수 결론은 &#x27;다양한 관점을 모두 가져야 한다&#x27;</li><li>AI가 감정을 가졌는지 논쟁에 분량을 많이 써서 주체 설명이 짧아지는 것</li><li>소비자 책임을 빠뜨리고 만드는 쪽(개발자·데이터)만 쓰는 것</li></ul></div>
+      
+    </div>
+  </details>
+</article><h2 class="parthead" id="p8"><span>엔지니어와 경영자</span><small>12회</small></h2>
+<article class="q" id="q20">
+  <header class="qhead">
+    <div class="qnum">Q20</div>
+    <div class="qtitle">
+      <h3>Explain concepts of proper engineering decision and proper management decision.</h3>
+      <p class="ko">적정 공학적 결정과 적정 경영적 결정을 설명하라.</p>
+      <p class="src">12회 00:16~00:52 ★★ · 13회 · 자료 11 p.9~16</p>
+    </div>
+    <label class="done"><input type="checkbox" data-done="20"><span>외웠음</span></label>
+  </header>
+  <section class="related">
+    <div class="sectag">관련 수업 내용</div>
+    <h4>1. 두 개념 (자료 11 p.12~13)</h4>
+<table><thead><tr><th></th><th>Proper engineering decision</th><th>Proper management decision</th></tr></thead><tbody>
+<tr><td>누가</td><td><span class="en">"made by engineers or at least governed by professional engineering standards"</span></td><td><span class="en">"made by managers or at least governed by management considerations"</span></td></tr>
+<tr><td>이유 1</td><td><span class="en">"technical matters that require engineering expertise"</span></td><td><span class="en">"the well-being of the organization, such as cost, scheduling, and marketing, and employee morale or welfare"</span></td></tr>
+<tr><td>이유 2</td><td><span class="en">"ethical standards embodied in engineering codes, especially… the health and safety of the public"</span></td><td><span class="en">"does not force engineers… to make unacceptable compromises with their own technical or ethical standards"</span></td></tr>
+<tr class="hl"><td>핵심</td><td>기술 전문성 <b>또는</b> 공공 안전 윤리</td><td>조직의 이익 <b>그리고</b> 타협 강요 없음</td></tr>
+</tbody></table>
+<div class="flag">경영적 결정은 두 조건을 <b>모두</b> 만족해야 한다. 슬라이드 p.14의 "unless there is no serious problem" 문장은 오타로 보이니 인용하지 않는다.</div>
+<h4>2. 둘은 자주 부딪힌다 (12회)</h4>
+<ul>
+<li>경영적 결정은 엔지니어 판단을 포함해야 하지만 <span class="en">"they cannot just stick to engineers' opinion"</span>. 엔지니어는 안전을, 경영자는 모든 측면을 본다</li>
+<li><span class="en">"it's not always clear which should take the final decision… There is no fixed rule to this."</span> <cite>12회</cite></li>
+</ul>
+<h4>3. 챌린저호 (1986)</h4>
+<ul>
+<li><b>O-ring</b>이 추위에 굳어 틈이 생겨 폭발. 엔지니어: 그 온도에서는 실험한 적 없다(<span class="en">"They simply did not have the data."</span>) → 연기 권고</li>
+<li>연기 압력: 이미 여러 번 연기, 대통령 연설, 하청 회사의 <b>다음 계약</b></li>
+<li><span class="en"><b>"Take off your engineering hat and put on your management hat."</b></span> → 경영 쪽이 이김. <span class="en">"many cases, management win… Then what happened? Boom."</span> <cite>12회</cite></li>
+</ul>
+<h4>4. 교수의 정리: 선악이 아니다 ★</h4>
+<ul>
+<li><span class="en">"This is not about good and evil… Just they had different idea about safety."</span></li>
+<li><span class="en">"we don't know the future, and that's the problem."</span> 결과를 알아서 틀렸다고 본다</li>
+<li>그래도 엔지니어는 안전하지 않을 때 안전하지 않다고 말했기에 <span class="en">"good engineer… They cared about safety."</span> <cite>12회</cite></li>
+</ul>
+  </section>
+  <aside class="think"><b>답을 쓰기 전에 생각해 보기</b><ul><li>두 정의를 &#x27;누가 / 왜&#x27; 틀로 나란히 쓸 수 있나?</li><li>챌린저호에서 이 결정은 어느 쪽이어야 했나? 그 이유는?</li><li>&#x27;선악이 아니다&#x27;라는 교수의 균형을 넣을 공간이 있나?</li></ul></aside>
+  <details class="answer" data-ans="20">
+    <summary><span class="sum-open">답안 구조와 시험지 답안 보기</span><span class="sum-close">답안 접기</span></summary>
+    <div class="ans-body">
+      <div class="sectag">답안 구조</div>
+      <div class="strategy"><span class="k">전략</span>두 정의를 &#x27;누가 / 왜&#x27; 틀로 나란히 쓰고 → 갈등·규칙 없음 → 챌린저호 → 균형 순으로 맺는다. 두 정의를 정확히 쓰면 방향(4점), 챌린저호 &#x27;engineering hat&#x27; 장면으로 갈등을 보여 주면 구성(5점)이다. &#x27;선악이 아니라 다른 안전 판단&#x27;과 엔지니어의 두 정체성(전문가 + 피고용인)을 짚으면 6점을 노릴 수 있다.</div>
+      <ol class="stepcards"><li class="step c0"><div class="step-h"><span class="dot">1</span><b>공학적 결정</b></div><div class="step-b"><p><span class="k">무엇을</span><span>누가(엔지니어 또는 공학 기준의 통제)와 왜(기술 전문성 또는 공공의 건강·안전이라는 윤리 기준)를 함께 쓴다. 슬라이드 정의의 두 이유를 모두 넣는지가 채점 포인트다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>made by engineers</span><span>engineering standards</span><span>technical knowledge</span><span>public safety and health</span></span></p><p class="why"><span class="k">왜 여기</span><span>문항이 묻는 첫 개념의 정의라서 방향 점수(4점)의 절반이 여기 있고, &#x27;왜&#x27;가 빠지면 단순히 &#x27;엔지니어가 결정한다&#x27;로 약해진다.</span></p></div></li><li class="step c1"><div class="step-h"><span class="dot">2</span><b>경영적 결정</b></div><div class="step-b"><p><span class="k">무엇을</span><span>조직의 복지(비용·일정·마케팅·직원 사기)와 &#x27;엔지니어에게 용납할 수 없는 타협을 강요하지 않을 것&#x27;이라는 두 조건을 모두 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>made by managers</span><span>cost, schedule and marketing</span><span>does not force engineers to give up their standards</span></span></p><p class="why"><span class="k">왜 여기</span><span>두 번째 조건(타협 강요 금지)이 두 개념을 잇는 연결 고리라서, 빠지면 경영 결정이 무엇이든 정당화되는 것처럼 읽힌다.</span></p></div></li><li class="step c2"><div class="step-h"><span class="dot">3</span><b>갈등 · 규칙 없음</b></div><div class="step-b"><p><span class="k">무엇을</span><span>두 결정이 늘 일치하지 않고 누가 최종 결정해야 하는지 정해진 규칙이 없다는 교수의 핵심 메시지를 쓴다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>They</span><span>often conflict</span><span>no fixed rule</span></span></p><p class="why"><span class="k">왜 여기</span><span>정의 나열에서 &#x27;왜 이 구분이 문제인가&#x27;로 넘어가는 다리라서, 빠지면 사례가 정의와 따로 논다.</span></p></div></li><li class="step c3"><div class="step-h"><span class="dot">4</span><b>챌린저호</b></div><div class="step-b"><p><span class="k">무엇을</span><span>O-ring과 추운 날씨에 대한 엔지니어의 경고, 연기 압력, &#x27;engineering hat&#x27; 문장으로 두 결정이 부딪힌 장면을 보여 준다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Challenger</span><span>O-rings could fail in cold weather</span><span>Take off your engineering hat and put on your management hat</span></span></p><p class="why"><span class="k">왜 여기</span><span>교수가 &#x27;모든 공학윤리 교과서에 나온다&#x27;고 한 대표 사례라서, 빠지면 구성 점수(5점)를 받기 어렵다.</span></p></div></li><li class="step c4"><div class="step-h"><span class="dot">5</span><b>균형</b></div><div class="step-b"><p><span class="k">무엇을</span><span>경영자를 악으로 몰지 않고 안전에 대한 다른 생각, 미래를 모르는 상황의 판단이었다는 교수의 균형 잡힌 결론으로 맺는다.</span></p><p class="kw"><span class="k">필수 키워드</span><span class="kws"><span>Still</span><span>the professor said</span><span>not about good and evil</span></span></p><p class="why"><span class="k">왜 여기</span><span>교수가 12·13회 내내 강조한 관점이라 wow(6점)를 가르는 단계이고, 빠지면 결과론적 비난만 남는다.</span></p></div></li></ol>
+      <div class="sectag">시험지에 쓸 답안 <span class="wc">100단어 · 앞면 1/4</span></div>
+      <p class="exam"><span class="seg c0"><sup class="dot">1</sup>A proper engineering decision should be made by engineers, or follow engineering standards. It needs technical knowledge or concerns public safety and health.</span> <span class="seg c1"><sup class="dot">2</sup>A proper management decision should be made by managers. It is about cost, schedule and marketing, and it does not force engineers to give up their standards.</span> <span class="seg c2"><sup class="dot">3</sup>They often conflict, and there is no fixed rule.</span> <span class="seg c3"><sup class="dot">4</sup>In the Challenger case, engineers warned that the O-rings could fail in cold weather. But a manager told them, &quot;Take off your engineering hat and put on your management hat.&quot;</span> <span class="seg c4"><sup class="dot">5</sup>Still, the professor said it was not about good and evil.</span></p>
+      <div class="wow"><span class="k">6점을 노린다면</span>경영적 결정의 두 번째 조건으로 챌린저호를 판정하는 한 줄을 덧붙인다. 영어: &quot;The launch decision forced engineers to give up their safety standards. So it should have been a proper engineering decision.&quot; 교수의 &#x27;선악이 아니다&#x27;와 함께 쓰면 균형이 산다.</div>
+      <div class="pitfalls"><span class="k">감점 포인트</span><ul><li>경영적 결정의 두 번째 조건(엔지니어에게 용납할 수 없는 타협을 강요하지 않음)을 빼는 것</li><li>챌린저호 경영자를 &#x27;악당&#x27;으로만 쓰는 것. 교수는 &#x27;not about good and evil&#x27;을 분명히 강조했다</li><li>발사지(휴스턴), &#x27;20년 중단&#x27;, 날짜 같은 세부를 쓰는 것. 교수 말과 사실이 달라 감점 위험이 있으니 빼는 편이 낫다</li><li>챌린저호 이야기를 길게 써서 1/4쪽 안에 두 정의가 짧아지는 것</li></ul></div>
+      <div class="note"><b>주의 · 보충</b> 챌린저호 발사 장소(플로리다 케네디 우주센터), 실제 발사일(1/28, 슬라이드의 1/27은 회의가 있던 전날 밤), 비행 재개(1988년)는 수업 밖 사실 확인입니다. 교수는 &#x27;20년 가까이 멈췄다&#x27;고 말했는데 실제와 다릅니다. 시험에는 쓰지 않는 게 안전합니다.</div>
+    </div>
+  </details>
+</article>
+
+<h2 class="parthead" id="comp"><span>종합(comprehensive) 문제 대비</span><small>미리 안 알려준 1문제</small></h2>
+<section class="comp">
+  <p>교수는 13회에 <i class="en">"if you prepare all the questions, then you can answer the other one. It just means that it's not known to you before."</i>라고 했다. 20문항을 관통하는 줄기를 엮어 쓸 수 있으면 된다.</p>
+  <h3>회차를 넘어 반복된 줄기</h3>
+  <table><thead><tr><th>줄기</th><th>엮을 문항</th><th>한 줄 논지</th></tr></thead><tbody>
+  <tr><td><b>전문성 → 더 큰 책임</b></td><td>Q8·Q10·Q11·Q20</td><td>배타적 지식 → 일반인은 판단 못 함 → 정직·진실 탐구는 직업적 의무 → 안전하지 않으면 안전하지 않다고 말한다</td></tr>
+  <tr><td><b>이론은 하나의 답을 주지 않는다</b></td><td>Q4~Q7·Q12</td><td>지도처럼 같은 땅을 다르게 그린다. 같은 이론으로도 결론이 갈린다 → 결정은 개인이, 문제는 정당화</td></tr>
+  <tr><td><b>안전은 "충분히", 판단은 입장마다</b></td><td>Q13·Q14·Q15·Q20</td><td>완벽한 안전은 없다 → 선은 나라·입장마다 다르다 → 단기(Pinto, economy)가 아니라 장기(ecology)</td></tr>
+  <tr><td><b>사고 뒤엔 비난하기 쉽다</b></td><td>Q13·Q20</td><td>9/11·챌린저호: "We don't know the future." 선악이 아니라 안전에 대한 다른 생각</td></tr>
+  <tr><td><b>기술·학문은 사회적이다</b></td><td>Q8·Q16·Q18·Q19</td><td>공부도 사회적 활동, 전문가도 시민, AI 책임은 여럿 → "잘 작동하면 좋은 기술인가?"</td></tr>
+  <tr class="hl"><td><b>엔지니어는 피고용인이다</b> (13회)</td><td>Q9·Q10·Q20</td><td>전문가 + 직원의 두 정체성 → 충성과 양심의 충돌 → 불복종 3유형 → 강한 공학자 협회</td></tr>
+  </tbody></table>
+
+  <h3>13회(10/16 보강): 리스트에는 없지만 종합 문제 후보</h3>
+  <p class="small">시험 직전 수업인데 20문항에 하나도 들어가지 않았다. 나올지는 모른다.</p>
+  <table><thead><tr><th>개념</th><th>요점</th></tr></thead><tbody>
+  <tr><td><b>엔지니어 = 피고용인</b></td><td>전통적 전문직(의사·변호사)은 자영업·면허 독점. <b>엔지니어의 90%는 피고용인</b> → 별도의 직업윤리가 필요. 결정하는 사람이 아니라 결정에 <b>참여하고 협상</b>하는 사람</td></tr>
+  <tr><td><b>두 정체성</b></td><td><b>전문가 + 직원.</b> 이 충돌이 어려움의 원인이고 챌린저호에서 벌어진 일. NSPE: <i class="en">"Engineers shall act for each employer or client as faithful agents or trustees."</i></td></tr>
+  <tr><td><b>불복종 3유형</b></td><td>① <b>Contrary action</b>: 고용주 이익에 반하는 활동(낮엔 화학회사, 밤엔 반대 시위 → 오래 못 감)<br>② <b>Nonparticipation</b>: 윤리 기준에 어긋나는 프로젝트 거부(배정받고 거부하면 신뢰를 잃음, 작은 회사는 선택권 없음)<br>③ <b>Protest = 내부고발</b>: 가장 급진적(황우석 사건 제보자는 10년간 직장을 못 구함)</td></tr>
+  <tr><td><b>내부고발에 대한 교수 입장</b></td><td><b>권하지 않는다</b>("내부 고발자가 되세요는 거의 죽으세요와 비슷"). 그러나 정말 큰일이면 용기를 내야 한다. 평생 한 번쯤, 아주 신중하게</td></tr>
+  <tr><td><b>강한 공학자 협회</b></td><td>"모든 문제를 법으로 풀 수 없다"의 답. 노조가 아닌 <b>전문가 협회</b>. 엔지니어가 혼자 경력을 걸지 않고 협회에 도움을 청한다(NSPE 윤리 핫라인). 4대강처럼 전문가 말이 정치 언어가 되는 일을 막는다. 조건: 직업적 헌신 · 명확한 구조와 대표 체계 · 윤리적 진실성과 사회적 이해 · 배타적 회원 자격</td></tr>
+  <tr><td><b>예상할 수 있는 건 막아야 한다</b></td><td><i class="en">"If there are problems that are very probable, and you can expect that, and you can prevent it, then you should prevent it."</i> 상상 못 할 결과가 아니라 <b>예상되는 일을 모른 척하는 게</b> 문제</td></tr>
+  <tr><td><b>예방의 딜레마 · 이익 vs 안전</b></td><td>안전에 투자해 아무 일도 안 일어나면 "왜 돈 썼냐"는 말을 듣는다(사이버보안). 경고문만 붙이고 책임을 소비자에게 넘기는 회사. 엔지니어는 한계 안에서 가능한 한 안전하게</td></tr>
+  <tr><td><b>챌린저 경영진은 왜 처벌 안 받았나</b></td><td>고의·부패가 아니라 <b>나쁜 판단(bad judgment)</b> → 해고는 될 수 있어도 법적 처벌은 아니다</td></tr>
+  <tr><td><b>엔지니어는 사회의 리더</b></td><td>리더 = 소리치는 사람이 아니라 <b>다른 사람의 삶을 바꾸는 사람</b>. 지난 100년 교육을 바꾼 건 교사가 아니라 엔지니어</td></tr>
+  </tbody></table>
+
+  <h3>예상 질문 (추정)</h3>
+  <ul>
+    <li>"엔지니어에게 가장 중요한 덕목은?" → 전문성 → 책임 + 사고 뒤 비난, 챌린저호를 사례로</li>
+    <li>"공학윤리가 왜 엔지니어와 비엔지니어 모두에게 필요한가?" → Q8 + Q11(4대강) + Q19</li>
+    <li>"엔지니어는 회사에 항상 충성해야 하는가?" → 13회 두 정체성 + 불복종 3유형 + 협회, Q20·Q10으로 뒷받침</li>
+    <li>"Pinto와 Challenger를 비교하라" → Pinto는 <b>알고도 계산해서</b> 안 고침(immoral), Challenger는 <b>불확실성 아래</b> 다른 안전 판단(not good vs evil)</li>
+  </ul>
+
+  <details class="answer">
+    <summary><span class="sum-open">예시 답안 보기: "엔지니어가 회사 안에서 윤리적이기 어려운 이유와 해법"</span><span class="sum-close">예시 답안 접기</span></summary>
+    <div class="ans-body">
+      <ol class="steps">
+        <li class="c0"><span class="dot">1</span><span>두 정체성</span></li>
+        <li class="c1"><span class="dot">2</span><span>챌린저호</span></li>
+        <li class="c2"><span class="dot">3</span><span>불복종 3유형과 한계</span></li>
+        <li class="c3"><span class="dot">4</span><span>해법: 협회</span></li>
+      </ol>
+      <div class="sectag">시험지에 쓸 답안 <span class="wc">86단어</span></div>
+      <p class="exam"><span class="seg c0"><sup class="dot">1</sup>Most engineers are employees, so they have two identities. They are experts and they are employees. As experts they must put public safety first, but as employees they must be loyal to their company.</span> <span class="seg c1"><sup class="dot">2</sup>In the Challenger case, engineers warned about the O-rings, but the managers decided to launch.</span> <span class="seg c2"><sup class="dot">3</sup>Engineers can disobey by contrary action, by not joining a project, or by protest, which is whistleblowing. But whistleblowing can cost their career.</span> <span class="seg c3"><sup class="dot">4</sup>So a strong and ethical engineers' association could help them and earn public trust.</span></p>
+    </div>
+  </details>
+</section>
+
+<h2 class="parthead" id="notes"><span>📌 수업 밖에서 보충한 부분</span></h2>
+<section class="notes">
+  <ul>
+    <li><b>시험지용 답안 전체</b>: 수업·슬라이드 내용을 바탕으로 제가 쓴 모범답안입니다. 교수가 준 답이 아닙니다.</li>
+    <li><b>"1/4쪽 = 80~100단어"</b>: 손글씨 크기를 가정한 추정입니다. 한 문항을 실제로 써 보고 넘치면 예시 문장을 하나 빼세요.</li>
+    <li><b>채점 점수(4·5·6·7·3·2·0)</b>: 13회 녹음이 뭉개져 숫자 순서와 계산으로 복원한 것입니다. 자세한 근거는 <code>정리/중간고사-시험안내.md</code>.</li>
+    <li><b>Q12 반론 처리, 영업비밀 개념</b>: 수업에서 다루지 않은 일반 법 개념과 제 해석입니다(확신 중간).</li>
+    <li><b>Q14 '거꾸로/앞으로', FTA·ETA의 한계</b>: 교재 7장 보충. <b>AND/OR 게이트</b>는 조원 발표에서 온 것입니다(교재에 없음).</li>
+    <li><b>배지 표시</b>: 본문의 <span class="supp">수업 밖 보충</span>·<span class="supp">교재 보충</span> 배지가 붙은 문장은 교수가 말하지 않은 내용입니다.</li>
+    <li><b>Q13 교재의 risk 정의(확률 × 피해 크기)</b>: 교수 정의와 다릅니다. 엘리베이터 수치도 교수 말과 슬라이드가 다릅니다.</li>
+    <li><b>Q20 챌린저호 사실관계</b>(발사 장소, 1/28, 1988년 재개): 수업 밖 확인. 교수의 "20년 멈췄다"는 실제와 다릅니다.</li>
+    <li><b>종합 문제 대비</b>의 줄기·예상 질문·예시 답안: 제가 회차를 엮어 만든 것입니다. 교수가 이런 형태로 낸다고 말한 적은 없습니다.</li>
+  </ul>
+  <p class="small">원본: <code>정리/중간고사-20문항-답안.md</code>(답안), <code>정리/중간고사-시험안내.md</code>(시험 규칙). 내용을 고치면 .md와 이 HTML을 함께 고친다.</p>
+</section>
+</main>
+<footer>공학윤리 (손화철) · 2026-2 · 2026-10-17 작성</footer>
+</div>
+<script>
+(function(){
+  var KEY='ethics-mid-done';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  var done=load();
+  function render(){
+    document.querySelectorAll('[data-done]').forEach(function(cb){cb.checked=done.indexOf(+cb.dataset.done)>-1});
+    document.querySelectorAll('.chip[data-q]').forEach(function(c){c.classList.toggle('done',done.indexOf(+c.dataset.q)>-1)});
+    var n=done.length; document.getElementById('pcount').textContent=n;
+    document.getElementById('pbar').style.width=(n/20*100)+'%';
+  }
+  document.querySelectorAll('[data-done]').forEach(function(cb){
+    cb.addEventListener('change',function(){
+      var k=+cb.dataset.done; done=done.filter(function(x){return x!==k}); if(cb.checked)done.push(k); save(done); render();
+    });
+  });
+  var allOpen=false;
+  document.getElementById('toggleAll').addEventListener('click',function(){
+    allOpen=!allOpen;
+    document.querySelectorAll('details.answer').forEach(function(d){d.open=allOpen});
+    this.textContent=allOpen?'답안 모두 접기':'답안 모두 펼치기';
+  });
+  window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true})});
+  render();
+})();
+</script>
+</body>
+</html>
