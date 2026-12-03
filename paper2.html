@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>성찰 페이퍼 2 &quot;Risk and Safety&quot;: 답안 최종본 (사용자 검수 반영, 2026-10-09)</title><style>
+:root{--bg:#f7f5f1;--panel:#fff;--ink:#1d2127;--muted:#666d77;--line:#e3ded5;--accent:#2c67b0;--accent-soft:#e7eef8;--code:#efece6;--codeink:#3b3f46;--badge-ink:#fff;--ans:#eef7f1;--sol:#f1f6fc;--solb:#c7d6ea;--strong:#14181d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15171b;--panel:#1e2126;--ink:#e8eaed;--muted:#a2a8b1;--line:#363b43;--accent:#82b1ea;--accent-soft:#1f2e42;--code:#2e343d;--codeink:#e6edf3;--badge-ink:#0f1b2d;--ans:#1b2a22;--sol:#18212d;--solb:#2e3d52;--strong:#fff}}
+:root[data-theme="dark"]{--bg:#15171b;--panel:#1e2126;--ink:#e8eaed;--muted:#a2a8b1;--line:#363b43;--accent:#82b1ea;--accent-soft:#1f2e42;--code:#2e343d;--codeink:#e6edf3;--badge-ink:#0f1b2d;--ans:#1b2a22;--sol:#18212d;--solb:#2e3d52;--strong:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;font-size:17px;line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.col{max-width:840px;margin:0 auto;padding:0 22px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0 0}
+.home{color:var(--accent);text-decoration:none;font-weight:700;font-size:.9rem}
+.theme{font:inherit;font-size:.85rem;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:3px 10px;cursor:pointer}
+h1{font-size:1.9rem;line-height:1.3;margin:.8em 0 .5em}
+h2{font-size:1.3rem;margin:2.2em 0 .7em;padding-left:10px;border-left:4px solid var(--accent);scroll-margin-top:14px}
+h3{font-size:1.12rem;margin:1.6em 0 .5em;color:var(--accent);scroll-margin-top:14px}
+h4{font-size:1rem;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{font-weight:650;color:var(--strong)}
+ul,ol{padding-left:1.4em}li{margin:.3em 0}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"D2Coding",monospace;font-size:.87em;background:var(--code);color:var(--codeink);padding:1px 5px;border-radius:5px;word-break:normal}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 16px;overflow-x:auto;line-height:1.55;margin:.9em 0}
+pre code{background:none;padding:0;font-size:.9rem;white-space:pre}
+blockquote{margin:1em 0;padding:.4em 16px;background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;color:var(--ink)}
+blockquote p{margin:.4em 0}
+.tw{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:break-word}
+th{white-space:nowrap;background:var(--accent-soft)}
+td.nw{white-space:nowrap}
+a{color:var(--accent)}
+/* 정보 카드 · 목차 */
+.meta{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:8px 18px;margin:.6em 0 1em}
+.meta .row{display:flex;gap:14px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.meta .row:last-child{border-bottom:0}
+.meta .k{flex:none;width:6.2em;font-size:.82rem;font-weight:800;color:var(--accent);padding-top:3px}
+.meta .v{flex:1;min-width:0}
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin:0 0 1.6em}
+.toc summary{font-size:.9rem}
+.toc details{border:0;padding:0;margin:0;background:none}
+.toc ul{margin:.4em 0 .6em;padding-left:0;list-style:none}
+.toc>details>ul>li{margin:.35em 0;font-weight:700}
+.toc ul ul{padding-left:1.1em;font-weight:400;font-size:.92rem;border-left:2px solid var(--line);margin:.2em 0 .5em .3em}
+.toc ul ul li{margin:.12em 0}
+.toc a{text-decoration:none;color:var(--ink)}
+.toc a:hover{color:var(--accent);text-decoration:underline}
+/* 구역 카드 */
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:2px 22px 12px;margin:1.1em 0}
+.sec>h3:first-child{margin-top:.9em}
+.sec pre,.sec blockquote{background:var(--code)}
+.sec blockquote{background:var(--accent-soft)}
+/* 줄별 카드 */
+.step{border:1px solid var(--line);border-radius:12px;margin:.9em 0;background:var(--panel);overflow:hidden}
+.step .sh{display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--accent-soft);border-bottom:1px solid var(--line)}
+.step .ln{flex:none;min-width:2.2em;text-align:center;font-weight:800;font-size:.85rem;background:var(--accent);color:var(--badge-ink);border-radius:99px;padding:1px 10px}
+.step code.sc{background:none;font-size:1rem;font-weight:700;padding:0}
+.step .sb{padding:6px 16px 2px}
+.step .sb p{margin:.45em 0}
+.step .sb ul,.step .sb ol{margin:.4em 0}
+.step .so{display:flex;align-items:center;gap:10px;margin:.5em 14px;padding:6px 12px;background:var(--ans);border-left:4px solid #2f855a;border-radius:6px}
+.step .so span{font-size:.78rem;font-weight:800;color:#2f855a}
+.step .so code{background:none;font-weight:700;padding:0}
+.step .ss{margin:.4em 14px .7em;padding:5px 12px;border:1px dashed var(--line);border-radius:6px;font-size:.9rem;color:var(--muted)}
+/* 문제 · 답안 · 풀이 */
+.box{border:1px solid var(--line);border-radius:12px;padding:10px 18px 6px;margin:1em 0;background:var(--panel)}
+.box .boxlabel{font-size:.8rem;font-weight:800;letter-spacing:.04em;margin-bottom:4px}
+.box pre{background:var(--code)}
+.box.problem{border-left:5px solid #b7791f}
+.box.problem .boxlabel{color:#b7791f}
+.box.answer{border-left:5px solid #2f855a;background:var(--ans)}
+.box.answer .boxlabel{color:#2f855a}
+.box.answer pre{background:var(--panel)}
+.box.sol{border:1px solid var(--solb);border-left:5px solid var(--accent);background:var(--sol);padding:10px 18px 12px;margin:1.2em 0}
+.box.sol .boxlabel{color:var(--accent);font-size:.95rem}
+.box.sol pre,.box.sol blockquote{background:var(--panel)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 14px;margin:.6em 0 1.4em}
+details[open]{border-color:var(--accent)}
+summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:.92rem}
+.toc details,.toc{margin-bottom:1.6em}
+/* 이전/다음 · 맨 위로 */
+.pager{display:flex;gap:12px;margin:2.4em 0 0}
+.pager a{flex:1;display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.pager a:hover{border-color:var(--accent)}
+.pager .d{display:block;font-size:.78rem;font-weight:800;color:var(--accent)}
+.pager .next{text-align:right}
+.totop{position:fixed;right:18px;bottom:18px;width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--badge-ink);display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+@media (max-width:640px){
+ body{font-size:16px}h1{font-size:1.55rem}.col{padding:0 14px 70px}
+ pre code{white-space:pre-wrap;overflow-wrap:anywhere}
+ .sec{padding:2px 14px 10px}.box{padding:10px 12px 6px}.box.sol{padding:10px 10px 10px}
+ .meta .row{flex-direction:column;gap:0}.meta .k{width:auto}
+ .pager{flex-direction:column}
+}
+@media print{.top .theme,.top .home,.totop,.toc,.pager{display:none}details{display:none}body{background:#fff;color:#000}pre,table,blockquote,.step{break-inside:avoid}}
+</style></head><body><main class="col" id="top">
+<div class="top"><a class="home" href="index.html">← 공학윤리</a><button class="theme" id="themeBtn" type="button">🌓</button></div>
+<h1>성찰 페이퍼 2 "Risk and Safety": 답안 최종본 (사용자 검수 반영, 2026-10-09)</h1>
+<div class="meta"><div class="row"><div class="v">2026-10-09 작성. 사용자 방향(3·4·5번) + Claude 작성(1·2번). 2번 뉴스 출처: SBS 2026-10-05 (https://news.sbs.co.kr/english/article.do?news_id=N1008783710)</div></div></div>
+<nav class="toc"><details open><summary>목차</summary><ul><li><a href="#s1">1. Summarize what you learned about this topic with three sentences.</a></li><li><a href="#s2">2. Find one example in the recent news related to the issue of risk and safety.</a></li><li><a href="#s3">3. Why are opinions of lay people, government, and experts different concerning the risk issue? Your thought.</a></li><li><a href="#s4">4. Provide your opinion on the electric scooter case. Why do you think so?</a></li><li><a href="#s5">5. What was the most impressive lesson learnt from classes on this topic?</a></li></ul></details></nav>
+<h2 id="s1">1. Summarize what you learned about this topic with three sentences.</h2>
+<div class="sec">
+<p>In engineering, being safe does not mean being completely safe, because every product carries some risk and there is no engineering without it. What matters is whether the risk is permissible, which means meeting a line set by laws, inspections and safety factors, but that line is not fixed and changes with countries, time and people's expectations. Engineers, the public, managers and the government each see the same risk differently, so an engineer has to do more than just meet the standard and needs to understand, explain and sometimes make the product safer than required.</p>
+</div>
+<h2 id="s2">2. Find one example in the recent news related to the issue of risk and safety.</h2>
+<div class="sec">
+<p>SBS reported on October 5, 2026 about the rides at Wolmido Theme Park in Incheon. In August 2025, a man in his 30s was thrown from the "Disco Pang Pang" ride, but the park kept running it. The park said the ride had received a good result in its regular safety inspection. Over the past ten years, about ten ride accidents at Wolmido were reported to the police, but only one of them was reported to the Ministry of Culture, Sports and Tourism, which is in charge of ride safety. A ministry official explained that they usually find out the details when the accident shows up in the news, because the law only requires a report for major accidents.</p>
+<p>This reminded me of the amusement park example from class. The operator can say it followed every rule and passed every inspection, and people are still angry, because they expect something different from what the law requires. I think the public has a point here. Passing an inspection only shows the ride met the minimum line on the day it was checked. It does not show the ride stays safe enough after years of use. And if the government only hears about accidents from the news, it has no real way to know where that line should be. Ten accidents is a lot of information that never reached the people who make the rules.</p>
+</div>
+<h2 id="s3">3. Why are opinions of lay people, government, and experts different concerning the risk issue? Your thought.</h2>
+<div class="sec">
+<p>I think there are three reasons.</p>
+<p>First, they stand in different positions. The difference doesn't come from the people themselves but from where they are sitting. An engineer deals with risk every day and knows no product is risk-free, so a small number can feel acceptable. A manager looks at that same number next to the cost of fixing it. The public doesn't choose the risk, they are the ones exposed to it, so they are always more sensitive. The government is supposed to stand with the public, but in Korea it often leads development and ends up acting like a company.</p>
+<p>Second, they know different things. Engineers have the test data and the experience to read it. The public usually sees only the final product and the accidents in the news. If you don't know how a risk is measured, "safe enough" just sounds like "not safe." News also only covers accidents, never the thousands of days when nothing happened, so the public's picture of risk is shaped by the worst cases.</p>
+<p>Third, they are responsible for different things. When an engineer signs off on a design, their name is on it. A manager answers for profit and deadlines. A government official answers for regulations, but also for the economy. The public carries none of that responsibility, but they are the ones who get hurt if something goes wrong. Since each group is held responsible for something different, each group weighs the same risk differently.</p>
+<p>So I don't think one side is simply right. Engineers need to understand why the public feels the way it does, explain things better when they can, and sometimes just make the product safer.</p>
+</div>
+<h2 id="s4">4. Provide your opinion on the electric scooter case. Why do you think so?</h2>
+<div class="sec">
+<p>In the role play, a scooter company was about to release a new model. It had already passed the KC safety certification, but a new round of testing showed that in 500 tests the battery case was damaged 8 times, and 2 of those ended in an explosion. That is a 1.6% chance of damage and a 0.4% chance of explosion, which means one out of four damaged cases blew up. On top of that, a competitor was about to launch its own new model, so waiting meant losing the market. I played the CEO of the distribution company partnered with the scooter maker.</p>
+<p>Honestly, it didn't feel like an ethics problem to me. It felt like a business problem. The explosion rate was much higher than the industry standard, and 0.4% only sounds small until you think about how many scooters are on the road. One explosion with a rider standing right on top of the battery would mean injuries, lawsuits, a recall and probably the end of the brand. As the distributor, our name would be on it too. So the answer was obvious: don't release it yet. You don't need ethics to get there. A simple risk calculation is enough.</p>
+<p>That made me question whether this should even be called an ethical case. To me, a real ethical case is one where the wrong choice might not lead to anything bad right away. You could get away with it, and the only thing stopping you is principle. Here you can't get away with it. The numbers are so bad that the ethical choice and the business choice end up being the same.</p>
+<p>Still, the case does show one thing we learned in class. Passing the KC check did not make the product safe enough. A certificate is a line drawn at one point in time, and when new tests show the risk is higher, the old certificate doesn't make that risk go away. My opinion is that the company should fix the battery case and test again, and release it only when the new test shows an accident rate well below the industry standard, not just barely under it. Losing a few months to the competitor is much cheaper than one explosion.</p>
+</div>
+<h2 id="s5">5. What was the most impressive lesson learnt from classes on this topic?</h2>
+<div class="sec">
+<p>What stayed with me most was the role play. Reading about permissible risk or the different views on risk on a slide is one thing. Actually taking a role and arguing from it is different. As the distributor, I found myself thinking about the partnership, the competitor and our company's reputation first, and only later about the people who would ride the scooter. Listening to the other roles, like the engineer and the safety inspector, let me look at the same numbers from angles I wouldn't have thought of on my own.</p>
+<p>That helped me understand engineers and ethical problems in a more three-dimensional way. Ethical problems don't come to an engineer by themselves. They come mixed with money, deadlines, partners and regulations, and everyone at the table has a different stake. Concepts are useful, but real cases hit harder because they show what those pressures actually feel like. It also helped me understand the Pinto case a little better. The people who made that decision were probably not evil. They were sitting in a position where the calculation looked reasonable, and that is exactly why it was dangerous.</p>
+</div>
+
+</main><a class="totop" href="#top" aria-label="맨 위로">↑</a><script>
+(function(){var r=document.documentElement,K='p1-theme';try{var t=localStorage.getItem(K);if(t)r.setAttribute('data-theme',t)}catch(e){}
+document.getElementById('themeBtn').addEventListener('click',function(){var d=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);var n=d?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem(K,n)}catch(e){}});})();
+</script></body></html>
